@@ -23,6 +23,8 @@ async function register(ctx) {
   checkPassword(b.password, email);
   if (!code) throw new HttpError(400, "Enter your access code.");
   if (await ctx.db.getUserByEmail(email)) throw new HttpError(409, "An account with this email already exists. Log in instead.");
+  const pre = await ctx.db.getCodeByCode(code); /* codes from "Give access" only work with the email they were sent to */
+  if (pre && pre.email && pre.email !== email) throw new HttpError(400, "This access code was sent to a different email address. Sign up with the email that received it.");
   const claimed = await ctx.db.claimCode(code);
   if (!claimed) throw new HttpError(400, "That access code is not valid, has expired, or has been used up.");
   try {

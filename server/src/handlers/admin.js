@@ -4,7 +4,7 @@ const C = require("../util/crypto");
 const org = require("./org");
 const { pub } = require("./auth");
 
-const codeOut = (c) => ({ id: c.id, code: c.code, uses: c.uses, maxUses: c.maxUses, role: c.role, orgId: c.orgId, note: c.note, disabled: !!c.disabled, expiresAt: c.expiresAt, createdAt: c.createdAt });
+const codeOut = (c) => ({ id: c.id, code: c.code, uses: c.uses, maxUses: c.maxUses, role: c.role, orgId: c.orgId, note: c.note, email: c.email || null, kind: c.kind || "", disabled: !!c.disabled, expiresAt: c.expiresAt, createdAt: c.createdAt });
 
 async function newCode(ctx, fields, prefix) {
   for (let i = 0; i < 6; i++) { try { return await ctx.db.createCode(Object.assign({ code: C.randomCode(prefix || "OSI") }, fields)); } catch (e) { if (!e || e.code !== "DUPLICATE") throw e; } }

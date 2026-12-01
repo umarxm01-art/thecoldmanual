@@ -7,7 +7,7 @@ function dupGuard(e) { if (e && e.code === 11000) { const x = new Error("duplica
 function toDoc(d) {
   if (!d) return null; const o = d.toObject ? d.toObject() : d;
   o.id = String(o._id); delete o._id; delete o.__v;
-  ["createdAt", "lastLoginAt", "expiresAt"].forEach((k) => { if (o[k] instanceof Date) o[k] = o[k].getTime(); });
+  ["createdAt", "lastLoginAt", "expiresAt", "sentAt"].forEach((k) => { if (o[k] instanceof Date) o[k] = o[k].getTime(); });
   return o;
 }
 const valid = (i) => mongoose.isValidObjectId(i);
@@ -23,6 +23,7 @@ async function createMongoDb(uri) {
   const Code = conn.model("AccessCode", new Schema({
     code: { type: String, required: true, unique: true }, maxUses: { type: Number, default: 1 }, uses: { type: Number, default: 0 },
     role: { type: String, default: "member" }, orgId: { type: String, default: null, index: true }, note: String, ref: { type: String, default: "", index: true },
+    email: { type: String, default: null, index: true }, name: { type: String, default: "" }, kind: { type: String, default: "", index: true }, sentAt: { type: Number, default: null }, sendCount: { type: Number, default: 0 },
     expiresAt: { type: Number, default: null }, disabled: { type: Boolean, default: false }, createdAt: { type: Number, default: () => Date.now() }
   }));
   const Org = conn.model("Org", new Schema({ name: String, seats: Number, joinCodeId: { type: String, default: null }, ref: { type: String, default: "" }, createdAt: { type: Number, default: () => Date.now() } }));
@@ -56,7 +57,7 @@ async function createMongoDb(uri) {
     },
     async releaseCode(i) { if (valid(i)) await Code.updateOne({ _id: i, uses: { $gt: 0 } }, { $inc: { uses: -1 } }); },
     async updateCode(i, patch) { return valid(i) ? toDoc(await Code.findByIdAndUpdate(i, { $set: patch }, { new: true }).lean()) : null; },
-    async listCodes(o) { o = o || {}; const f = {}; if (o.orgId !== undefined) f.orgId = o.orgId; return (await Code.find(f).sort({ createdAt: -1 }).limit(o.limit || 500).lean()).map(toDoc); },
+    async listCodes(o) { o = o || {}; const f = {}; if (o.orgId !== undefined) f.orgId = o.orgId; if (o.kind) f.kind = o.kind; if (o.email) f.email = o.email; return (await Code.find(f).sort({ createdAt: -1 }).limit(o.limit || 500).lean()).map(toDoc); },
     async deleteCode(i) { if (valid(i)) await Code.deleteOne({ _id: i }); },
     async createOrg(o) { return toDoc(await Org.create(Object.assign({}, o, { createdAt: Date.now() }))); },
     async getOrg(i) { return valid(i) ? toDoc(await Org.findById(i).lean()) : null; },

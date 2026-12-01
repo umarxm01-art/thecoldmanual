@@ -9,9 +9,13 @@ function HelpLink({ text, subject, children }) {
   return <a href={href} target={wa ? "_blank" : undefined} rel={wa ? "noopener" : undefined}>{children || (wa ? "Message us on WhatsApp" : "Email " + cfg().supportEmail)}</a>;
 }
 
+/* a sign-up link from the "Give access" email: /app/?code=OSI-XXXX-XXXX */
+function codeFromLink() { try { return (new URLSearchParams(window.location.search).get("code") || "").trim().toUpperCase().slice(0, 64); } catch (e) { return ""; } }
+
 export default function AuthScreen({ onAuthed }) {
-  const [mode, setMode] = useState("login");
-  const [f, setF] = useState({ name: "", email: "", password: "", code: "", teamConsent: false });
+  const [linkCode] = useState(codeFromLink);
+  const [mode, setMode] = useState(linkCode ? "register" : "login");
+  const [f, setF] = useState({ name: "", email: "", password: "", code: linkCode, teamConsent: false });
   const [err, setErr] = useState(""), [busy, setBusy] = useState(false), [forgot, setForgot] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
 
@@ -26,6 +30,7 @@ export default function AuthScreen({ onAuthed }) {
     setBusy(true);
     try {
       const r = mode === "login" ? await api("POST", "/auth/login", { email: f.email, password: f.password }) : await api("POST", "/auth/register", { email: f.email, name: f.name, password: f.password, code: f.code, teamConsent: f.teamConsent });
+      if (linkCode) { try { window.history.replaceState(null, "", window.location.pathname + window.location.hash); } catch (e) { /* keep the address as it is */ } }
       onAuthed(r);
     } catch (x) { setErr(x.message); setBusy(false); }
   }
@@ -50,7 +55,7 @@ export default function AuthScreen({ onAuthed }) {
       <form className="login-form" onSubmit={submit} noValidate>
         <a className="mark light login-top" href="/site/"><img src="/app/img/logo-light.svg" alt="" width="24" height="24" /><b>The Cold Manual</b></a>
         <h1>{mode === "login" ? "Log in" : "Start your training"}</h1>
-        <p>{mode === "login" ? "Pick up where you left off. Your progress, notes and tool entries are saved to your account, so they're the same on your phone and your laptop." : "You'll need the access code from your purchase email, or the one your team manager gave you."}</p>
+        <p>{mode === "login" ? "Pick up where you left off. Your progress, notes and tool entries are saved to your account, so they're the same on your phone and your laptop." : linkCode && f.code === linkCode ? "Your access code is filled in. Use the email address that received it, and pick a password." : "You'll need the access code from your purchase email, or the one your team manager gave you."}</p>
         <div className="seg" role="tablist" aria-label="Log in or create an account">
           <button type="button" role="tab" aria-selected={mode === "login"} className={mode === "login" ? "on" : ""} onClick={() => { setMode("login"); setErr(""); setForgot(false); }}>Log in</button>
           <button type="button" role="tab" aria-selected={mode === "register"} className={mode === "register" ? "on" : ""} onClick={() => { setMode("register"); setErr(""); setForgot(false); }}>Create account</button>

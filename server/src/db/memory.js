@@ -35,7 +35,7 @@ function createMemoryDb(now) {
     /* access codes */
     async createCode(c) {
       if (codes.size && [...codes.values()].some((x) => x.code === c.code)) { const e = new Error("duplicate"); e.code = "DUPLICATE"; throw e; }
-      const doc = Object.assign({ maxUses: 1, uses: 0, role: "member", orgId: null, note: "", ref: "", expiresAt: null, disabled: false }, c, { id: id(), createdAt: now() });
+      const doc = Object.assign({ maxUses: 1, uses: 0, role: "member", orgId: null, note: "", ref: "", expiresAt: null, disabled: false, email: null, name: "", kind: "", sentAt: null, sendCount: 0 }, c, { id: id(), createdAt: now() });
       codes.set(doc.id, doc); return out(doc);
     },
     async getCode(i) { return out(codes.get(i) || null); },
@@ -51,7 +51,7 @@ function createMemoryDb(now) {
     },
     async releaseCode(i) { const x = codes.get(i); if (x && x.uses > 0) x.uses -= 1; },
     async updateCode(i, patch) { const x = codes.get(i); if (!x) return null; Object.assign(x, patch); return out(x); },
-    async listCodes(o) { o = o || {}; let a = [...codes.values()]; if (o.orgId !== undefined) a = a.filter((x) => x.orgId === o.orgId); a.sort((x, y) => y.createdAt - x.createdAt); return out(a.slice(0, o.limit || 500)); },
+    async listCodes(o) { o = o || {}; let a = [...codes.values()]; if (o.orgId !== undefined) a = a.filter((x) => x.orgId === o.orgId); if (o.kind) a = a.filter((x) => x.kind === o.kind); if (o.email) a = a.filter((x) => x.email === o.email); a.sort((x, y) => y.createdAt - x.createdAt); return out(a.slice(0, o.limit || 500)); },
     async deleteCode(i) { codes.delete(i); },
     /* organisations */
     async createOrg(o) { const doc = Object.assign({ seats: 1, joinCodeId: null, ref: "" }, o, { id: id(), createdAt: now() }); orgs.set(doc.id, doc); return out(doc); },

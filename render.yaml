@@ -29,6 +29,18 @@ services:
         sync: false
       - key: WEBHOOK_SECRET
         sync: false
+      - key: APP_URL
+        value: https://thecoldmanual.com
+      - key: SMTP_HOST
+        value: smtpout.secureserver.net
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_REPLY_TO
+        sync: false
       - key: CALL_ENABLED
         value: "1"
       - key: CALL_PRICE

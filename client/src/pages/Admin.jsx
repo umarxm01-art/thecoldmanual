@@ -5,7 +5,7 @@ import Team from "./Team.jsx";
 import Questions from "./Questions.jsx";
 
 const copy = (t) => (window.OSI && window.OSI.ui ? window.OSI.ui.copy(t) : navigator.clipboard.writeText(t));
-const TABS = [["", "Overview"], ["questions", "Questions"], ["calls", "Call requests"], ["codes", "Access codes"], ["users", "Members"], ["teams", "Teams"]];
+const TABS = [["", "Overview"], ["access", "Give access"], ["questions", "Questions"], ["calls", "Call requests"], ["codes", "Access codes"], ["users", "Members"], ["teams", "Teams"]];
 
 export default function Admin({ seg }) {
   const tab = seg[1] || "";
@@ -13,7 +13,7 @@ export default function Admin({ seg }) {
   return <>
     <div className="page-head"><h1>Admin</h1><p>Questions, codes, members and teams.</p></div>
     <nav className="tabs" aria-label="Admin sections">{TABS.map(([k, l]) => <a key={k} href={"#/admin" + (k ? "/" + k : "")} aria-current={tab === k ? "page" : undefined}>{l}</a>)}</nav>
-    {tab === "" && <Overview />}{tab === "questions" && <Questions />}{tab === "calls" && <Calls />}{tab === "codes" && <Codes />}{tab === "users" && <Users />}{tab === "teams" && <Teams />}
+    {tab === "" && <Overview />}{tab === "access" && <GiveAccess />}{tab === "questions" && <Questions />}{tab === "calls" && <Calls />}{tab === "codes" && <Codes />}{tab === "users" && <Users />}{tab === "teams" && <Teams />}
   </>;
 }
 
@@ -29,6 +29,48 @@ function Overview() {
   if (err) return <p className="err">{err}</p>; if (!s) return <p>Loading...</p>;
   return <div className="kpis">{[["users", "accounts"], ["members", "learners"], ["managers", "team managers"], ["orgs", "teams"]].map(([k, l]) => <div className="kpi" key={k}><div className="v">{s[k]}</div><div className="l">{l}</div></div>)}
     <div className="kpi"><div className="v">{s.codes.active}</div><div className="l">active codes ({s.codes.uses} uses)</div></div></div>;
+}
+
+/* after a buyer sends their payment screenshot: enter their email, they get a sign-up link by email */
+function GiveAccess() {
+  const [d, load, err, setErr] = useLoad("/admin/access"), [f, setF] = useState({ email: "", name: "", note: "" }), [busy, setBusy] = useState(false), [done, setDone] = useState(null), [sending, setSending] = useState(null);
+  async function give(e) {
+    e.preventDefault(); setErr(""); setDone(null);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return setErr("Enter the buyer's email address.");
+    setBusy(true);
+    try { const r = await api("POST", "/admin/access", { email: f.email.trim(), name: f.name.trim(), note: f.note.trim() }); setDone(r); setF({ email: "", name: "", note: "" }); load(); } catch (x) { setErr(x.message); }
+    setBusy(false);
+  }
+  async function resend(a) {
+    setErr(""); setDone(null); setSending(a.id);
+    try { const r = await api("POST", "/admin/access/" + a.id + "/resend", {}); setDone(r); load(); } catch (x) { setErr(x.message); }
+    setSending(null);
+  }
+  const wa = (a) => "Hi" + (a.name ? " " + a.name.split(" ")[0] : "") + ", thanks for your payment. Create your account for The Cold Manual here: " + a.link + " (use " + a.email + " to sign up).";
+  return <>
+    <form className="panel" onSubmit={give}><h2>Give access</h2>
+      <p className="muted">When a buyer sends their payment screenshot, enter their email. They get an email with a sign-up link. The code inside works once and only with this email.</p>
+      <div className="fields"><div className="field"><label htmlFor="ga-e">Buyer's email</label><input id="ga-e" type="email" autoComplete="off" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} placeholder="ali@gmail.com" /></div>
+        <div className="field"><label htmlFor="ga-n">Name (optional)</label><input id="ga-n" autoComplete="off" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} placeholder="Ali Raza" /></div>
+        <div className="field"><label htmlFor="ga-p">Payment note (optional)</label><input id="ga-p" autoComplete="off" value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} placeholder="JazzCash 2,700, 1 Dec" /></div></div>
+      <p className="err" role="alert">{err}</p>
+      <button className="btn primary" type="submit" disabled={busy}>{busy ? "Sending..." : d && !d.mailOn ? "Give access" : "Give access and send email"}</button>
+      {done && <div className={"callout" + (done.emailed ? "" : " warn")} role="status" style={{ marginBottom: 0 }}>
+        <b>{done.emailed ? "Email sent to " + done.access.email : "Access ready for " + done.access.email + ", but no email was sent"}</b>
+        {done.reused && <p>They already had an unused code, so the same one was {done.emailed ? "sent again" : "kept"}.</p>}
+        {!done.emailed && <p>{done.emailError}</p>}
+        <p><code>{done.access.code}</code> <button type="button" className="btn sm" onClick={() => copy(done.access.link)}>Copy sign-up link</button> <a className="btn sm" href={"https://wa.me/?text=" + encodeURIComponent(wa(done.access))} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a></p>
+      </div>}
+    </form>
+    {d && !d.mailOn && <p className="muted small">Email isn't set up yet, so buyers won't get an email. Add SMTP_USER and SMTP_PASS on Render to switch it on. Until then, use Copy sign-up link or Send on WhatsApp.</p>}
+    {d && (d.items.length === 0 ? <div className="panel"><p style={{ margin: 0 }}>Nobody yet. People you give access to appear here.</p></div> :
+      <div className="tbl-wrap"><table><thead><tr><th>Buyer</th><th>Given</th><th>Status</th><th></th></tr></thead><tbody>
+        {d.items.map((a) => <tr key={a.id}><td><b>{a.name || a.email}</b>{a.name && <div className="muted small">{a.email}</div>}{a.note && <div className="muted small">{a.note}</div>}</td>
+          <td>{fmtDate(a.createdAt)}<div className="muted small">{a.sentAt ? "emailed " + ago(a.sentAt) + (a.sendCount > 1 ? " (" + a.sendCount + "×)" : "") : "not emailed"}</div></td>
+          <td>{a.signedUp ? <span className="tag pass">Signed up</span> : a.disabled ? <span className="tag">Switched off</span> : <span className="tag">Not signed up yet</span>}</td>
+          <td>{!a.signedUp && !a.disabled && <><button className="btn sm" disabled={sending === a.id} onClick={() => resend(a)}>{sending === a.id ? "Sending..." : "Resend email"}</button>{" "}<button className="btn sm" onClick={() => copy(a.link)}>Copy link</button></>}</td></tr>)}
+      </tbody></table></div>)}
+  </>;
 }
 
 function Codes() {

@@ -1,5 +1,5 @@
 "use strict";
-const auth = require("./auth"), kv = require("./kv"), org = require("./org"), admin = require("./admin"), webhook = require("./webhook"), offers = require("./offers"), ai = require("./ai"), askH = require("./ask");
+const auth = require("./auth"), kv = require("./kv"), org = require("./org"), admin = require("./admin"), webhook = require("./webhook"), offers = require("./offers"), ai = require("./ai"), askH = require("./ask"), access = require("./access");
 
 const ok = async () => ({ body: { ok: true } });
 const content = async (ctx) => ({ raw: { type: "application/json; charset=utf-8", text: ctx.content.raw, etag: ctx.content.etag, filename: null } });
@@ -41,6 +41,9 @@ module.exports = [
   { m: "GET", p: "/api/org/export", a: "manager", h: org.manager.exportCsv },
   { m: "GET", p: "/api/org/members/:id", a: "manager", h: org.manager.memberDetail },
   { m: "DELETE", p: "/api/org/members/:id", a: "manager", h: org.manager.removeMember },
+  { m: "GET", p: "/api/admin/access", a: "admin", h: access.list },
+  { m: "POST", p: "/api/admin/access", a: "admin", h: access.give },
+  { m: "POST", p: "/api/admin/access/:id/resend", a: "admin", h: access.resend },
   { m: "GET", p: "/api/admin/stats", a: "admin", h: admin.stats },
   { m: "GET", p: "/api/admin/codes", a: "admin", h: admin.listCodes },
   { m: "POST", p: "/api/admin/codes", a: "admin", h: admin.createCodes },
