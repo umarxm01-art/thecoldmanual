@@ -31,7 +31,7 @@ window.OSI_CFG = {
   refund: "Use the manual for 14 days and complete days 1 to 14 of the 30-day plan. If you've done the steps and don't like it, ask within 7 days after that and we'll refund you in full.",
   refundShort: "14-day refund if you complete the steps",
   /* Who is selling, shown on the terms and privacy pages. Add your registered business or personal name before launch. */
-  legalName: "Umar M.",
+  legalName: "Remote Biz",
   legalCity: "Islamabad, Pakistan",
   /* Honest price anchor shown under "Everything you get". Leave "" to hide. */
   anchor: "Live client-hunting programs in Pakistan charge Rs 40,000 and more. Remote closing academies abroad charge $2,000 to $8,000. One hour with Umar on a 1:1 call is Rs 10,000. The manual is the whole method, with the plan, tools and practice included.",
