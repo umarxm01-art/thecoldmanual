@@ -30,10 +30,11 @@ async function submit(ctx) {
   /* sending again before we've checked it replaces the earlier details instead of adding a second entry */
   const open = (await ctx.db.listPurchases({ email: p.email, status: "pending", limit: 1 }))[0];
   const saved = open ? await ctx.db.updatePurchase(open.id, Object.assign(p, { createdAt: ctx.now() })) : await ctx.db.createPurchase(p);
+  /* the emails go out in the background: a slow or blocked mail server must never keep the buyer waiting (sendMail logs its own errors) */
   if (!open) {
-    await sendMail(ctx.cfg, Object.assign({ to: p.email }, receivedEmail({ name: p.name, support: support(ctx) })));
+    sendMail(ctx.cfg, Object.assign({ to: p.email }, receivedEmail({ name: p.name, support: support(ctx) })));
     const notify = ctx.cfg.mail && ctx.cfg.mail.notify;
-    if (notify) await sendMail(ctx.cfg, Object.assign({ to: notify, replyTo: p.email }, newPaymentEmail({ p: saved, adminUrl: access.baseUrl(ctx) + "/app/#/admin/payments" })));
+    if (notify) sendMail(ctx.cfg, Object.assign({ to: notify, replyTo: p.email }, newPaymentEmail({ p: saved, adminUrl: access.baseUrl(ctx) + "/app/#/admin/payments" })));
   }
   return { status: open ? 200 : 201, body: { ok: true, updated: !!open } };
 }
