@@ -6,8 +6,8 @@ const id = () => crypto.randomBytes(12).toString("hex");
 
 function createMemoryDb(now) {
   now = now || Date.now;
-  const users = new Map(), codes = new Map(), orgs = new Map(), kv = new Map(); /* kv: userId -> Map(key -> {j, t}) */
-  const out = (x) => clone(x);
+  const users = new Map(), codes = new Map(), orgs = new Map(), kv = new Map(), purchases = new Map(); /* kv: userId -> Map(key -> {j, t}) */
+  const out = (x) => clone(x), noShot = (x) => { const c = clone(x); delete c.shot; return c; };
 
   return {
     kind: "memory",
@@ -53,6 +53,15 @@ function createMemoryDb(now) {
     async updateCode(i, patch) { const x = codes.get(i); if (!x) return null; Object.assign(x, patch); return out(x); },
     async listCodes(o) { o = o || {}; let a = [...codes.values()]; if (o.orgId !== undefined) a = a.filter((x) => x.orgId === o.orgId); if (o.kind) a = a.filter((x) => x.kind === o.kind); if (o.email) a = a.filter((x) => x.email === o.email); a.sort((x, y) => y.createdAt - x.createdAt); return out(a.slice(0, o.limit || 500)); },
     async deleteCode(i) { codes.delete(i); },
+    /* purchases: lists leave the screenshot out; getPurchase(id, true) includes it */
+    async createPurchase(p) {
+      const doc = Object.assign({ whatsapp: "", method: "", reference: "", amount: "", message: "", shot: "", hasShot: false, status: "pending", reason: "", codeId: null, ip: "", decidedAt: null }, p, { id: id(), createdAt: now() });
+      purchases.set(doc.id, doc); return noShot(doc);
+    },
+    async getPurchase(i, withShot) { const x = purchases.get(i); return x ? (withShot ? out(x) : noShot(x)) : null; },
+    async updatePurchase(i, patch) { const x = purchases.get(i); if (!x) return null; Object.assign(x, patch); return noShot(x); },
+    async listPurchases(o) { o = o || {}; let a = [...purchases.values()]; if (o.status) a = a.filter((x) => x.status === o.status); if (o.email) a = a.filter((x) => x.email === o.email); a.sort((x, y) => y.createdAt - x.createdAt); return a.slice(0, o.limit || 200).map(noShot); },
+    async countPurchases(o) { o = o || {}; return [...purchases.values()].filter((x) => !o.status || x.status === o.status).length; },
     /* organisations */
     async createOrg(o) { const doc = Object.assign({ seats: 1, joinCodeId: null, ref: "" }, o, { id: id(), createdAt: now() }); orgs.set(doc.id, doc); return out(doc); },
     async getOrg(i) { return out(orgs.get(i) || null); },

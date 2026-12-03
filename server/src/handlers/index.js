@@ -1,11 +1,11 @@
 "use strict";
-const auth = require("./auth"), kv = require("./kv"), org = require("./org"), admin = require("./admin"), webhook = require("./webhook"), offers = require("./offers"), ai = require("./ai"), askH = require("./ask"), access = require("./access");
+const auth = require("./auth"), kv = require("./kv"), org = require("./org"), admin = require("./admin"), webhook = require("./webhook"), offers = require("./offers"), ai = require("./ai"), askH = require("./ask"), access = require("./access"), purchase = require("./purchase");
 
 const ok = async () => ({ body: { ok: true } });
 const content = async (ctx) => ({ raw: { type: "application/json; charset=utf-8", text: ctx.content.raw, etag: ctx.content.etag, filename: null } });
 const meta = async (ctx) => ({ body: ctx.content.meta });
 
-const LOGIN = { name: "login", windowMs: 15 * 60 * 1000, max: 10 }, REGISTER = { name: "register", windowMs: 60 * 60 * 1000, max: 10 }, HOOK = { name: "hook", windowMs: 60 * 1000, max: 60 }, AI = { name: "ai", windowMs: 60 * 1000, max: 30 }, ASK = { name: "ask", windowMs: 60 * 1000, max: 30 };
+const LOGIN = { name: "login", windowMs: 15 * 60 * 1000, max: 10 }, REGISTER = { name: "register", windowMs: 60 * 60 * 1000, max: 10 }, HOOK = { name: "hook", windowMs: 60 * 1000, max: 60 }, AI = { name: "ai", windowMs: 60 * 1000, max: 30 }, ASK = { name: "ask", windowMs: 60 * 1000, max: 30 }, PAY = { name: "pay", windowMs: 60 * 60 * 1000, max: 8 };
 /* a: who may call it. none | user | manager | admin */
 module.exports = [
   { m: "GET", p: "/api/health", a: "none", h: ok },
@@ -41,6 +41,12 @@ module.exports = [
   { m: "GET", p: "/api/org/export", a: "manager", h: org.manager.exportCsv },
   { m: "GET", p: "/api/org/members/:id", a: "manager", h: org.manager.memberDetail },
   { m: "DELETE", p: "/api/org/members/:id", a: "manager", h: org.manager.removeMember },
+  { m: "POST", p: "/api/purchase", a: "none", limit: PAY, h: purchase.submit },
+  { m: "GET", p: "/api/admin/purchases", a: "admin", h: purchase.list },
+  { m: "GET", p: "/api/admin/purchases/:id", a: "admin", h: purchase.get },
+  { m: "POST", p: "/api/admin/purchases/:id/approve", a: "admin", h: purchase.approve },
+  { m: "POST", p: "/api/admin/purchases/:id/reject", a: "admin", h: purchase.reject },
+  { m: "POST", p: "/api/admin/purchases/:id/reopen", a: "admin", h: purchase.reopen },
   { m: "GET", p: "/api/admin/access", a: "admin", h: access.list },
   { m: "POST", p: "/api/admin/access", a: "admin", h: access.give },
   { m: "POST", p: "/api/admin/access/:id/resend", a: "admin", h: access.resend },

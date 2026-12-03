@@ -7,7 +7,7 @@ function dupGuard(e) { if (e && e.code === 11000) { const x = new Error("duplica
 function toDoc(d) {
   if (!d) return null; const o = d.toObject ? d.toObject() : d;
   o.id = String(o._id); delete o._id; delete o.__v;
-  ["createdAt", "lastLoginAt", "expiresAt", "sentAt"].forEach((k) => { if (o[k] instanceof Date) o[k] = o[k].getTime(); });
+  ["createdAt", "lastLoginAt", "expiresAt", "sentAt", "decidedAt"].forEach((k) => { if (o[k] instanceof Date) o[k] = o[k].getTime(); });
   return o;
 }
 const valid = (i) => mongoose.isValidObjectId(i);
@@ -30,7 +30,13 @@ async function createMongoDb(uri) {
   /* values are stored as JSON text because lesson ids like "1.1" are used as object keys and MongoDB field names are fussy about dots */
   const Kv = conn.model("Kv", new Schema({ userId: { type: String, required: true }, key: { type: String, required: true }, j: String, t: Number }));
   Kv.schema.index({ userId: 1, key: 1 }, { unique: true });
-  await Promise.all([User.init(), Code.init(), Org.init(), Kv.init()]);
+  /* payments sent from the sales page, waiting for the admin to approve them. The screenshot is a small JPEG data URL. */
+  const Purchase = conn.model("Purchase", new Schema({
+    name: String, email: { type: String, index: true }, whatsapp: { type: String, default: "" }, method: { type: String, default: "" }, reference: { type: String, default: "" }, amount: { type: String, default: "" }, message: { type: String, default: "" },
+    shot: { type: String, default: "" }, hasShot: { type: Boolean, default: false }, status: { type: String, default: "pending", index: true }, reason: { type: String, default: "" }, codeId: { type: String, default: null },
+    ip: { type: String, default: "" }, createdAt: { type: Number, default: () => Date.now() }, decidedAt: { type: Number, default: null }
+  }));
+  await Promise.all([User.init(), Code.init(), Org.init(), Kv.init(), Purchase.init()]);
 
   return {
     kind: "mongo",
@@ -59,6 +65,12 @@ async function createMongoDb(uri) {
     async updateCode(i, patch) { return valid(i) ? toDoc(await Code.findByIdAndUpdate(i, { $set: patch }, { new: true }).lean()) : null; },
     async listCodes(o) { o = o || {}; const f = {}; if (o.orgId !== undefined) f.orgId = o.orgId; if (o.kind) f.kind = o.kind; if (o.email) f.email = o.email; return (await Code.find(f).sort({ createdAt: -1 }).limit(o.limit || 500).lean()).map(toDoc); },
     async deleteCode(i) { if (valid(i)) await Code.deleteOne({ _id: i }); },
+    /* purchases: lists leave the screenshot out; getPurchase(id, true) includes it */
+    async createPurchase(p) { const d = (await Purchase.create(Object.assign({}, p, { createdAt: Date.now() }))).toObject(); delete d.shot; return toDoc(d); },
+    async getPurchase(i, withShot) { return valid(i) ? toDoc(await Purchase.findById(i).select(withShot ? "" : "-shot").lean()) : null; },
+    async updatePurchase(i, patch) { return valid(i) ? toDoc(await Purchase.findByIdAndUpdate(i, { $set: patch }, { new: true }).select("-shot").lean()) : null; },
+    async listPurchases(o) { o = o || {}; const f = {}; if (o.status) f.status = o.status; if (o.email) f.email = o.email; return (await Purchase.find(f).select("-shot").sort({ createdAt: -1 }).limit(o.limit || 200).lean()).map(toDoc); },
+    async countPurchases(o) { o = o || {}; return Purchase.countDocuments(o.status ? { status: o.status } : {}); },
     async createOrg(o) { return toDoc(await Org.create(Object.assign({}, o, { createdAt: Date.now() }))); },
     async getOrg(i) { return valid(i) ? toDoc(await Org.findById(i).lean()) : null; },
     async updateOrg(i, patch) { return valid(i) ? toDoc(await Org.findByIdAndUpdate(i, { $set: patch }, { new: true }).lean()) : null; },

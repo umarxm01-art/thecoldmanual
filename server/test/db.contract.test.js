@@ -53,4 +53,16 @@ for (const [name, make] of targets) {
     await db.kvSet("u2", "t_funnel", { goal: 4, nested: { "a.b": [1, 2] } }); assert.deepEqual((await db.kvAll("u2")).t_funnel, { goal: 4, nested: { "a.b": [1, 2] } });
     await db.close();
   });
+  test(name + ": purchases keep the screenshot out of lists", async () => {
+    const db = await make(), email = "buyer" + Date.now() + "@x.com";
+    const p = await db.createPurchase({ name: "Ali", email, shot: "data:image/jpeg;base64,AAAA", hasShot: true, method: "jazzcash" });
+    assert.ok(p.id); assert.equal(p.status, "pending"); assert.equal(p.shot, undefined); assert.equal(p.codeId, null); assert.ok(p.createdAt > 0);
+    assert.equal((await db.getPurchase(p.id)).shot, undefined); assert.equal((await db.getPurchase(p.id, true)).shot, "data:image/jpeg;base64,AAAA");
+    assert.equal(await db.getPurchase("nope"), null);
+    const l = await db.listPurchases({ email, status: "pending" }); assert.equal(l.length, 1); assert.equal(l[0].shot, undefined); assert.equal(l[0].hasShot, true);
+    const before = await db.countPurchases({ status: "approved" });
+    const u = await db.updatePurchase(p.id, { status: "approved", codeId: "c1", decidedAt: 5 }); assert.equal(u.status, "approved"); assert.equal(u.shot, undefined); assert.equal(u.decidedAt, 5);
+    assert.equal(await db.countPurchases({ status: "approved" }), before + 1); assert.equal((await db.listPurchases({ email, status: "pending" })).length, 0);
+    await db.close();
+  });
 }

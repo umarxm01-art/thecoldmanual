@@ -420,6 +420,18 @@ html { scroll-padding-top: 72px; }
 .pay-details dl > div { padding: 8px 0; border-bottom: 1px solid var(--border); }
 .pay-details dt { font-size: 13px; line-height: 20px; color: var(--muted); }
 .pay-details dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; line-height: 24px; color: var(--text); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.paid-form { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border); text-align: left; }
+.paid-form .pf-field { margin: 0 0 12px; }
+.paid-form label { display: block; margin: 0 0 4px; font-size: 13px; line-height: 20px; color: var(--muted); }
+.paid-form input, .paid-form select { width: 100%; box-sizing: border-box; min-height: 40px; padding: 8px 10px; font: inherit; font-size: 15px; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: 6px; }
+.paid-form input[type="file"] { padding: 6px; }
+.paid-form small { display: block; margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.paid-form img { display: block; max-width: 100%; max-height: 220px; margin: 8px 0 0; border: 1px solid var(--border); border-radius: 6px; }
+.paid-form .pf-err { min-height: 20px; margin: 0 0 8px; font-size: 14px; color: #b42318; }
+.paid-form .pf-err:empty { min-height: 0; }
+.paid-done { margin: 20px 0 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; text-align: left; outline: 0; }
+.paid-done b { display: block; margin: 0 0 4px; color: var(--text); }
+.paid-done p { margin: 0; font-size: 15px; }
 .price-box .pay-details dd .btn { width: auto; min-height: 32px; flex: none; font-size: 13px; }
 .price-box .pay-details .next li { align-items: flex-start; }
 .price-box .guarantee a { font-size: 13px; }

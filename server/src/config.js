@@ -40,7 +40,7 @@ function buildConfig(env) {
     /* the site's public address, used in links inside emails */
     appUrl: String(env.APP_URL || "").replace(/\/+$/, ""),
     /* email for "Give access" (GoDaddy mailbox by default). Off until SMTP_USER and SMTP_PASS are set. */
-    mail: { host: env.SMTP_HOST || "smtpout.secureserver.net", port: +env.SMTP_PORT || 465, user: env.SMTP_USER || "", pass: env.SMTP_PASS || "", from: env.MAIL_FROM || env.SMTP_USER || "", fromName: env.MAIL_FROM_NAME || "The Cold Manual", replyTo: env.MAIL_REPLY_TO || "" },
+    mail: { host: env.SMTP_HOST || "smtpout.secureserver.net", port: +env.SMTP_PORT || 465, user: env.SMTP_USER || "", pass: env.SMTP_PASS || "", from: env.MAIL_FROM || env.SMTP_USER || "", fromName: env.MAIL_FROM_NAME || "The Cold Manual", replyTo: env.MAIL_REPLY_TO || "", notify: env.MAIL_NOTIFY || env.MAIL_REPLY_TO || env.SMTP_USER || "" },
     /* upsells: set these in .env */
     offers: { call: { enabled: env.CALL_ENABLED !== "0", price: env.CALL_PRICE || "Rs 10,000", minutes: +env.CALL_MINUTES || 60, payUrl: env.CALL_PAY_URL || "", bookUrl: env.CALL_BOOK_URL || "" } }
   };

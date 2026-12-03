@@ -5,7 +5,7 @@ import Team from "./Team.jsx";
 import Questions from "./Questions.jsx";
 
 const copy = (t) => (window.OSI && window.OSI.ui ? window.OSI.ui.copy(t) : navigator.clipboard.writeText(t));
-const TABS = [["", "Overview"], ["access", "Give access"], ["questions", "Questions"], ["calls", "Call requests"], ["codes", "Access codes"], ["users", "Members"], ["teams", "Teams"]];
+const TABS = [["", "Overview"], ["payments", "Payments"], ["access", "Give access"], ["questions", "Questions"], ["calls", "Call requests"], ["codes", "Access codes"], ["users", "Members"], ["teams", "Teams"]];
 
 export default function Admin({ seg }) {
   const tab = seg[1] || "";
@@ -13,7 +13,7 @@ export default function Admin({ seg }) {
   return <>
     <div className="page-head"><h1>Admin</h1><p>Questions, codes, members and teams.</p></div>
     <nav className="tabs" aria-label="Admin sections">{TABS.map(([k, l]) => <a key={k} href={"#/admin" + (k ? "/" + k : "")} aria-current={tab === k ? "page" : undefined}>{l}</a>)}</nav>
-    {tab === "" && <Overview />}{tab === "access" && <GiveAccess />}{tab === "questions" && <Questions />}{tab === "calls" && <Calls />}{tab === "codes" && <Codes />}{tab === "users" && <Users />}{tab === "teams" && <Teams />}
+    {tab === "" && <Overview />}{tab === "payments" && <Payments />}{tab === "access" && <GiveAccess />}{tab === "questions" && <Questions />}{tab === "calls" && <Calls />}{tab === "codes" && <Codes />}{tab === "users" && <Users />}{tab === "teams" && <Teams />}
   </>;
 }
 
@@ -29,6 +29,63 @@ function Overview() {
   if (err) return <p className="err">{err}</p>; if (!s) return <p>Loading...</p>;
   return <div className="kpis">{[["users", "accounts"], ["members", "learners"], ["managers", "team managers"], ["orgs", "teams"]].map(([k, l]) => <div className="kpi" key={k}><div className="v">{s[k]}</div><div className="l">{l}</div></div>)}
     <div className="kpi"><div className="v">{s.codes.active}</div><div className="l">active codes ({s.codes.uses} uses)</div></div></div>;
+}
+
+/* payments sent from the sales page: check the screenshot, then approve (they get a sign-up link by email) or reject */
+const PST = [["pending", "Waiting"], ["approved", "Approved"], ["rejected", "Rejected"], ["all", "All"]];
+const waAccess = (a) => "Hi" + (a.name ? " " + a.name.split(" ")[0] : "") + ", thanks for your payment. Create your account for The Cold Manual here: " + a.link + " (use " + a.email + " to sign up).";
+function Payments() {
+  const [st, setSt] = useState("pending"), [d, load, err, setErr] = useLoad("/admin/purchases?status=" + st);
+  const [shots, setShots] = useState({}), [busy, setBusy] = useState(null), [done, setDone] = useState(null), [rej, setRej] = useState(null);
+  async function shot(p) {
+    if (shots[p.id]) return setShots({ ...shots, [p.id]: null });
+    try { const r = await api("GET", "/admin/purchases/" + p.id); setShots({ ...shots, [p.id]: r.purchase.shot }); } catch (x) { setErr(x.message); }
+  }
+  async function act(p, path, body, after) {
+    setErr(""); setDone(null); setBusy(p.id);
+    try { const r = await api("POST", "/admin/purchases/" + p.id + "/" + path, body || {}); if (after) after(r); load(); } catch (x) { setErr(x.message); }
+    setBusy(null);
+  }
+  const approve = (p) => act(p, "approve", {}, (r) => setDone({ kind: "approved", ...r }));
+  const reject = (p) => act(p, "reject", { reason: rej.reason.trim(), notify: rej.notify }, (r) => { setRej(null); setDone({ kind: "rejected", ...r }); });
+  const c = d ? d.counts : null;
+  return <>
+    <div className="filters" role="group" aria-label="Filter payments">{PST.map(([k, l]) => <button key={k} type="button" aria-pressed={st === k} onClick={() => { setSt(k); setDone(null); setRej(null); }}>{l}{c && c[k] != null ? " (" + c[k] + ")" : ""}</button>)}</div>
+    {d && !d.mailOn && <p className="muted small">Email isn't set up yet, so buyers won't get emails. Add SMTP_USER and SMTP_PASS on Render to switch it on. Until then, approve and use Send on WhatsApp.</p>}
+    {err && <p className="err" role="alert">{err}</p>}
+    {done && done.kind === "approved" && <div className={"callout" + (done.emailed ? "" : " warn")} role="status">
+      <b>{done.emailed ? "Approved. Sign-up link emailed to " + done.access.email : "Approved for " + done.access.email + ", but no email was sent"}</b>
+      {!done.emailed && <p>{done.emailError}</p>}
+      <p><code>{done.access.code}</code> <button type="button" className="btn sm" onClick={() => copy(done.access.link)}>Copy sign-up link</button> <a className="btn sm" href={"https://wa.me/" + (done.purchase.whatsapp ? done.purchase.whatsapp.replace(/\D/g, "").replace(/^0/, "92") : "") + "?text=" + encodeURIComponent(waAccess(done.access))} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a></p>
+    </div>}
+    {done && done.kind === "rejected" && <div className="callout" role="status"><b>Rejected{done.emailed ? ". The buyer was emailed." : "."}</b>{done.emailError && <p>{done.emailError}</p>}</div>}
+    {!d ? <p>Loading...</p> : !d.items.length ? <div className="panel"><p style={{ margin: 0 }}>{st === "pending" ? "No payments waiting. When a buyer sends their details from the sales page, they appear here." : "Nothing here yet."}</p></div> :
+      d.items.map((p) => <div className="panel req" key={p.id}>
+        <div className="row between"><div><b>{p.name}</b> <span className="muted small">{p.email}, sent {fmtDate(p.createdAt)} ({ago(p.createdAt)})</span></div>
+          <span className={"tag" + (p.status === "approved" ? " pass" : "")}>{{ pending: "Waiting", approved: "Approved", rejected: "Rejected" }[p.status]}</span></div>
+        <dl className="req-form">
+          {p.method && <><dt>Paid by</dt><dd>{p.method}</dd></>}
+          {p.amount && <><dt>Amount</dt><dd>{p.amount}</dd></>}
+          {p.reference && <><dt>Transaction ID</dt><dd><code>{p.reference}</code> <button type="button" className="btn sm" onClick={() => copy(p.reference)}>Copy</button></dd></>}
+          {p.whatsapp && <><dt>WhatsApp</dt><dd><a href={"https://wa.me/" + p.whatsapp.replace(/\D/g, "").replace(/^0/, "92")} target="_blank" rel="noopener noreferrer">{p.whatsapp}</a></dd></>}
+          {p.message && <><dt>Message</dt><dd>{p.message}</dd></>}
+          {p.reason && <><dt>Reason</dt><dd>{p.reason}</dd></>}
+          {p.decidedAt && <><dt>{p.status === "approved" ? "Approved" : "Decided"}</dt><dd>{fmtDate(p.decidedAt)}</dd></>}
+        </dl>
+        {p.hasShot ? <p><button type="button" className="btn sm" onClick={() => shot(p)}>{shots[p.id] ? "Hide screenshot" : "View screenshot"}</button></p> : <p className="muted small">No screenshot. Check the transaction ID in your JazzCash or bank app.</p>}
+        {shots[p.id] && <img src={shots[p.id]} alt={"Payment screenshot from " + p.name} style={{ display: "block", maxWidth: "100%", maxHeight: 520, border: "1px solid var(--border)", borderRadius: 6, marginBottom: 12 }} />}
+        {rej && rej.id === p.id ? <div className="fields">
+          <div className="field"><label htmlFor={"rr-" + p.id}>Reason (optional)</label><input id={"rr-" + p.id} value={rej.reason} onChange={(e) => setRej({ ...rej, reason: e.target.value })} placeholder="We couldn't find this payment in our account" /></div>
+          <label className="check"><input type="checkbox" checked={rej.notify} onChange={(e) => setRej({ ...rej, notify: e.target.checked })} /><span>Email the buyer that the payment couldn't be confirmed</span></label>
+          <p><button className="btn sm" disabled={busy === p.id} onClick={() => reject(p)}>{busy === p.id ? "Saving..." : "Reject payment"}</button> <button type="button" className="btn sm" onClick={() => setRej(null)}>Cancel</button></p>
+        </div> : <p style={{ marginBottom: 0 }}>
+          {p.status !== "approved" && <button className="btn primary sm" disabled={busy === p.id} onClick={() => approve(p)}>{busy === p.id ? "Approving..." : d.mailOn ? "Approve and email sign-up link" : "Approve"}</button>}{" "}
+          {p.status === "pending" && <button type="button" className="btn sm" onClick={() => { setDone(null); setRej({ id: p.id, reason: "", notify: true }); }}>Reject</button>}
+          {p.status === "rejected" && <button type="button" className="btn sm" disabled={busy === p.id} onClick={() => act(p, "reopen")}>Move back to waiting</button>}
+          {p.status === "approved" && <a className="btn sm" href="#/admin/access">See it in Give access</a>}
+        </p>}
+      </div>)}
+  </>;
 }
 
 /* after a buyer sends their payment screenshot: enter their email, they get a sign-up link by email */

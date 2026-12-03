@@ -44,4 +44,30 @@ function accessEmail({ name, code, link, appUrl, support }) {
   return { subject: "Your access to The Cold Manual", text, html };
 }
 
-module.exports = { sendMail, mailOn, accessEmail };
+/* a plain email: paragraphs of text, the same in text and HTML */
+function simpleEmail(subject, paras) {
+  const text = paras.join("\n\n");
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#171717;max-width:520px">' + paras.map((p) => "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>").join("") + "</div>";
+  return { subject, text, html };
+}
+const hiTo = (name) => (name ? "Hi " + String(name).split(" ")[0] + "," : "Hi,");
+
+/* to the buyer, right after they send their payment details */
+function receivedEmail({ name, support }) {
+  return simpleEmail("We got your payment details", [hiTo(name), "Thanks for your payment for The Cold Manual. We've received your details and will check the payment.",
+    "Once it's confirmed, you'll get a second email with your sign-up link. This usually takes a few hours (10am to 10pm Pakistan time).",
+    support ? "Questions? Reply to this email or write to " + support + "." : "Questions? Reply to this email.", "The Cold Manual"]);
+}
+/* to the buyer, if the admin can't confirm the payment */
+function rejectedEmail({ name, reason, support }) {
+  return simpleEmail("About your payment for The Cold Manual", [hiTo(name), "We couldn't confirm your payment for The Cold Manual yet.",
+    reason ? "Reason: " + reason : "", "If you've paid, reply to this email with your payment screenshot and transaction ID and we'll sort it out." + (support ? " You can also write to " + support + "." : ""), "The Cold Manual"].filter(Boolean));
+}
+/* to the admin, when a new payment comes in */
+function newPaymentEmail({ p, adminUrl }) {
+  return simpleEmail("New payment to approve: " + p.name, ["A buyer sent their payment details.",
+    ["Name: " + p.name, "Email: " + p.email, p.whatsapp ? "WhatsApp: " + p.whatsapp : "", p.method ? "Paid by: " + p.method : "", p.reference ? "Transaction ID: " + p.reference : "", p.amount ? "Amount: " + p.amount : "", p.hasShot ? "Screenshot: attached on the admin page" : "No screenshot"].filter(Boolean).join("\n"),
+    p.message ? "Message: " + p.message : "", "Approve or reject it here: " + adminUrl].filter(Boolean));
+}
+
+module.exports = { sendMail, mailOn, accessEmail, receivedEmail, rejectedEmail, newPaymentEmail, esc };

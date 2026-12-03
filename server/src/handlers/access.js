@@ -25,16 +25,22 @@ async function list(ctx) {
   return { body: { mailOn: mailOn(ctx.cfg), items: codes.map((c) => row(ctx, c)) } };
 }
 
-async function give(ctx) {
-  const b = ctx.body || {}, email = str(b.email, 254).toLowerCase(), name = str(b.name, 60), note = str(b.note, 100);
-  if (!isEmail(email)) throw new HttpError(400, "Enter the buyer's email address.");
+/* creates (or reuses) a one-use, email-locked code for this buyer and emails the sign-up link. Used by "Give access" and by approving a payment. */
+async function grant(ctx, { email, name, note }) {
   if (await ctx.db.getUserByEmail(email)) throw new HttpError(409, email + " already has an account. They can log in at " + baseUrl(ctx) + "/app/");
   /* clicking twice, or giving access again to someone who hasn't signed up yet, reuses their open code */
   let c = (await ctx.db.listCodes({ kind: "access", email, limit: 50 })).filter((x) => !x.disabled && x.uses < x.maxUses)[0], reused = !!c;
   if (c && (name || note)) c = await ctx.db.updateCode(c.id, { name: name || c.name || "", note: note || c.note || "" });
-  if (!c) c = await newCode(ctx, { maxUses: 1, role: "member", orgId: null, note, email, name, kind: "access" }, "OSI");
+  if (!c) c = await newCode(ctx, { maxUses: 1, role: "member", orgId: null, note: note || "", email, name: name || "", kind: "access" }, "OSI");
   const s = await send(ctx, c);
-  return { status: reused ? 200 : 201, body: { access: row(ctx, s.c), reused, emailed: s.emailed, emailError: s.emailError } };
+  return { access: row(ctx, s.c), reused, emailed: s.emailed, emailError: s.emailError };
+}
+
+async function give(ctx) {
+  const b = ctx.body || {}, email = str(b.email, 254).toLowerCase(), name = str(b.name, 60), note = str(b.note, 100);
+  if (!isEmail(email)) throw new HttpError(400, "Enter the buyer's email address.");
+  const r = await grant(ctx, { email, name, note });
+  return { status: r.reused ? 200 : 201, body: r };
 }
 
 async function resend(ctx) {
@@ -46,4 +52,4 @@ async function resend(ctx) {
   return { body: { access: row(ctx, s.c), emailed: s.emailed, emailError: s.emailError } };
 }
 
-module.exports = { list, give, resend };
+module.exports = { list, give, resend, grant, baseUrl };

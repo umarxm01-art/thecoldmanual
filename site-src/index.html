@@ -389,10 +389,26 @@
         <dl id="pay-rows"></dl>
         <ol class="next">
           <li><span>Send <span data-cfg="price"></span> to either account above</span></li>
-          <li><span>Send your payment screenshot and your email address to <a id="pay-contact" href="#"></a></span></li>
-          <li>We email your access code once the payment is confirmed</li>
+          <li>Send us your payment screenshot with the form below</li>
+          <li>We check it and email you a sign-up link, usually within a few hours</li>
           <li>Make your account and start day one</li>
         </ol>
+        <form class="paid-form" id="paid-form" novalidate>
+          <h3>I've paid. Here are my details</h3>
+          <div class="pf-field"><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" maxlength="60" required></div>
+          <div class="pf-field"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" autocomplete="email" maxlength="254" required><small>Your sign-up link is sent here.</small></div>
+          <div class="pf-field"><label for="pf-wa">WhatsApp number (optional)</label><input id="pf-wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="03xx xxxxxxx"></div>
+          <div class="pf-field"><label for="pf-method">Paid by</label><select id="pf-method" name="method"><option value="jazzcash">JazzCash</option><option value="bank">Bank transfer</option><option value="easypaisa">Easypaisa</option><option value="other">Other</option></select></div>
+          <div class="pf-field"><label for="pf-ref">Transaction ID (optional)</label><input id="pf-ref" name="reference" maxlength="60" autocomplete="off"></div>
+          <div class="pf-field"><label for="pf-shot">Payment screenshot</label><input id="pf-shot" name="screenshot" type="file" accept="image/*"><img id="pf-preview" alt="Your screenshot" hidden></div>
+          <p class="pf-err" id="pf-err" role="alert"></p>
+          <button class="btn primary" type="submit" id="pf-send">Send payment details</button>
+          <p class="fine">Trouble with the form? Send your screenshot and email to <a id="pay-contact" href="#"></a>.</p>
+        </form>
+        <div class="paid-done" id="paid-done" tabindex="-1" hidden role="status">
+          <b>Thanks, we've got your details</b>
+          <p>We'll check the payment and email your sign-up link to <span id="pd-email"></span>, usually within a few hours (10am to 10pm Pakistan time). Check your spam folder if it doesn't arrive.</p>
+        </div>
       </div>
       <div class="guarantee"><b>Our promise</b><span data-cfg="refund"></span><a href="terms.html#refund">Read the refund policy</a></div>
       <p class="fine legal-agree">By paying, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
