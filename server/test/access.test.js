@@ -78,3 +78,26 @@ test("mail settings come from the environment and default to GoDaddy", () => {
   assert.equal(c.mail.from, "support@thecoldmanual.com"); assert.equal(c.appUrl, "https://thecoldmanual.com");
   assert.equal(buildConfig({ NODE_ENV: "test" }).mail.user, "");
 });
+
+test("email API (Brevo / Resend) is used before SMTP and gets the right request", async () => {
+  const c = buildConfig({ NODE_ENV: "test", BREVO_API_KEY: "k1", MAIL_REPLY_TO: "support@thecoldmanual.com" });
+  assert.equal(c.mail.api, "brevo"); assert.equal(c.mail.from, "support@thecoldmanual.com");
+  const { sendMail, mailOn } = require("../src/mail"); assert.equal(mailOn(c), true);
+  const real = global.fetch, calls = [];
+  global.fetch = async (url, o) => { calls.push({ url, o }); return { ok: calls.length < 3, status: 401, text: async () => "bad key" }; };
+  try {
+    c.mail.user = "support@thecoldmanual.com"; c.mail.pass = "smtp-pass"; /* SMTP set too: the API still wins */
+    assert.deepEqual(await sendMail(c, { to: "a@x.com", subject: "S", text: "T", html: "<p>T</p>" }), { sent: true });
+    const b = JSON.parse(calls[0].o.body);
+    assert.equal(calls[0].url, "https://api.brevo.com/v3/smtp/email"); assert.equal(calls[0].o.headers["api-key"], "k1");
+    assert.deepEqual(b.sender, { name: "The Cold Manual", email: "support@thecoldmanual.com" }); assert.deepEqual(b.to, [{ email: "a@x.com" }]);
+    assert.deepEqual(b.replyTo, { email: "support@thecoldmanual.com" }); assert.equal(b.subject, "S"); assert.equal(b.htmlContent, "<p>T</p>"); assert.equal(b.textContent, "T");
+    const r = buildConfig({ NODE_ENV: "test", MAIL_API: "resend", MAIL_API_KEY: "k2", MAIL_FROM: "hi@thecoldmanual.com" });
+    await sendMail(r, { to: "b@x.com", subject: "S", text: "T", html: "H" });
+    const rb = JSON.parse(calls[1].o.body);
+    assert.equal(calls[1].url, "https://api.resend.com/emails"); assert.equal(calls[1].o.headers.Authorization, "Bearer k2"); assert.equal(rb.from, "The Cold Manual <hi@thecoldmanual.com>"); assert.deepEqual(rb.to, ["b@x.com"]);
+    const bad = await sendMail(c, { to: "a@x.com", subject: "S", text: "T", html: "H" });
+    assert.equal(bad.sent, false); assert.match(bad.error, /could not be sent/);
+  } finally { global.fetch = real; }
+});
+

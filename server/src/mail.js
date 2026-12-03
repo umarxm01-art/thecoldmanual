@@ -1,9 +1,20 @@
 "use strict";
-/* Sends email through an SMTP mailbox (GoDaddy by default). Off until SMTP_USER and SMTP_PASS are set.
-   Tests pass cfg.mail.send to capture messages instead of sending them. */
+/* Sends email through an email API over HTTPS (Brevo or Resend, set MAIL_API_KEY), or else an SMTP mailbox (GoDaddy by default, SMTP_USER and SMTP_PASS).
+   The API comes first because Render's free plan blocks outgoing SMTP. Tests pass cfg.mail.send to capture messages instead of sending them. */
 let transport = null, transportKey = "";
 
-function mailOn(cfg) { const m = cfg.mail || {}; return !!(m.send || (m.host && m.user && m.pass)); }
+const apiOn = (m) => !!(m.apiKey && (m.api === "brevo" || m.api === "resend") && m.from);
+function mailOn(cfg) { const m = cfg.mail || {}; return !!(m.send || apiOn(m) || (m.host && m.user && m.pass)); }
+
+/* one message through the Brevo or Resend HTTP API */
+async function viaApi(m, msg) {
+  const to = [].concat(msg.to), from = msg.from, reply = msg.replyTo || undefined;
+  const req = m.api === "brevo"
+    ? { url: "https://api.brevo.com/v3/smtp/email", headers: { "api-key": m.apiKey }, body: { sender: { name: from.name, email: from.address }, to: to.map((email) => ({ email })), replyTo: reply ? { email: reply } : undefined, subject: msg.subject, htmlContent: msg.html, textContent: msg.text } }
+    : { url: "https://api.resend.com/emails", headers: { Authorization: "Bearer " + m.apiKey }, body: { from: from.name + " <" + from.address + ">", to, reply_to: reply, subject: msg.subject, html: msg.html, text: msg.text } };
+  const r = await fetch(req.url, { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Accept: "application/json" }, req.headers), body: JSON.stringify(req.body), signal: AbortSignal.timeout(20000) });
+  if (!r.ok) throw new Error(m.api + " " + r.status + ": " + (await r.text().catch(() => "")).slice(0, 300));
+}
 
 async function sendMail(cfg, msg) {
   const m = cfg.mail || {};
@@ -11,6 +22,7 @@ async function sendMail(cfg, msg) {
   const full = Object.assign({ from: { name: m.fromName || "The Cold Manual", address: m.from || m.user }, replyTo: m.replyTo || undefined }, msg);
   try {
     if (m.send) await m.send(full);
+    else if (apiOn(m)) await viaApi(m, full);
     else {
       const key = [m.host, m.port, m.user].join("|");
       if (!transport || transportKey !== key) {

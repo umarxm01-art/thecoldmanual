@@ -51,7 +51,7 @@ function Payments() {
   const c = d ? d.counts : null;
   return <>
     <div className="filters" role="group" aria-label="Filter payments">{PST.map(([k, l]) => <button key={k} type="button" aria-pressed={st === k} onClick={() => { setSt(k); setDone(null); setRej(null); }}>{l}{c && c[k] != null ? " (" + c[k] + ")" : ""}</button>)}</div>
-    {d && !d.mailOn && <p className="muted small">Email isn't set up yet, so buyers won't get emails. Add SMTP_USER and SMTP_PASS on Render to switch it on. Until then, approve and use Send on WhatsApp.</p>}
+    {d && !d.mailOn && <p className="muted small">Email isn't set up yet, so buyers won't get emails. Add BREVO_API_KEY on Render to switch it on. Until then, approve and use Send on WhatsApp.</p>}
     {err && <p className="err" role="alert">{err}</p>}
     {done && done.kind === "approved" && <div className={"callout" + (done.emailed ? "" : " warn")} role="status">
       <b>{done.emailed ? "Approved. Sign-up link emailed to " + done.access.email : "Approved for " + done.access.email + ", but no email was sent"}</b>
@@ -119,7 +119,7 @@ function GiveAccess() {
         <p><code>{done.access.code}</code> <button type="button" className="btn sm" onClick={() => copy(done.access.link)}>Copy sign-up link</button> <a className="btn sm" href={"https://wa.me/?text=" + encodeURIComponent(wa(done.access))} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a></p>
       </div>}
     </form>
-    {d && !d.mailOn && <p className="muted small">Email isn't set up yet, so buyers won't get an email. Add SMTP_USER and SMTP_PASS on Render to switch it on. Until then, use Copy sign-up link or Send on WhatsApp.</p>}
+    {d && !d.mailOn && <p className="muted small">Email isn't set up yet, so buyers won't get an email. Add BREVO_API_KEY on Render to switch it on. Until then, use Copy sign-up link or Send on WhatsApp.</p>}
     {d && (d.items.length === 0 ? <div className="panel"><p style={{ margin: 0 }}>Nobody yet. People you give access to appear here.</p></div> :
       <div className="tbl-wrap"><table><thead><tr><th>Buyer</th><th>Given</th><th>Status</th><th></th></tr></thead><tbody>
         {d.items.map((a) => <tr key={a.id}><td><b>{a.name || a.email}</b>{a.name && <div className="muted small">{a.email}</div>}{a.note && <div className="muted small">{a.note}</div>}</td>
