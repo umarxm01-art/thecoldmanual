@@ -297,7 +297,11 @@ test("1:1 call upsell: request, guard, admin queue, webhook payment, cancel", as
   const m = (await t.member("m@x.com", code[0].code)).cookie, m2 = (await t.member("m2@x.com", code[1].code)).cookie;
   const off = await t.call("GET", "/api/offers", undefined, { cookie: m }); assert.equal(off.status, 200); assert.equal(off.json.call.enabled, true); assert.ok(off.json.call.price);
   const bad = await t.call("POST", "/api/offers/call", { offer: "x" }, { cookie: m }); assert.equal(bad.status, 400);
-  const form = { offer: "AI answering for plumbers", stage: "outreach-no-calls", problem: "Owners hang up in the first seconds.", whatsapp: "+92 300 1234567", slot: "evening" };
+  const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+  assert.equal(off.json.call.price, "Rs 15,000"); assert.ok(off.json.call.bank);
+  const form = { offer: "AI answering for plumbers", stage: "outreach-no-calls", problem: "Owners hang up in the first seconds.", whatsapp: "+92 300 1234567", slot: "evening", proof: PNG };
+  assert.equal((await t.call("POST", "/api/offers/call", { ...form, proof: "" }, { cookie: m })).status, 400, "a payment screenshot is required");
+  assert.equal((await t.call("POST", "/api/offers/call", { ...form, proof: "data:text/html;base64,PGI+" }, { cookie: m })).status, 400, "only images");
   const r = await t.call("POST", "/api/offers/call", form, { cookie: m }); assert.equal(r.status, 201); assert.equal(r.json.request.status, "requested");
   assert.equal((await t.call("POST", "/api/offers/call", form, { cookie: m })).status, 409, "one open request at a time");
   assert.equal((await t.call("PUT", "/api/kv/adm_call", { value: { status: "done" } }, { cookie: m })).status, 403, "members cannot edit it");
@@ -308,6 +312,10 @@ test("1:1 call upsell: request, guard, admin queue, webhook payment, cancel", as
   const paid = await t.call("POST", "/api/webhooks/payment", { email: "m@x.com", product: "call", reference: "pay_c1" }, h); assert.equal(paid.json.changed, true);
   assert.equal((await t.call("GET", "/api/kv", undefined, { cookie: m })).json.data.adm_call.status, "paid");
   const uid = list.json.requests[0].uid;
+  assert.equal(list.json.requests[0].proof, true);
+  assert.ok(!("adm_callproof" in (await t.call("GET", "/api/kv", undefined, { cookie: m })).json.data), "the screenshot is not sent with every sync");
+  assert.equal((await t.call("GET", "/api/admin/requests/" + uid + "/proof", undefined, { cookie: ac })).json.proof, PNG);
+  assert.equal((await t.call("GET", "/api/admin/requests/" + uid + "/proof", undefined, { cookie: m })).status, 403);
   const p = await t.call("PATCH", "/api/admin/requests/" + uid, { status: "booked", when: "Tue 7pm", note: "See you then" }, { cookie: ac }); assert.equal(p.json.request.status, "booked"); assert.equal(p.json.request.when, "Tue 7pm");
   assert.equal((await t.call("POST", "/api/offers/call/cancel", {}, { cookie: m })).status, 409, "paid requests are not cancelled from the app");
   await t.call("POST", "/api/kv/reset", { confirm: "RESET" }, { cookie: m });

@@ -25,6 +25,9 @@ window.OSI_CFG = {
   founderVideoPoster: "",
   /* Welcome video for new members, shown on their first screen in the portal: a YouTube link, about 60 seconds on how to use it. Leave "" to hide. */
   welcomeVideo: "", /* optional still image for an .mp4, e.g. "img/umar-poster.jpg" */
+  /* Video course: where the 40 lesson videos (.mp4 + .jpg poster) are served from. "" = the copies inside the portal (/app/videos/).
+     To serve them from a CDN or storage bucket instead, upload client/public/videos/ there and put the folder URL here, e.g. "https://cdn.example.com/videos/". */
+  videoBase: "",
 
   supportEmail: "support@thecoldmanual.com",
   applyUrl: "",
@@ -34,7 +37,7 @@ window.OSI_CFG = {
   legalName: "Umar M.",
   legalCity: "Islamabad, Pakistan",
   /* Honest price anchor shown under "Everything you get". Leave "" to hide. */
-  anchor: "Live client-hunting programs in Pakistan charge Rs 40,000 and more. Remote closing academies abroad charge $2,000 to $8,000. One hour with Umar on a 1:1 call is Rs 10,000. The manual is the whole method, with the plan, tools and practice included.",
+  anchor: "Live client-hunting programs in Pakistan charge Rs 40,000 and more. Remote closing academies abroad charge $2,000 to $8,000. One hour with Umar on a 1:1 call is Rs 15,000. The manual is the whole method, with the plan, tools and practice included.",
   /* Only a real, dated reason, e.g. "Founding member price until 30 November". Never a fake countdown. Leave "" to hide. */
   launchNote: "Founding member price: first 50 members only",
   /* Real results only, e.g. { n: "214", label: "meetings booked by members in their first 30 days" }. Hidden while empty. Never put an estimate here. */

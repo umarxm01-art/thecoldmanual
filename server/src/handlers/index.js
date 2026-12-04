@@ -53,6 +53,7 @@ module.exports = [
   { m: "DELETE", p: "/api/admin/users/:id", a: "admin", h: admin.deleteUser },
   { m: "GET", p: "/api/admin/requests", a: "admin", h: offers.adminList },
   { m: "PATCH", p: "/api/admin/requests/:uid", a: "admin", h: offers.adminPatch },
+  { m: "GET", p: "/api/admin/requests/:uid/proof", a: "admin", h: offers.adminProof },
   { m: "GET", p: "/api/admin/orgs", a: "admin", h: admin.listOrgs },
   { m: "POST", p: "/api/admin/orgs", a: "admin", h: admin.createOrg },
   { m: "GET", p: "/api/admin/orgs/:id", a: "admin", h: org.admin.overview },

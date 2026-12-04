@@ -39,12 +39,13 @@ function CallOffer({ off }) {
         <li>On the call, we find the one thing holding you back and fix it together.</li>
         <li>You leave with a written plan for the next 14 days, and the notes the same day.</li>
       </ul>
+      <ol className="how3" aria-label="How it works"><li><b>Pay by bank transfer</b><span>Details are on the next page.</span></li><li><b>Send the form</b><span>With a screenshot of your payment.</span></li><li><b>We message you on WhatsApp</b><span>To confirm and agree a time.</span></li></ol>
       {off.credit && <p className="small muted">If you join the 60-day client acquisition sprint within 14 days, the call fee comes off the sprint price.</p>}
     </div>
     <div className="offer-side">
       <div className="offer-price">{off.price}</div>
       <p className="small muted">One payment, one call</p>
-      {open ? null : <a className="btn primary" href="#/upgrades/call">Request a call</a>}
+      {open ? null : <a className="btn primary" href="#/upgrades/call">Book your call</a>}
     </div>
     {r && <CallStatus r={r} off={off} />}
   </section>;
@@ -52,10 +53,11 @@ function CallOffer({ off }) {
 
 function CallStatus({ r, off }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState("");
+  const wa = (r.form && r.form.whatsapp) || "your WhatsApp";
   const steps = [
-    ["requested", "Request sent", "We read it before the call."],
-    ["paid", "Payment", r.status === "requested" ? (off.payUrl ? "Pay to confirm your place. We confirm within one working day." : "We'll send you the payment link on WhatsApp within one working day.") : "Paid. Thank you."],
-    ["booked", "Book a time", r.when ? "Booked for " + r.when + "." : r.status === "paid" ? "Pick a time that suits you." : "You can pick a time once payment is confirmed."],
+    ["requested", "Request and payment sent", "Sent " + fmtDate(r.at) + ". We check your payment within one working day."],
+    ["paid", "Payment confirmed", r.status === "requested" ? "We'll confirm it on WhatsApp." : "Confirmed. Thank you."],
+    ["booked", "Time agreed on WhatsApp", r.when ? "Your call: " + r.when + "." : "We'll message you on " + wa + " to agree a time."],
     ["done", "Call done", r.status === "done" ? "Your notes and 14-day plan are on the way." : "We send the notes and plan the same day."]
   ];
   const order = ["requested", "paid", "booked", "done"], at = order.indexOf(r.status);
@@ -67,42 +69,84 @@ function CallStatus({ r, off }) {
   return <div className="offer-status" aria-label="Your call request">
     <h3>Your request</h3>
     <ol className="steps">
-      {steps.map(([k, t, d], i) => <li key={k} className={r.status === "done" || i <= at ? "done" : i === at + 1 ? "now" : ""}>
-        <b>{t}</b><span>{d}</span>
-        {k === "paid" && r.status === "requested" && off.payUrl && <a className="btn sm primary" href={off.payUrl} target="_blank" rel="noopener noreferrer">Pay {off.price}</a>}
-        {k === "booked" && r.status === "paid" && off.bookUrl && <a className="btn sm primary" href={off.bookUrl} target="_blank" rel="noopener noreferrer">Pick a time</a>}
-      </li>)}
+      {steps.map(([k, t, d], i) => <li key={k} className={r.status === "done" || i <= at ? "done" : i === at + 1 ? "now" : ""}><b>{t}</b><span>{d}</span></li>)}
     </ol>
     {r.note && <p className="small"><b>From us:</b> {r.note}</p>}
-    {r.status === "requested" && <p className="small muted">Changed your mind? <button type="button" className="linkish" onClick={cancel} disabled={busy}>Cancel this request</button></p>}
+    {r.status === "requested" && <p className="small muted">Need to change something? Message us on WhatsApp, or <button type="button" className="linkish" onClick={cancel} disabled={busy}>cancel this request</button>.</p>}
     {err && <p className="err" role="alert">{err}</p>}
+  </div>;
+}
+
+/* shrink a photo or screenshot to a JPEG small enough to send (about 1400px on the long side) */
+function shrink(file) {
+  return new Promise((res, rej) => {
+    if (!file || !/^image\//.test(file.type)) return rej(new Error("Choose an image: a screenshot or photo of your payment."));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      let out = "";
+      for (const [max, q] of [[1400, 0.82], [1100, 0.7], [900, 0.6]]) {
+        const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/jpeg", q); if (out.length < 850000) break;
+      }
+      URL.revokeObjectURL(url); out.length < 900000 ? res(out) : rej(new Error("That image is too large. Try a cropped screenshot."));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That file couldn't be read. Try a JPG or PNG screenshot.")); };
+    img.src = url;
+  });
+}
+
+function BankCard({ off }) {
+  const b = off.bank || {}, rows = [["Bank", b.name], ["Account title", b.title], ["Account number", b.account], ["IBAN", b.iban], ["Mobile wallet", b.wallet]].filter((x) => x[1]);
+  return <div className="pay-card">
+    <div className="pay-top"><span className="cv-k">Step 1 · Pay</span><b className="pay-amt">{off.price}</b><span className="small">by bank transfer, for one {off.minutes}-minute call</span></div>
+    {rows.length ? <dl className="pay-rows">{rows.map(([k, v]) => <React.Fragment key={k}><dt>{k}</dt><dd><span>{v}</span><button type="button" className="btn sm" onClick={() => { if (window.OSI && window.OSI.ui) window.OSI.ui.copy(v); }}>Copy</button></dd></React.Fragment>)}</dl>
+      : <p className="small">Bank details are being added. Message us on WhatsApp for them.</p>}
+    <p className="small pay-note">Use your name as the payment reference, then take a screenshot of the confirmation.</p>
   </div>;
 }
 
 function CallForm({ off }) {
   const cur = openCallRequest();
-  const [f, setF] = useState({ offer: "", stage: "", problem: "", goal: "", whatsapp: "", slot: "any" }), [err, setErr] = useState(""), [busy, setBusy] = useState(false);
+  const [f, setF] = useState({ offer: "", stage: "", problem: "", goal: "", whatsapp: "", slot: "any" }), [proof, setProof] = useState(""), [pname, setPname] = useState(""), [err, setErr] = useState(""), [busy, setBusy] = useState(false), [drag, setDrag] = useState(false);
   if (cur) return <><div className="page-head"><h1>1:1 strategy call</h1><p>You already have a request in progress.</p></div><a className="btn" href="#/upgrades">See your request</a></>;
   if (!off.enabled) return <div className="page-head"><h1>1:1 strategy call</h1><p>Calls are not available right now.</p></div>;
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  async function pick(file) { setErr(""); try { setProof(await shrink(file)); setPname(file.name); } catch (x) { setErr(x.message); } }
   async function send(e) {
-    e.preventDefault(); setErr(""); setBusy(true);
-    try { const r = await api("POST", "/offers/call", f); store.setServer("adm_call", r.request); toast("Request sent"); window.location.hash = "#/upgrades"; } catch (x) { setErr(x.message); } finally { setBusy(false); }
+    e.preventDefault(); setErr("");
+    if (!proof) { setErr("Attach a screenshot of your payment."); return; }
+    setBusy(true);
+    try { const r = await api("POST", "/offers/call", { ...f, proof }); store.setServer("adm_call", r.request); toast("Request sent. We'll message you on WhatsApp."); window.location.hash = "#/upgrades"; } catch (x) { setErr(x.message); } finally { setBusy(false); }
   }
   return <>
     <div className="crumbs"><a href="#/upgrades">Upgrades</a> / 1:1 strategy call</div>
-    <div className="page-head"><h1>Request a 1:1 call</h1><p>Five quick answers so the call starts with your real problem. You pay after we've read them.</p></div>
-    <form className="panel call-form" onSubmit={send} noValidate>
-      <div className="field"><label htmlFor="cf-offer">What do you sell, and to whom?</label><input id="cf-offer" value={f.offer} onChange={set("offer")} placeholder="AI call answering for plumbers in Texas" maxLength={200} /></div>
-      <div className="field"><label htmlFor="cf-stage">Where are you right now?</label><select id="cf-stage" value={f.stage} onChange={set("stage")}><option value="">Choose one</option>{STAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
-      <div className="field"><label htmlFor="cf-problem">What's holding you back?</label><textarea id="cf-problem" value={f.problem} onChange={set("problem")} placeholder="Owners hang up in the first 20 seconds, and my emails get no replies." maxLength={1200} /></div>
-      <div className="field"><label htmlFor="cf-goal">What would make this call worth it? <span className="muted">(optional)</span></label><textarea id="cf-goal" value={f.goal} onChange={set("goal")} placeholder="A script I'm confident in and a plan to book my first meetings." maxLength={600} style={{ minHeight: 70 }} /></div>
-      <div className="fields">
-        <div className="field"><label htmlFor="cf-wa">WhatsApp number</label><input id="cf-wa" value={f.whatsapp} onChange={set("whatsapp")} placeholder="+92 300 1234567" inputMode="tel" maxLength={30} /></div>
-        <div className="field"><label htmlFor="cf-slot">Best time for you</label><select id="cf-slot" value={f.slot} onChange={set("slot")}>{SLOTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+    <div className="page-head"><h1>Book your 1:1 call</h1><p>Pay, tell us about your situation, attach the payment screenshot. We confirm and agree a time with you on WhatsApp.</p></div>
+    <form className="call-form2" onSubmit={send} noValidate>
+      <BankCard off={off} />
+      <div className="panel">
+        <p className="cv-k">Step 2 · About you</p>
+        <div className="field"><label htmlFor="cf-offer">What do you sell, and to whom?</label><input id="cf-offer" value={f.offer} onChange={set("offer")} placeholder="AI call answering for plumbers in Texas" maxLength={200} /></div>
+        <div className="field"><label htmlFor="cf-stage">Where are you right now?</label><select id="cf-stage" value={f.stage} onChange={set("stage")}><option value="">Choose one</option>{STAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+        <div className="field"><label htmlFor="cf-problem">What's holding you back?</label><textarea id="cf-problem" value={f.problem} onChange={set("problem")} placeholder="Owners hang up in the first 20 seconds, and my emails get no replies." maxLength={1200} /></div>
+        <div className="field"><label htmlFor="cf-goal">What would make this call worth it? <span className="muted">(optional)</span></label><textarea id="cf-goal" value={f.goal} onChange={set("goal")} placeholder="A script I'm confident in and a plan to book my first meetings." maxLength={600} style={{ minHeight: 70 }} /></div>
+        <div className="fields">
+          <div className="field"><label htmlFor="cf-wa">WhatsApp number</label><input id="cf-wa" value={f.whatsapp} onChange={set("whatsapp")} placeholder="+92 300 1234567" inputMode="tel" maxLength={30} /></div>
+          <div className="field"><label htmlFor="cf-slot">Best time for you</label><select id="cf-slot" value={f.slot} onChange={set("slot")}>{SLOTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+        </div>
       </div>
+      <div className="panel">
+        <p className="cv-k">Step 3 · Payment screenshot</p>
+        <label className={"drop" + (drag ? " over" : "") + (proof ? " has" : "")} onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); pick(e.dataTransfer.files[0]); }}>
+          <input type="file" accept="image/*" className="sr" onChange={(e) => pick(e.target.files[0])} />
+          {proof ? <><img src={proof} alt="Your payment screenshot" /><span><b>{pname || "Screenshot attached"}</b><span className="small muted">Tap to choose a different one</span></span></>
+            : <><span className="drop-ic" aria-hidden="true">↑</span><span><b>Attach your payment screenshot</b><span className="small muted">Tap to choose, or drop the image here. JPG or PNG.</span></span></>}
+        </label>
+      </div>
+      <div className="next-step"><span className="ns-ic" aria-hidden="true">✓</span><span><b>What happens next</b><span className="small">We check your payment and message you on WhatsApp within one working day to confirm and agree a time.</span></span></div>
       {err && <p className="err" role="alert">{err}</p>}
-      <div className="row between" style={{ marginTop: 18 }}><span className="small muted">Price: {off.price}, paid after we confirm.</span><button className="btn primary" type="submit" disabled={busy}>{busy ? "Sending..." : "Send request"}</button></div>
+      <div className="row between" style={{ marginTop: 12 }}><span className="small muted">{off.price} · {off.minutes} minutes on video</span><button className="btn primary" type="submit" disabled={busy}>{busy ? "Sending..." : "Send request"}</button></div>
     </form>
   </>;
 }

@@ -137,7 +137,7 @@
     h += '<div class="section-head"><h2>Practise it</h2></div><div class="lrows tool-list">' + x.practice.map(function (p) { return '<a class="prow" href="' + p[0] + '"><b>' + esc(p[1]) + "</b><span>" + esc(p[2]) + "</span></a>"; }).join("") + "</div>";
     h += '<p class="help-line">Stuck on this step? <a href="#/upgrades">Book a 1:1 strategy call</a> and we’ll work through it with you.</p>';
     if (nxp) h += '<p class="row"><a class="btn" href="#/pillar/' + nxp.k + '">Next: ' + esc(pillarName(nxp)) + "</a></p>";
-    return { html: h, route: "pillar/" + k, crumbs: '<a href="#/programs">Modules</a> / ' + esc(pillarName(x)) };
+    return { html: h, route: "pillar/" + k, crumbs: '<a href="#/programs">Reading library</a> / ' + esc(pillarName(x)) };
   }
   var QI = {
     play: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3.5h9l3 3V16.5H4z"/><path d="M7 9h6M7 12h4"/></svg>',
@@ -180,13 +180,13 @@
   }
   function vPrograms() {
     document.title = "Modules | The Cold Manual";
-    return { html: '<div class="page-head"><h1>Modules</h1><p>' + O.P.length + " modules in four pillars: offer, outreach, appointment setting and closing, then running it as a business. Work through them in order, or skip ahead when you need a specific skill this week.</p></div>" + pillarStrip(currentPillar()) + PILLARS.map(function (x) { return pillarSection(x, true); }).join(""), route: "programs" };
+    return { html: '<div class="page-head"><h1>Reading library</h1><p>Every written lesson in full: ' + O.L.length + " lessons in " + O.P.length + " topics, each with a short quiz. The <a href=\"#/course\">course</a> is the fastest path; come here to go deeper on one skill.</p></div>" + pillarStrip(currentPillar()) + PILLARS.map(function (x) { return pillarSection(x, true); }).join(""), route: "programs" };
   }
   function vProgram(id) {
     var p = O.P[id - 1]; if (!p) return v404();
     document.title = p.title + " | The Cold Manual";
     var pr = progOf(p.id);
-    return { html: '<div class="mod-head" data-m="' + p.id + '"><span class="no" aria-hidden="true">' + p.id + "</span><h1>" + esc(p.title) + "</h1><p>" + esc(p.blurb) + '</p><div class="prog"><div class="bar"><i style="width:' + pg(pr.n, pr.t) + '%"></i></div><span>' + pr.n + " of " + pr.t + ' lessons done</span></div></div><div class="lrows">' + lessonsOf(p.id).map(lrow).join("") + "</div>", route: "p/" + id, crumbs: '<a href="#/programs">Modules</a> / ' + esc(p.title) };
+    return { html: '<div class="mod-head" data-m="' + p.id + '"><span class="no" aria-hidden="true">' + p.id + "</span><h1>" + esc(p.title) + "</h1><p>" + esc(p.blurb) + '</p><div class="prog"><div class="bar"><i style="width:' + pg(pr.n, pr.t) + '%"></i></div><span>' + pr.n + " of " + pr.t + ' lessons done</span></div></div><div class="lrows">' + lessonsOf(p.id).map(lrow).join("") + "</div>", route: "p/" + id, crumbs: '<a href="#/programs">Reading library</a> / ' + esc(p.title) };
   }
   function vLesson(id) {
     var l = getL(id); if (!l) return v404();
@@ -198,7 +198,7 @@
     h += '<section class="notes"><label for="nt">Your notes</label><textarea id="nt" placeholder="What will you change after this lesson?">' + esc(notes()[l.id] || "") + "</textarea></section>";
     h += '<div class="lesson-actions no-print"><div class="row"><button type="button" class="btn ' + (dn ? "" : "primary") + '" id="mark">' + (dn ? "Marked complete (undo)" : "Mark complete") + '</button><button type="button" class="btn" id="bm" aria-pressed="' + !!bm + '">' + (bm ? "Saved" : "Save lesson") + "</button></div><div class=\"row\">" + (prev ? '<a class="btn sm" href="#/l/' + prev.id + '">Previous</a>' : "") + (next ? '<a class="btn sm signal" href="#/l/' + next.id + '">Next lesson</a>' : '<a class="btn sm signal" href="#/cert">Certificate</a>') + "</div></div></div>";
     h += '<aside class="lesson-aside" aria-label="On this page"><h5>On this page</h5><ol>' + m.outline.map(function (o) { return '<li><a href="#/l/' + l.id + '" data-jump="' + o.id + '">' + esc(o.t) + "</a></li>"; }).join("") + (l.call ? '<li><a href="#/l/' + l.id + '" data-jump="callx">Annotated call</a></li>' : "") + '<li><a href="#/l/' + l.id + '" data-jump="quiz">Quiz</a></li></ol>' + "</aside></article>";
-    return { html: h, route: "l/" + id, crumbs: '<a href="#/programs">Modules</a> / <a href="#/p/' + p.id + '">' + esc(p.title) + "</a> / Lesson " + l.id, after: function () { lessonBind(l); } };
+    return { html: h, route: "l/" + id, crumbs: '<a href="#/programs">Reading library</a> / <a href="#/p/' + p.id + '">' + esc(p.title) + "</a> / Lesson " + l.id, after: function () { lessonBind(l); } };
   }
   function lessonBind(l) {
     var qwrap = document.getElementById("quiz"), ans = {}, right = 0;

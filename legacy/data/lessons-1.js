@@ -209,12 +209,21 @@ md:`
 1. **Read** the lesson once. Watch how the annotated call uses the idea.
 2. **Answer** the quiz. Read the explanation even when you were right.
 3. **Do the drill the same day.** This is what changes your results.
-4. **Say it out loud.** Use the communication drills and the roleplay lab. Reading a script silently does not train your mouth.
+4. **Say it out loud.** Use Practice, by voice when you can. Reading a script silently does not train your mouth.
 5. **Record and review.** Record practice and real calls. Score them with the scorecard or the Call and email review.
 6. **Review weekly.** Check your scoreboard, pick the weakest stage, and revisit the matching lesson.
 
-## Practise like the best teams
-Top sales teams roleplay every working day, often for an hour, before they touch the phones. They break skills into behaviours you can see and hear: "paused for three seconds after the price", "asked a follow-up question before answering the objection". Coach yourself the same way. Vague goals like "be more confident" do not train anything.
+## Follow the plan, not your mood
+The 30-day plan on Today tells you what to do each day. Do today's jobs, then your outreach, then stop. Don't read ahead for hours: one lesson used the same day beats five lessons read and forgotten.
+
+## The shape of a good day
+1. **Today's jobs** from the plan (30 to 60 minutes).
+2. **A 10 to 15 minute warm-up** in Practice: one quick rep or one conversation, by voice.
+3. **Your outreach block** (about 2 hours): your daily hundred, tapped in on Today as you go (lesson 1.7).
+4. **Log it and check in** with your accountability partner.
+
+## Practise little and often
+Practice should sharpen your outreach, not replace it. A short warm-up every day, or one to two hours a week, is plenty. Break skills into behaviours you can see and hear: "paused after the price", "asked a follow-up question before answering the objection". Vague goals like "be more confident" don't train anything.
 
 ## Confidence follows skill
 You do not need to feel confident to start. Confidence is what skill feels like from the inside. Do the reps and it arrives.

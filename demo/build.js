@@ -17,7 +17,7 @@ function copyDir(a, b) { fs.mkdirSync(b, { recursive: true }); for (const f of f
 copyDir(pub, out);
 esbuild.build({ entryPoints: [path.join(__dirname, "entry.js")], bundle: true, minify: true, format: "esm", platform: "browser", target: "es2020", outdir: path.join(out, "assets"), entryNames: "index",
   jsx: "automatic", loader: { ".js": "jsx" }, define: { "process.env.NODE_ENV": '"production"', "process.env": "{}", __dirname: '"/"', "require.main": "undefined" }, plugins: [shim], logLevel: "warning", nodePaths: (process.env.NODE_PATH || "").split(path.delimiter).filter(Boolean) }).then(() => {
-  const rel = (s) => s.replace(/(["'(])\/app\/(img|fonts)\//g, "$1$2/").replace(/"\/site\/(terms|privacy)\.html"/g, '"site/$1.html"').replace(/href="\/site\/"/g, 'href="site/index.html"').replace(/"\/site\/"/g, '"site/index.html"');
+  const rel = (s) => s.replace(/(["'(])\/app\/(img|fonts|videos)\//g, "$1$2/").replace(/"\/site\/(terms|privacy)\.html"/g, '"site/$1.html"').replace(/href="\/site\/"/g, 'href="site/index.html"').replace(/"\/site\/"/g, '"site/index.html"');
   const js = path.join(out, "assets", "index.js"); fs.writeFileSync(js, rel(fs.readFileSync(js, "utf8")));
   fs.writeFileSync(path.join(out, "app-fonts.css"), fs.readFileSync(path.join(out, "app-fonts.css"), "utf8").replace(/\/app\/fonts\//g, "fonts/"));
   let html = fs.readFileSync(path.join(root, "client", "index.html"), "utf8").replace(/\/app\//g, "").replace('<script type="module" src="/src/main.jsx"></script>', '<link rel="stylesheet" href="assets/index.css">\n<script type="module" src="assets/index.js"></script>').replace("<title>The Cold Manual</title>", "<title>The Cold Manual Demo</title>");

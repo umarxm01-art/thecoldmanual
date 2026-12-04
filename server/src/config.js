@@ -38,7 +38,8 @@ function buildConfig(env) {
     /* AI help (review, typed roleplay, scorecard, offer, lead check, replies). Off until AI_PROVIDER and AI_API_KEY are set. */
     ai: buildAi(env),
     /* upsells: set these in .env */
-    offers: { call: { enabled: env.CALL_ENABLED !== "0", price: env.CALL_PRICE || "Rs 10,000", minutes: +env.CALL_MINUTES || 60, payUrl: env.CALL_PAY_URL || "", bookUrl: env.CALL_BOOK_URL || "" } }
+    offers: { call: { enabled: env.CALL_ENABLED !== "0", price: env.CALL_PRICE || "Rs 15,000", minutes: +env.CALL_MINUTES || 60, payUrl: env.CALL_PAY_URL || "", bookUrl: env.CALL_BOOK_URL || "",
+      bank: { name: env.CALL_BANK_NAME || "", title: env.CALL_ACCOUNT_TITLE || "", account: env.CALL_ACCOUNT_NUMBER || "", iban: env.CALL_IBAN || "", wallet: env.CALL_WALLET || "" } } }
   };
   if (prod && cfg.secret.length < 32) throw new Error("SESSION_SECRET must be set to at least 32 random characters in production.");
   if (!cfg.secret) cfg.secret = "dev-only-secret-change-me-dev-only-secret";

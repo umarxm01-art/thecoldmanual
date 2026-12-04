@@ -99,7 +99,13 @@ function Teams() {
 }
 
 const STAGE = { "not-started": "Not started outreach", "outreach-no-calls": "Reaching out, no calls", "calls-no-closes": "Calls, no closes", closing: "Closing some deals", scaling: "Building a team or system" };
-const ST = [["requested", "Requested"], ["paid", "Paid"], ["booked", "Booked"], ["done", "Done"], ["cancelled", "Cancelled"]];
+const ST = [["requested", "New (check payment)"], ["paid", "Payment confirmed"], ["booked", "Time agreed"], ["done", "Done"], ["cancelled", "Cancelled"]];
+function Proof({ uid }) {
+  const [img, setImg] = useState(""), [err, setErr] = useState("");
+  async function load() { setErr(""); try { const r = await api("GET", "/admin/requests/" + uid + "/proof"); setImg(r.proof); } catch (x) { setErr(x.message); } }
+  if (img) return <a href={img} target="_blank" rel="noopener noreferrer" className="proof-thumb"><img src={img} alt="Payment screenshot" /></a>;
+  return <><button type="button" className="btn sm" onClick={load}>View screenshot</button>{err && <span className="err small"> {err}</span>}</>;
+}
 function Calls() {
   const [f, setF] = useState(""), [d, load, err, setErr] = useLoad("/admin/requests" + (f ? "?status=" + f : ""));
   async function patch(r, body) { setErr(""); try { await api("PATCH", "/admin/requests/" + r.uid, body); load(); } catch (x) { setErr(x.message); } }
@@ -117,11 +123,12 @@ function Calls() {
           <dt>Holding them back</dt><dd>{r.form.problem}</dd>
           {r.form.goal && <><dt>Wants from the call</dt><dd>{r.form.goal}</dd></>}
           <dt>WhatsApp</dt><dd><a href={"https://wa.me/" + r.form.whatsapp.replace(/[^0-9]/g, "")} target="_blank" rel="noopener noreferrer">{r.form.whatsapp}</a> <button type="button" className="btn sm" onClick={() => copy(r.form.whatsapp)}>Copy</button></dd>
+          <dt>Payment</dt><dd>{r.proof ? <Proof uid={r.uid} /> : <span className="muted">No screenshot</span>}</dd>
           <dt>Best time</dt><dd>{{ morning: "Morning (9am to 12pm PKT)", afternoon: "Afternoon (12pm to 5pm PKT)", evening: "Evening (5pm to 10pm PKT)", any: "Any time" }[r.form.slot] || r.form.slot}</dd>
         </dl>
         <div className="fields">
           <div className="field"><label htmlFor={"w-" + r.uid}>Booked for</label><input id={"w-" + r.uid} defaultValue={r.when || ""} placeholder="Tue 4 Nov, 7pm PKT" onBlur={(e) => e.target.value !== (r.when || "") && patch(r, { when: e.target.value })} /></div>
-          <div className="field"><label htmlFor={"n-" + r.uid}>Note to the member</label><input id={"n-" + r.uid} defaultValue={r.note || ""} placeholder="Shown on their Upgrades page" onBlur={(e) => e.target.value !== (r.note || "") && patch(r, { note: e.target.value })} /></div>
+          <div className="field"><label htmlFor={"n-" + r.uid}>Note to the member</label><input id={"n-" + r.uid} defaultValue={r.note || ""} placeholder="Shown on their call page" onBlur={(e) => e.target.value !== (r.note || "") && patch(r, { note: e.target.value })} /></div>
         </div>
       </div>)}
   </>;
