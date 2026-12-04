@@ -1088,7 +1088,8 @@
   /* ---------- Daily outreach numbers (shown inside the 30-day plan) ---------- */
   var SPR_CH = [["dials", "Calls dialled"], ["emails", "Cold emails sent"], ["dms", "Social messages"], ["looms", "Video messages"], ["fu", "Follow-ups"]];
   var SPR_PRESET = {
-    starter: { l: "Part-time starter (about 2 hours a day)", t: { dials: 25, emails: 25, dms: 10, looms: 2, fu: 10 } },
+    hundred: { l: "The daily hundred (about 2 hours)", t: { dials: 25, emails: 35, dms: 25, looms: 5, fu: 10 } },
+    starter: { l: "Lighter: 70 a day", t: { dials: 25, emails: 25, dms: 10, looms: 2, fu: 10 } },
     setter: { l: "Full-time appointment setter", t: { dials: 80, emails: 40, dms: 20, looms: 5, fu: 25 } },
     agency: { l: "Agency owner doing outreach", t: { dials: 20, emails: 50, dms: 15, looms: 5, fu: 15 } },
     custom: { l: "Custom targets", t: null }
@@ -1113,8 +1114,8 @@
   };
   O.sprintRender = function (root, opt) {
     opt = opt || {};
-    var D = { start: isoDate(new Date()), preset: "starter", days: "5", t: JSON.parse(JSON.stringify(SPR_PRESET.starter.t)), log: {}, sel: "", remind: "19:00", wa: "", past: [] };
-    var S = load("sprint", D), save = saver("sprint", S); if (opt.start && S.start !== opt.start) { S.start = opt.start; save(); } if (!S.log || typeof S.log !== "object") S.log = {}; if (!S.t) S.t = JSON.parse(JSON.stringify(SPR_PRESET.starter.t)); if (!Array.isArray(S.past)) S.past = [];
+    var D = { start: isoDate(new Date()), preset: "hundred", days: "5", t: JSON.parse(JSON.stringify(SPR_PRESET.hundred.t)), log: {}, sel: "", remind: "19:00", wa: "", past: [] };
+    var S = load("sprint", D), save = saver("sprint", S); if (opt.start && S.start !== opt.start) { S.start = opt.start; save(); } if (!S.log || typeof S.log !== "object") S.log = {}; if (!S.t) S.t = JSON.parse(JSON.stringify(SPR_PRESET.hundred.t)); if (!Array.isArray(S.past)) S.past = [];
     root.innerHTML = '<div id="sp-setup"></div><div id="sp-head"></div><div class="panel" id="sp-log"></div><div class="panel" id="sp-grid"></div><div class="panel" id="sp-tot"></div><div class="panel" id="sp-tools"></div>';
     function today() { return isoDate(new Date()); }
     function C() { return O.sprintCalc(S); }

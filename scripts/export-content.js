@@ -34,7 +34,7 @@ O.L.forEach((l) => { const k = String(O.TOOL_ALIAS[l.tool] || l.tool || "").spli
 let QA = []; try { QA = require(path.join(root, "content-src", "answers.js")).build(O); } catch (e) { bad.push(e.message); }
 if (bad.length) { console.error("Content problems:\n - " + bad.join("\n - ")); process.exit(1); }
 
-const out = { QA: QA, P: O.P, L: O.L, PB: O.PB, PB_CATS: O.PB_CATS, OBJ: O.OBJ, OBJ_CATS: O.OBJ_CATS, CAD: O.CAD, SC: O.SC, SCR: O.SCR, CAL: O.CAL, RP: O.RP, RP_TAGS: O.RP_TAGS, NICHES: O.NICHES, NICHE_CATS: O.NICHE_CATS, PROMPTS: O.PROMPTS, PROMPT_RULES: O.PROMPT_RULES, DLV: O.DLV, DRILLS: O.DRILLS, CLEAR: O.CLEAR, CLEAR_FLAGS: O.CLEAR_FLAGS, SOUNDS: O.SOUNDS, TRACK: O.TRACK, PL, TOOLS: O.TOOLS.map((t) => ({ key: t.key, title: t.title, desc: t.desc, lessons: t.lessons })) };
+const out = { QA: QA, P: O.P, L: O.L, PB: O.PB, PB_CATS: O.PB_CATS, OBJ: O.OBJ, OBJ_CATS: O.OBJ_CATS, CAD: O.CAD, SC: O.SC, SCR: O.SCR, CAL: O.CAL, RP: O.RP, RP_TAGS: O.RP_TAGS, RP_META: O.RP_META, NICHES: O.NICHES, NICHE_CATS: O.NICHE_CATS, PROMPTS: O.PROMPTS, PROMPT_RULES: O.PROMPT_RULES, DLV: O.DLV, DRILLS: O.DRILLS, CLEAR: O.CLEAR, CLEAR_FLAGS: O.CLEAR_FLAGS, SOUNDS: O.SOUNDS, TRACK: O.TRACK, PL, TOOLS: O.TOOLS.map((t) => ({ key: t.key, title: t.title, desc: t.desc, lessons: t.lessons })) };
 ["CAL", "OBJ_CATS", "SCR", "SC", "CAD"].forEach((k) => { if (out[k] == null) { console.error("Missing " + k); process.exit(1); } });
 const dest = path.join(root, "server", "content", "content.json");
 fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, JSON.stringify(out));

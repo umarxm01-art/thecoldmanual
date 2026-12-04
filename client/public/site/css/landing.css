@@ -453,11 +453,113 @@ html { scroll-padding-top: 72px; }
 .legal-top a { font-size: 14px; }
 @media (max-width: 520px) { .legal { padding: 32px 0 48px; } .legal h1 { font-size: 32px; line-height: 40px; } }
 
-/* repeated call to action after each main section, with a WhatsApp option for people not ready to buy */
-.sec-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 40px; }
-.sec-cta .btn { min-height: 48px; padding: 0 24px; font-size: 15px; }
-.sec-cta .wa-line, .hero-wa, .close-wa { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted); }
-.hero-wa { margin-top: 12px; }
-.close-wa { margin-top: 16px; }
+
+/* ---- v5: shorter page, one idea per section, more air ----
+   Order follows the buying decision: outcome, problem, system, practice, plan, who's behind it, fit, comparison, offer, questions, close. */
+body { font-size: 17px; line-height: 28px; }
+.sec { padding: clamp(72px, 9vw, 128px) 0; border-top: 0; }
+.sec-head { max-width: 600px; margin-bottom: 48px; }
+.sec-head > p { font-size: 18px; line-height: 28px; color: var(--text-2); }
+.sec-head.center { margin-inline: auto; text-align: center; }
+.split { gap: 48px clamp(40px, 7vw, 96px); align-items: center; }
+#problem .split, #practice .split { align-items: start; }
+#practice .lab { margin-top: 32px; }
+
+/* hero: fewer lines, a bigger promise, one button and one quiet link */
+.hero { min-height: min(calc(100svh - 56px), 820px); }
+.hero .lede { font-size: 19px; line-height: 30px; max-width: 46ch; color: var(--text-2); margin-bottom: 0; }
+.hero .cta { align-items: center; gap: 12px 24px; margin-top: 32px; }
+.hero .btn.primary { min-height: 52px; padding: 0 24px; font-size: 16px; }
+.text-link { color: var(--text); font-size: 15px; line-height: 24px; text-underline-offset: 4px; text-decoration-color: var(--border-active); }
+.text-link::after { content: " \2193"; }
+.text-link:hover { text-decoration-color: var(--text); }
+.hero .assure { margin-top: 20px; }
+.hero .hero-wa { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.hero-wa .wa-link { color: var(--text); text-underline-offset: 3px; }
+
+/* the numbers: one quiet row */
+.facts { padding: 0 0 64px; }
+.facts .wrap { padding-top: 28px; }
+
+/* the four steps: four cards side by side */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: none; }
+.steps li { margin: 0; padding: 28px 24px 32px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-panel); }
+.s-num { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 24px; border-radius: 50%; background: var(--primary); color: var(--on-primary); font: 400 18px/1 var(--serif); }
+.steps h3 { font: 400 22px/28px var(--serif); margin: 0 0 10px; }
+.steps p { margin: 0; font-size: 15px; line-height: 24px; color: var(--text-2); }
+@media (max-width: 1040px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } .steps li { padding: 20px 20px 24px; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 16px; } .s-num { grid-row: span 2; margin: 0; } }
+
+/* the plan: centred heading, the ruled line, the five parts */
+#plan .sec-head { max-width: 640px; }
+.days li { padding: 20px 0; }
+.aside-note { margin-inline: auto; text-align: center; }
+.sec-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 48px; }
+.sec-cta.center { flex-direction: column; justify-content: center; }
+.sec-cta .btn { min-height: 52px; padding: 0 24px; font-size: 16px; }
+.sec-cta .wa-line, .close-wa { margin: 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+.close-wa { margin-top: 12px; }
 .wa-line .wa-link { color: var(--text); text-underline-offset: 3px; }
-@media (max-width: 600px) { .sec-cta .btn { width: 100%; } .sec-cta { gap: 12px; } }
+
+/* founder: the photo carries it */
+.founder { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.f-photo { max-width: 440px; }
+.founder h2 { font-size: clamp(26px, 2.6vw, 34px); margin-bottom: 20px; }
+.f-text .kicker { margin-bottom: 12px; }
+.f-text p:not(.kicker):not(.sign) { color: var(--text-2); }
+
+/* fit: the "skip it" side is quieter */
+.who h3 { font-size: 26px; }
+.who .fit-skip li { color: var(--text-2); }
+
+/* comparison: four columns now, narrower */
+.cmp { min-width: 680px; font-size: 15px; line-height: 22px; }
+.cmp th, .cmp td { padding: 14px 12px; }
+.cmp-note { text-align: center; margin-inline: auto; }
+
+/* offer: the list, then everything else folded */
+.price { align-items: start; }
+.stack-list li { padding: 14px 0 14px 28px; }
+.stack-list li::before { top: 14px; }
+.more { margin-top: 16px; border-top: 1px solid var(--border-strong); }
+.more + .more { margin-top: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.more summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary > span { font-size: 16px; line-height: 24px; color: var(--text); }
+.more summary small { grid-column: 1; font-size: 14px; line-height: 20px; color: var(--muted); }
+.more summary::after { content: "+"; grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--muted); font-size: 20px; }
+.more[open] summary::after { content: "\2212"; }
+.more .toc, .more .tools { padding-bottom: 24px; }
+.more .tools { grid-template-columns: minmax(0, 1fr); }
+.price-box { position: sticky; top: 80px; padding: 36px 32px; }
+@media (max-width: 860px) { .price-box { position: static; } }
+
+/* questions: heading and a way out on the left */
+.faq h2 { grid-row: auto; margin-bottom: 12px; }
+.faq-head { grid-row: 1 / span 10; }
+.faq-head .wa-line { margin: 0; font-size: 15px; color: var(--text-2); }
+@media (max-width: 760px) { .faq-head { grid-row: auto; margin-bottom: 24px; } }
+
+/* close */
+.close { background: var(--canvas); }
+.close h2 { font-size: clamp(30px, 3.4vw, 42px); }
+.close .btn { min-height: 52px; padding: 0 28px; font-size: 16px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; line-height: 26px; }
+  .sec { padding: 64px 0; }
+  .sec-head { margin-bottom: 32px; }
+  .sec-head > p, .hero .lede { font-size: 17px; line-height: 27px; }
+  .hero .cta { flex-direction: column; align-items: stretch; }
+  .hero .text-link { text-align: center; }
+  .sec-cta .btn { width: 100%; }
+}
+
+/* v5 overrides above set desktop columns, so stack them again on smaller screens */
+@media (max-width: 900px) {
+  .split, #practice .split, #problem .split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .founder { grid-template-columns: minmax(0, 1fr); }
+  .f-photo { max-width: 320px; }
+}

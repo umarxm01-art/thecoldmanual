@@ -23,7 +23,9 @@ function makeContent(j) {
   return { qa, lessons: j.L, raw: JSON.stringify(j), etag: '"demo"', catalog: { lessonIds, lessonTitles, scenarios, track: j.TRACK && j.TRACK.days ? { days: j.TRACK.days, checkpoints: j.TRACK.checkpoints } : null }, meta };
 }
 
-const cfg = buildConfig({ NODE_ENV: "development", SESSION_SECRET: "demo-secret-demo-secret-demo-secret-0001", PREVIEW_CODE: DEMO.code, ADMIN_EMAIL: DEMO.admin, ADMIN_PASSWORD: DEMO.password, AI_PROVIDER: "sample" });
+/* a tiny stand-in payment screenshot for the sample request */
+const DEMO_PROOF = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+const cfg = buildConfig({ NODE_ENV: "development", SESSION_SECRET: "demo-secret-demo-secret-demo-secret-0001", PREVIEW_CODE: DEMO.code, ADMIN_EMAIL: DEMO.admin, ADMIN_PASSWORD: DEMO.password, AI_PROVIDER: "sample", CALL_BANK_NAME: "[Your bank]", CALL_ACCOUNT_TITLE: "Umar M.", CALL_ACCOUNT_NUMBER: "[Account number]", CALL_IBAN: "[IBAN]" });
 const db = createMemoryDb(), content = makeContent(contentJson), d = createDispatcher({ db, cfg, content });
 let ipn = 0;
 const nextIp = () => "10.9." + Math.floor(++ipn / 250) + "." + (ipn % 250);
@@ -71,7 +73,7 @@ async function seedDemo() {
     if (p.sp) await put("t_sprint", p.sp);
     if (p.trk) { const st = new Date(); st.setHours(0, 0, 0, 0); st.setDate(st.getDate() - p.trk.ago + 1); const tick = {}; for (let dd = 1; dd < p.trk.ago; dd++) tick[dd + ".0"] = tick[dd + ".1"] = tick[dd + ".2"] = tick[dd + ".3"] = 1;
       await put("trk", { start: iso(st), tick, out: p.trk.out, flag: {} }); }
-    if (p.email === "ali@demo.test") await call(jar, "POST", "/api/offers/call", { offer: "Storm-season call answering for roofers in Florida", stage: "calls-no-closes", problem: "I get owners on calls but they say they'll think about it and go quiet.", goal: "A closing script I trust.", whatsapp: "+92 321 5550101", slot: "evening" });
+    if (p.email === "ali@demo.test") await call(jar, "POST", "/api/offers/call", { offer: "Storm-season call answering for roofers in Florida", stage: "calls-no-closes", problem: "I get owners on calls but they say they'll think about it and go quiet.", goal: "A closing script I trust.", whatsapp: "+92 321 5550101", slot: "evening", proof: DEMO_PROOF });
   }
 }
 const ready = seedDemo().catch((e) => { console.error("Demo setup failed", e); });

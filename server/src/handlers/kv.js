@@ -1,7 +1,7 @@
 "use strict";
 const { HttpError, KV_KEY } = require("../util/misc");
 
-async function all(ctx) { return { body: { data: await ctx.db.kvAll(ctx.user.id) } }; }
+async function all(ctx) { const data = await ctx.db.kvAll(ctx.user.id); delete data.adm_callproof; return { body: { data } }; }
 async function put(ctx) {
   const key = ctx.params.key; if (!KV_KEY.test(key)) throw new HttpError(400, "Invalid key.");
   if (key.startsWith("adm_")) throw new HttpError(403, "That entry is managed by the team.");

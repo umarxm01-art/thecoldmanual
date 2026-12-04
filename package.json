@@ -2,7 +2,6 @@
   "name": "outbound-si",
   "version": "2.0.0",
   "private": true,
-  "engines": { "node": ">=20" },
   "description": "The Cold Manual: sales training platform with accounts, skill map and team dashboard (MERN)",
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install --include=dev",

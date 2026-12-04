@@ -700,4 +700,334 @@ drill:"Do your first weekly review this week using the table. Write your one cha
 quiz:[["You sent plenty of emails but got very few replies. Where's the problem most likely?",["Volume","The list or the message","Meeting reminders","Your close rate"],1,"Volume is fine; the list or message isn't connecting."],["How many changes should you make each week?",["As many as possible","One","None","Five"],1,"One change at a time shows you exactly what made the difference."],["Meetings are booked but many don't show. What do you fix?",["Your opener","Confirmations and reminders","Your list","Your price"],1,"Show-up rate depends on confirmation and reminders."]]
 });
 
+
+/* ---------------- v5.4: five lessons that close the gaps ---------------- */
+
+L({ p:1, n:7, t:"The daily hundred: volume first, then skill", min:11,
+idea:"Most beginners don't fail because their words are bad. They fail because they send too few. Do a hundred outreach actions every working day, and let the numbers show you what to fix.",
+src:"",
+tool:"funnel",
+md:`
+## The problem nobody admits
+When outreach doesn't work, people blame the script, the niche, the tool or the market. Look at their numbers and the real cause is usually simpler: they sent 15 messages on Monday, 4 on Tuesday, and nothing on Wednesday because they were "fixing the offer".
+
+Skill matters. But at the start, **volume beats skill**. A person with average words who reaches out 100 times a day will book meetings. A person with perfect words who reaches out 10 times a day mostly won't, and won't have enough results to learn from either.
+
+## The daily hundred
+Every working day, do **100 outreach actions**. An action is anything that puts you in front of one real prospect:
+
+| Counts | Doesn't count |
+|---|---|
+| A cold email sent | Researching leads |
+| A DM or connection message | Editing your script |
+| A call dialled (answered or not) | Watching a training |
+| A short personal video sent | Planning tomorrow |
+| A follow-up to someone who went quiet | Designing your logo |
+
+Research, writing and practice are important. They just happen **before** or **after** your hundred, not instead of it.
+
+## Ramp up, don't jump in
+You won't hit 100 on day one, and you don't need to. The 30-day plan ramps you up:
+
+- **Days 8 to 10:** half your target. Get the routine working.
+- **Days 11 to 14:** three quarters. Speed comes from repetition.
+- **Day 15 onwards:** the full target, every working day.
+
+A part-time setter with two hours can reach 100 with a mix like 35 emails, 25 DMs, 25 calls, 5 videos and 10 follow-ups. Emails and DMs are fast. Calls and videos are slower but warmer.
+
+## Why it works
+1. **The numbers become readable.** With 500 touches a week you can see clearly whether the problem is replies, conversations or meetings. With 50 you are guessing.
+2. **Rejection stops being personal.** When you have 99 more to do, one rude reply is just one number.
+3. **Skill grows faster.** You get more practice in a week than most people get in a month.
+4. **It keeps going when you don't feel like it.** A number you hit is easier to keep than a feeling.
+
+## Same time, same place
+Block the same two hours every working day, ideally when US owners are working (your evening in Pakistan). Put it in your calendar for the whole month on day 1. Treat it like a job you would get fired from for missing.
+
+## What "good" looks like after two weeks
+Roughly, from 1,000 touches across channels, a beginner might see:
+
+| Step | Rough range |
+|---|---|
+| Replies or answered calls | 30 to 80 |
+| Real conversations | 10 to 25 |
+| Meetings booked | 2 to 6 |
+
+These are rough ranges, not promises. Your niche, list and offer move them a lot. The point is that **you can't get to step four without step one**.
+
+## Common mistakes
+- **Stopping to fix things too early.** Don't change your message after 20 sends. Give one version at least 100 touches before you judge it.
+- **Counting research as work.** If it didn't reach a prospect, it isn't in the hundred.
+- **Doing it all on one channel.** Spread it out so one bad channel doesn't sink your week.
+- **Skipping follow-ups.** People who went quiet are already warmer than new leads. Follow-ups count.
+
+> Keep this handy
+> Volume first. When you're hitting your number every day, make each step better. Only after that, try something new.
+`,
+drill:"Open your calendar now and block the same two hours for every working day of the next 30 days. Then write your own mix of 100 actions (for example 35 emails, 25 DMs, 25 calls, 5 videos, 10 follow-ups) and set it as your target on the Today page.",
+quiz:[["In the first weeks, what usually decides results most?",["How clever your script is","How many outreach actions you do each day","Your logo","Which CRM you use"],1,"Volume gives you results and the data to improve. Clever words with low volume rarely book meetings."],["Which of these counts towards your daily hundred?",["Researching ten leads","Rewriting your opener","A follow-up to someone who went quiet","Watching a lesson"],2,"Only actions that reach a real prospect count. Follow-ups count."],["You've sent your new email 30 times with no replies. What should you do?",["Rewrite it immediately","Give it at least 100 sends before judging it","Switch niches","Stop emailing"],1,"Thirty sends is too few to judge. Keep one version for at least 100 touches."]]
+});
+
+L({ p:14, n:8, t:"Why their current way fails, and why yours works", min:13,
+idea:"People don't buy because your service is good. They buy when they believe their current way can't get them the result, and your way can. Name both clearly, and your messages start shifting beliefs instead of listing features.",
+src:"",
+tool:"offer",
+md:`
+## Every owner already has a 'way'
+The plumber already answers calls himself. The dentist already has a front desk. The salon owner already posts on Instagram. You're never selling into a gap where nothing exists. You're asking them to **stop doing something they're used to**.
+
+So the real question in their head isn't "is this good?" It's: **"why isn't what I'm doing now enough, and why would your way work when other things haven't?"**
+
+If your message doesn't answer that, they'll agree it sounds nice and change nothing.
+
+## Two short explanations you need
+**1. Why their current way fails.** Not "they're doing it wrong". The real cause, in plain words.
+
+> "Voicemail isn't the problem. The problem is that people with a burst pipe don't leave messages. They call the next plumber."
+
+**2. Why your way works.** The one thing about how you do it that fixes that cause.
+
+> "Every call gets answered by a person-sounding assistant in under three rings, and the job is booked straight into your calendar."
+
+When these two lines connect, the owner sees the logic: *my way fails because of this, their way fixes exactly this*. That's far stronger than "we're the best" or a list of features.
+
+## Find the real cause
+Ask yourself, and later ask the owner:
+- What have they already tried? (Hiring, ads, a website, an agency, doing it themselves.)
+- Why did each one not fully work? Look for the **cause**, not the symptom.
+- What would have to be true for the problem to disappear?
+
+| Niche | What they try | Why it fails | What your way changes |
+|---|---|---|---|
+| Plumbers | Call back from voicemail at night | Urgent callers don't wait | Calls answered and booked live |
+| Dentists | Front desk follows up new enquiries | Desk is busy with patients in the chair | A dedicated follow-up within 5 minutes |
+| Salons | More Instagram posts | Posts reach the same followers | Messages to past clients who stopped coming |
+| Agencies | Founder does outreach when free | Outreach stops when client work gets busy | Outreach runs every day under their name |
+
+## The beliefs your message has to shift
+Before anyone books a meeting, they need to believe four things:
+1. **The problem is real and costing me.** (Use their numbers, not yours.)
+2. **It's not my fault, and it's not hopeless.** The cause is the method, not them.
+3. **This way can fix the cause.** Your one-line explanation.
+4. **This person can deliver it.** Proof, honesty and specifics.
+
+These four are the message version of the seven beliefs in lesson 1.4: in a first message you only have room for these.
+
+Most beginner messages jump to belief 4 ("we're experts, 10 years, top rated"). Start at 1 and 2. If they don't believe the problem is real and fixable, your credentials don't matter.
+
+## Speak to what they actually want
+Owners say they want "more leads". What they really want is underneath: evenings with their family, not worrying about payroll, being the best-known company in their town, not depending on one big client. Mention the deeper want once, briefly, in their words. Don't overdo it.
+
+> "So you're not checking voicemail at 10 pm."
+
+## Put it to work
+- **In your opener:** name the cause, not your product. "Plumbers tell me they lose jobs when nobody picks up after hours."
+- **In emails and DMs:** one line on why the current way fails, one line on what's different, one question.
+- **On the call:** let them describe what they tried and why it didn't work. Then your explanation lands as the answer to their own story.
+
+## Common mistakes
+- **Insulting their current way.** "Your front desk is failing you" makes them defend it. Blame the method, never the person.
+- **Inventing a fancy name** for your method. Plain words are more believable.
+- **Explaining too much.** One sentence each. If it takes a paragraph, you don't understand it yet.
+
+> Keep this handy
+> Their way fails because ___. My way works because ___. If you can't fill both blanks in one sentence each, your messages will sound like everyone else's.
+`,
+drill:"For your niche, fill in: what owners already try, why it fails (the real cause), and what your way changes. Then rewrite your one-line offer and your call opener so they name the cause, not your product.",
+quiz:[["A dentist says 'we already have a front desk for that'. What's the strongest response?",["Your front desk isn't good enough","Ask how they handle enquiries while patients are in the chair","List your features","Offer a discount"],1,"Find the real cause with a question. Never attack the person or team."],["Which belief should most messages build first?",["That you're an expert","That the problem is real and fixable","That your price is low","That you have a big team"],1,"If they don't believe the problem is real and fixable, your credentials don't matter."],["What's the best way to describe how your method works?",["A clever brand name","One plain sentence linked to the cause","A full page of features","Technical jargon"],1,"One plain sentence that fixes the cause they recognise."]]
+});
+
+L({ p:8, n:7, t:"Ask, don't assume: curious questions and tone", min:12,
+idea:"The fastest way to lose a sales call is to assume what the buyer wants. Ask instead, in a curious tone, and let each question build on their last answer.",
+src:"",
+tool:"discovery",
+md:`
+## Assumptions sound like pressure
+Beginners say things like:
+- "So obviously you want more customers..."
+- "I'm sure you're losing a lot of money on this."
+- "When we start working together..."
+
+Each one assumes something the buyer hasn't said. The buyer feels pushed, even if your intention is good, and starts defending.
+
+Compare:
+
+| Assuming | Asking |
+|---|---|
+| "You obviously want more jobs." | "Is getting more jobs a priority right now, or is it something else?" |
+| "You're losing a lot of calls." | "What usually happens to calls when everyone's out on a job?" |
+| "When we start..." | "If it looked like a fit, what would you want to see first?" |
+| "This will fix it." | "From what you've said, this might help. Would it be worth walking through?" |
+
+Asking feels slower. It's actually faster, because the buyer stops resisting.
+
+## Know why you're asking
+Every question on a sales call should have a job. Before the call, know what each question is for:
+- **Situation:** what they do now. ("How do you handle new enquiries today?")
+- **Problem:** what's not working, and for how long. ("What's not working about that?")
+- **Cause:** why it happens. ("Why do you think that keeps happening?")
+- **Impact:** what it costs, in their numbers. ("What does that cost you in a typical month?")
+- **Want:** what better looks like. ("If it was fixed, what would be different?")
+- **Consequence:** what happens if nothing changes. ("What happens if it's still like this in six months?")
+- **Commitment:** whether they want to act now. ("Is this something you want to fix now, or later in the year?")
+
+If a question doesn't serve one of these, cut it. Interesting questions that don't move the call ("what CRM do you use?") make calls long and unfocused.
+
+## Build on their last answer
+Good questions don't come from a list in order. They come from **what they just said**.
+
+> Owner: "We miss some calls in the evening."
+> Weak: "Okay. Next question: how many employees do you have?"
+> Strong: "When you say some, is that a couple a week, or more like a few a day?"
+
+Repeat a word they used, and ask about it. This shows you listened and takes the conversation deeper.
+
+## Tone changes the answer
+The same words can land completely differently:
+- **Curious, rising tone:** "What happens to those calls?" sounds like genuine interest. They explain.
+- **Concerned, slower tone:** "And how long has that been going on?" makes them feel the weight of it.
+- **Flat, fast tone:** sounds like a form. They give short answers.
+
+Slow down on the important questions. Leave a pause after you ask. Silence feels long to you, but it gives them time to think, and the second sentence they say is usually the honest one.
+
+## Stay tentative, even when presenting
+Even your pitch should leave them room:
+> "Based on what you've told me, what we do **might** actually help with the evening calls. Would it make sense if I showed you how?"
+
+"Might" and "would it make sense" sound weaker on paper. On a real call they make you sound trustworthy, and people say yes more easily to things they don't feel pushed into.
+
+## Common mistakes
+- **Planning your next line while they talk.** You miss the detail that matters. Keep your next question written down, so you can listen.
+- **Asking two questions at once.** They'll answer the easier one.
+- **Agreeing for them.** "Right?" "Makes sense?" at the end of every sentence. Let them agree on their own.
+- **Using clever-sounding questions you can't deliver.** If a question needs perfect tone and you're not there yet, use a simpler one.
+
+> Keep this handy
+> Ask, don't assume. Know why you're asking. Build on their last answer. Slow down on the questions that matter.
+`,
+drill:"Write your seven questions (situation, problem, cause, impact, want, consequence, commitment) for your niche. Then rewrite three sentences from your current call script that assume something, so they ask instead.",
+quiz:[["Which line is assumptive?",["What happens to calls after hours?","You're obviously losing a lot of jobs.","How long has that been going on?","What would better look like?"],1,"It states a conclusion the buyer hasn't reached. Ask instead."],["The owner says 'we miss some calls'. What's the best next question?",["How many employees do you have?","When you say some, how many is that in a week?","Do you want to sign up?","What CRM do you use?"],1,"Build on their last answer, using their own words."],["Why leave a pause after an important question?",["To look busy","The second thing they say is often the honest answer","It's polite","To check your notes"],1,"Silence gives them time to think and say more."]]
+});
+
+L({ p:9, n:6, t:"Keep the presentation short: show less, deliver more", min:10,
+idea:"Once the buyer has told you the problem, the cost and what they want, the presentation should take minutes, not an hour. Show only what solves what they said, and keep something back for after they buy.",
+src:"",
+tool:"proposal",
+md:`
+## Long presentations lose deals
+After a good discovery, beginners get nervous and show everything: every feature, every case study, every slide. The buyer's attention drops, new doubts appear ("do I need all that?"), and the call that felt like a yes ends with "let me think about it".
+
+If discovery was done well, the buyer already wants the solution. Your presentation just has to connect **their problem** to **your fix**.
+
+## The three-part presentation
+For each problem they told you about, in their words:
+1. **What they said.** "You mentioned about 15 calls a week go to voicemail after 6 pm."
+2. **What changes.** "Those calls get answered and booked straight into your calendar."
+3. **Check.** "Would that handle the evening problem?"
+
+Do that for their two or three biggest problems, then stop. Five minutes is often enough. Ten is plenty.
+
+| Instead of | Do this |
+|---|---|
+| A 20-slide deck | One screen, or just talking |
+| Every feature you have | Only what solves what they said |
+| Your company history | One line of proof, if they ask |
+| "And another thing..." | "Is there anything else you'd need to see?" |
+
+## Undersell, then overdeliver
+Don't promise everything on the call. Show enough for them to make a confident decision, and let the rest be a pleasant surprise after they buy. That leads to happier clients, fewer refunds and more referrals. Clients who were oversold look for what's missing. Clients who were sold honestly notice what's extra.
+
+## Let them sell themselves
+After each part, ask a short check question and wait:
+- "How would that work for you?"
+- "Would that solve it?"
+- "What would that mean for your evenings?"
+
+When they explain back to you why it helps, they're convincing themselves. That's worth more than anything you could add.
+
+## When to stop
+Stop presenting when:
+- They start asking about price, start dates or how it works next. They're ready.
+- You've covered their top problems.
+- You notice yourself saying "and also...".
+
+Then move to the next step: "Based on everything, does it make sense to look at how we'd start?"
+
+## Common mistakes
+- **Presenting to fill silence.** Silence after a check question is them thinking. Let it happen.
+- **Showing features they didn't ask for.** Each extra feature is another thing to doubt.
+- **Defending before they object.** Don't answer worries they haven't raised.
+- **Reading slides.** Look at them, talk about their numbers.
+
+> Keep this handy
+> Their problem, your fix, a check question. Two or three times. Then stop.
+`,
+drill:"Take one real or practice prospect. Write their top three problems in their words, then one sentence each for what changes, and one check question for each. Practise saying it in under five minutes.",
+quiz:[["After a strong discovery, how long should the presentation usually take?",["An hour","A few minutes to ten minutes","Exactly 30 minutes","As long as possible"],1,"If discovery was good, a short presentation tied to their problems is enough."],["What should each part of the presentation start with?",["Your company history","What the buyer said, in their words","Your price","A list of features"],1,"Start from their problem, then show what changes."],["Why keep some value back for after they buy?",["To charge more later","Happier clients, fewer refunds and more referrals","Because you forgot","To make the call shorter"],1,"Honest selling plus pleasant surprises after the sale builds trust."]]
+});
+
+L({ p:11, n:6, t:"Fix one thing at a time", min:12,
+idea:"Results improve fastest when you change one thing, give it enough attempts, and measure it. Know whether a problem is what you're doing or how you're doing it, and keep follow-up and referrals in every week.",
+src:"",
+tool:"funnel",
+md:`
+## Why most people stay stuck
+A bad week happens. So they change the niche, the opener, the email, the price and the channel, all at once. Next week is a little better or a little worse, and they have no idea why. They keep changing everything and never find what actually works.
+
+The fix is boring and powerful: **change one thing at a time**.
+
+## The one-change rule
+1. **Pick your weakest number** from the weekly review (lesson 16.8).
+2. **Change one thing** that affects it. Only one.
+3. **Keep everything else the same** for at least 100 attempts, or one full week.
+4. **Compare** the number to last week.
+5. **Keep it or undo it.** Then pick the next weakest number.
+
+This is why your opener should be the same for everyone for a while. If every call starts differently, you can't tell what's working.
+
+## What to change for each weak number
+
+| Weak number | Likely cause | One change to try |
+|---|---|---|
+| Few replies or answers | List or first line | New list source, or a new first line only |
+| Replies but few real conversations | Message doesn't hit a real problem | Name the cause they recognise (lesson 14.8) |
+| Conversations but few meetings | The ask | Ask for a short meeting with two times, every time |
+| Meetings booked, few held | Confirmations | Invite plus a reminder the morning before |
+| Meetings held, few clients | Discovery or offer | Ask more about cost and consequence (lesson 8.7) |
+
+## Is it what you're doing, or how you're doing it?
+When something isn't working, ask one question: **did I make the wrong choice, or did I do the right thing badly?**
+- **How you're doing it:** you asked the right question but rushed it, mumbled, or forgot to ask for the meeting. This is easier to fix: practise it in Practice until it's automatic.
+- **What you're doing:** you're calling businesses that can't afford you, or pitching before asking. Change the decision, not the delivery.
+
+Check the basics first. Many people rewrite their whole script when the real problem is that they speak too fast or too quietly. Record one call and listen. Fix delivery before words.
+
+## Follow-up is a quarter of your sales
+Many deals don't close on the first call. In most service businesses, a good share of sales, often a quarter or more, comes from following up with people who said "not now". Every week:
+- Follow up every open proposal.
+- Follow up every no-show.
+- Follow up everyone who said "later", on the date they gave you.
+
+## Ask every client for an introduction
+When someone is happy, ask: "Who else do you know who runs a business like yours and might have the same problem?" Help them by suggesting who: a supplier, a friend in the trade, someone from their old job. An introduction from a happy client is the warmest lead you'll ever get.
+
+## Adjust your filters to your pipeline
+- **Pipeline thin?** Loosen your filters. Talk to more people, even if not all are perfect. Practice is never wasted.
+- **Pipeline full?** Tighten your filters. Spend your time on the best-fit owners.
+
+## Practise a little, often
+Practice matters, but it shouldn't replace outreach. Fifteen minutes a day, or one to two hours a week, in Practice is plenty. The rest of your time goes to real conversations.
+
+## Common mistakes
+- Judging a change after 20 attempts.
+- Changing things in a good week because you're bored.
+- Forgetting follow-up because new leads feel more exciting.
+- Getting a happy client and never asking for an introduction.
+
+> Keep this handy
+> One weak number. One change. 100 attempts. Keep it or undo it.
+`,
+drill:"From your last week of numbers, write your weakest number, its likely cause, and the one change you'll test for the next 100 attempts. Then list every open proposal, no-show and 'later' and put a follow-up date next to each.",
+quiz:[["Your replies are low. How many things should you change this week?",["Everything","One","Three","None"],1,"One change at a time shows you exactly what worked."],["You asked the right questions but rushed them. What kind of problem is that?",["What you're doing","How you're doing it","The niche","The price"],1,"It's delivery. Practise until it's automatic."],["Your pipeline is thin. What should you do with your filters?",["Tighten them","Loosen them and talk to more people","Stop outreach","Change niche"],1,"When the pipeline is thin, loosen filters and get more conversations."]]
+});
 })(window.OSI);
