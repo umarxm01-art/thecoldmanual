@@ -48,7 +48,7 @@ services:
       - key: CALL_ENABLED
         value: "1"
       - key: CALL_PRICE
-        value: "Rs 10,000"
+        value: "Rs 15,000"
       - key: CALL_MINUTES
         value: "60"
       - key: CALL_PAY_URL
