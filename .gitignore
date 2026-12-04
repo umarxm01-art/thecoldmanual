@@ -6,3 +6,4 @@ client/dist/
 npm-debug.log*
 *.env
 !*.env.example
+.claude/launch.json

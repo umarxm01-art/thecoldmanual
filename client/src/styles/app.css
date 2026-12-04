@@ -1581,3 +1581,17 @@ ul.plain { padding-left: 20px; }
 :root[data-theme="dark"] .qz-o.ok{background:#2A5FAE;border-color:#6FA8EC}
 .cplayer{background:#143A73}
 .call-form2 .field{margin-bottom:14px}
+
+/* ---- phones ---- */
+@media (max-width: 760px) {
+  /* 16px text in fields stops iPhone Safari from zooming the page when a field is tapped */
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+  /* long tab rows (admin) scroll sideways in one line instead of stacking three rows deep */
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a, .tabs button { flex: none; white-space: nowrap; }
+  /* thumb-sized targets in the menu drawer and top bar */
+  .rail nav a { min-height: 44px; }
+  .rail-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .topbar .menu { width: 44px; min-height: 44px; }
+}

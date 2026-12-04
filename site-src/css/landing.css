@@ -563,3 +563,20 @@ body { font-size: 17px; line-height: 28px; }
   .founder { grid-template-columns: minmax(0, 1fr); }
   .f-photo { max-width: 320px; }
 }
+
+/* phones: keep the header on one line down to 320px, give small links a thumb-sized target, keep the buy bar button on one line */
+@media (max-width: 760px) {
+  .nav-menu summary { width: 44px; height: 44px; }
+  .buybar .btn { white-space: nowrap; }
+  .foot a { display: inline-block; padding: 6px 0; }
+}
+@media (max-width: 400px) {
+  .nav .wrap { gap: 4px; }
+  .nav .mark { min-width: 0; }
+  .nav .mark b { font-size: 15px; }
+  .nav .btn.primary { min-height: 36px; padding: 0 10px; font-size: 13px; }
+  .nav-menu summary { width: 36px; }
+}
+@media (max-width: 350px) {
+  .nav .mark b { display: none; } /* the logo mark alone; the link keeps its aria-label */
+}
