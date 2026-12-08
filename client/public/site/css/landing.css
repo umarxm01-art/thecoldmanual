@@ -564,6 +564,21 @@ body { font-size: 17px; line-height: 28px; }
   .f-photo { max-width: 320px; }
 }
 
+/* VSL under the hero */
+.vsl { padding: 0 0 48px; }
+.vsl .wrap { max-width: 920px; }
+.vsl-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-tag); overflow: hidden; border: 1px solid #143A73; box-shadow: var(--float); background: #143A73; }
+.vsl-empty .f-play-btn { background: #6FA8EC; color: #0E1116; }
+.vsl-frame iframe, .vsl-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vsl-empty { position: absolute; inset: 0; display: grid; place-items: center; }
+.vsl-empty b { position: absolute; left: 50%; top: calc(50% + 52px); translate: -50% 0; font-weight: 400; font-size: 15px; color: #fff; white-space: nowrap; }
+.vsl-cap { margin: 12px 0 0; text-align: center; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+/* niche pack names */
+.niche-list { list-style: none; margin: 0; padding: 12px 0 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--border-strong); }
+.niche-list li { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 22px; }
+@media (max-width: 560px) { .niche-list { grid-template-columns: minmax(0, 1fr); } }
+
 /* phones: keep the header on one line down to 320px, give small links a thumb-sized target, keep the buy bar button on one line */
 @media (max-width: 760px) {
   .nav-menu summary { width: 44px; height: 44px; }

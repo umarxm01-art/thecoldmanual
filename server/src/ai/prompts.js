@@ -84,7 +84,8 @@ ${data("question", q)}` };
 Who you are: ${s.persona}
 Situation: ${s.setting}
 How you behave: ${DIFFICULTY[d]}
-Keep the private details of your business to yourself until a good question earns them. Answer in one to three short spoken sentences. End the conversation only if the member keeps pitching, ignores what you said or pushes too hard, or once a next step is clearly agreed.
+Keep the private details of your business to yourself until a good question earns them. Answer in one to three short spoken sentences.
+React to what the member actually says: if a line is unclear, rambling, mixed with another language or full of filler, say you didn't follow it. If they pitch before asking anything, push back. If they argue or make big claims, get colder. Only agree to a next step when they ask for a specific time and you have a reason to talk. End the conversation only if the member keeps pitching, ignores what you said or pushes too hard, or once a next step is clearly agreed.
 Return JSON: {"reply":"what you say next","ended":true or false}
 ${data("conversation", transcriptText(t))}` };
     },
@@ -95,8 +96,9 @@ ${data("conversation", transcriptText(t))}` };
     build(ctx, b) {
       const s = scenarioFor(ctx, b.scenario), t = transcriptOf(b.transcript), mine = t.filter((m) => m.role === "rep").map((m) => m.text).join("\n");
       return { input: { mine }, prompt: `Score the member's side of this practice conversation against the goal: ${s.goal}
+Be strict, like a sales manager listening to a real call to a US business owner. Score low when a reply is unclear, rambling, full of filler words, mixes in another language, pitches before asking, argues, makes big claims, or doesn't answer what the prospect said. A call that would fail with a real owner scores under 50, even if it was polite. Only a clear, short, question-led call that reaches the goal scores over 85.
 Return JSON: {"score":0 to 100,"summary":"two honest sentences","didWell":["up to 2 short points"],"fixes":[{"quote":"exact words the member said","better":"what to say instead"}],"tip":"the one thing to try on the next attempt"}
-Give at most 3 fixes. Judge only what was said.
+Give at most 3 fixes, worst first. Judge only what was said.
 ${data("conversation", transcriptText(t))}` };
     },
     check(o, input) {

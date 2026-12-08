@@ -122,7 +122,6 @@
     }
     box.hidden = false;
     if ($("#f-photo")) $("#f-photo").hidden = true; /* the video takes the photo's place */
-    each(".watch", function (w) { w.hidden = false; });
   }
   if (!C.founderPhoto && !vid && $(".founder")) $(".founder").classList.add("text-only");
 
@@ -145,11 +144,25 @@
   var voices = (C.testimonials || []).filter(function (x) { return x && x.quote && x.name; });
   if (voices.length && $("#voices")) { $("#voice-list").innerHTML = voices.map(function (x) { return "<figure><blockquote>" + O.esc(x.quote) + "</blockquote><figcaption><b>" + O.esc(x.name) + "</b>" + (x.role ? "<span>" + O.esc(x.role) + "</span>" : "") + "</figcaption></figure>"; }).join(""); $("#voices").hidden = false; }
 
-  /* contents grouped under the four pillars, plus running the business */
-  var GROUPS = { "1": "Pillar 1: Offer", "2": "Pillar 2: Outreach", "7": "Pillar 3: Appointment setting", "8": "Pillar 4: Closing", "11": "Run and grow it" };
-  var pl = $("#prog-list");
-  var ORDER = [1, 14, 15, 2, 3, 4, 5, 6, 16, 7, 8, 9, 10, 11, 12, 13], rank = function (id) { var i = ORDER.indexOf(id); return i < 0 ? 100 + id : i; };
-  if (pl) pl.innerHTML = M.programs.slice().sort(function (a, b) { return rank(a.id) - rank(b.id); }).map(function (p) { var g = GROUPS[String(p.id)]; return (g ? '<li class="grp">' + O.esc(g) + "</li>" : "") + '<li class="prog-row" data-m="' + p.id + '"><span class="n">' + p.id + '</span><div class="tt"><h3>' + O.esc(p.title) + "</h3><p>" + O.esc(p.blurb) + '</p></div><span class="ct">' + p.lessons + " lessons</span></li>"; }).join("");
+  /* the 40 lessons under the four pillars, and the niche pack names */
+  var cl = $("#course-list");
+  if (cl && M.course) cl.innerHTML = M.course.map(function (p, i) { return '<li class="grp">Pillar ' + (i + 1) + ": " + O.esc(p.t) + "</li>" + p.v.map(function (v) { return '<li class="prog-row"><span class="n">' + v.n + '</span><div class="tt"><h3>' + O.esc(v.t) + "</h3><p>" + O.esc(v.s) + "</p></div></li>"; }).join(""); }).join("");
+  var nl = $("#niche-list");
+  if (nl && M.niches) nl.innerHTML = M.niches.map(function (n) { return "<li>" + O.esc(n) + "</li>"; }).join("");
+
+  /* VSL: a YouTube link or an .mp4 in config.js; an empty frame while vslPlaceholder is on */
+  var vsl = String(C.vsl || ""), vf = $("#vsl-frame"), vyt = vsl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if (vf && vsl) {
+    if (vyt) {
+      vf.innerHTML = '<button type="button" class="f-play" aria-label="Play the video"><img src="https://i.ytimg.com/vi/' + vyt[1] + '/hqdefault.jpg" alt="" loading="lazy"><span class="f-play-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z" fill="currentColor"/></svg></span></button>';
+      vf.querySelector("button").addEventListener("click", function () { vf.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vyt[1] + '?autoplay=1&rel=0" title="The Cold Manual" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; });
+    } else vf.innerHTML = '<video controls preload="metadata" playsinline' + (C.vslPoster ? ' poster="' + O.esc(C.vslPoster) + '"' : "") + ' src="' + O.esc(vsl) + '"></video>';
+    $("#vsl").hidden = false; each(".watch", function (w) { w.hidden = false; });
+  } else if (vf && C.vslPlaceholder) {
+    vf.innerHTML = '<div class="vsl-empty"><span class="f-play-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z" fill="currentColor"/></svg></span><b>Video coming soon</b></div>';
+    $("#vsl").hidden = false;
+  }
+
   var ml = $("#method-list");
   var METHOD = [["Ask before you pitch", "You ask questions in a set order until the owner has told you the problem, what it costs them and why they want it fixed. Then you offer to fix it."], ["Questions that are easy to say no to", "Owners give honest answers when they don't feel cornered. A question with an easy way out gets the truth faster than a leading one."], ["Seven things a buyer has to believe", "That the problem hurts, that waiting makes it worse, that they want it gone, that your fix will work for them, that it's worth the money, that they'll get help along the way, and that they can trust you. When one is missing, you hear an objection."], ["Agree on the fix, then say the price once", "Get a clear yes to the solution first. Say the price one time and stop talking."], ["Calm answers to the big five", "Price, \"let me think about it\", \"I need to ask my partner\", bad timing and \"just send me something\". Each has a reply and a question to ask next."], ["Volume before polish", "Around a hundred touches a day across calls, email, DMs and video. Get the numbers up first, then work on the weakest step."]];
   if (ml) ml.innerHTML = METHOD.map(function (m) { return "<div><dt>" + O.esc(m[0]) + "</dt><dd>" + O.esc(m[1]) + "</dd></div>"; }).join("");

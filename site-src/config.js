@@ -22,6 +22,11 @@ window.OSI_CFG = {
   /* Founder video: a YouTube link (https://www.youtube.com/watch?v=... or https://youtu.be/...) or an .mp4 file in site-src/img/.
      Shows in the "Why I built this" section and adds a "Watch" link under the hero buttons. */
   founderVideo: "",
+  /* VSL: the sales video shown right under the hero. A YouTube link or an .mp4 file in site-src/img/. vslPoster: optional still image for an .mp4.
+     vslPlaceholder: true shows an empty "Video coming soon" frame while there's no video yet; set it to false to hide the section. */
+  vsl: "",
+  vslPoster: "",
+  vslPlaceholder: true,
   founderVideoPoster: "",
   /* Welcome video for new members, shown on their first screen in the portal: a YouTube link, about 60 seconds on how to use it. Leave "" to hide. */
   welcomeVideo: "", /* optional still image for an .mp4, e.g. "img/umar-poster.jpg" */
@@ -31,8 +36,8 @@ window.OSI_CFG = {
 
   supportEmail: "support@thecoldmanual.com",
   applyUrl: "",
-  refund: "Use the manual for 14 days and complete days 1 to 14 of the 30-day plan. If you've done the steps and don't like it, ask within 7 days after that and we'll refund you in full.",
-  refundShort: "14-day refund if you complete the steps",
+  refund: "14-day refund if you complete the steps and don't like the product. Use the manual for 14 days and complete days 1 to 14 of the 30-day plan. If you've done the steps and don't like the product, ask within 7 days after that and we'll refund you in full.",
+  refundShort: "14-day refund if you complete the steps and don't like the product",
   /* Who is selling, shown on the terms and privacy pages. Add your registered business or personal name before launch. */
   legalName: "Remote Biz",
   legalCity: "Islamabad, Pakistan",
