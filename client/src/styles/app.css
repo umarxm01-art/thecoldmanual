@@ -1581,3 +1581,32 @@ ul.plain { padding-left: 20px; }
 :root[data-theme="dark"] .qz-o.ok{background:#2A5FAE;border-color:#6FA8EC}
 .cplayer{background:#143A73}
 .call-form2 .field{margin-bottom:14px}
+
+/* v6.0: open roleplay and the scorecard */
+.rpx-hint{margin:6px 0 0}
+.bub-d.warn{color:#B4442B}
+.rpx-end.sc{text-align:left}
+.sc-top{display:flex;align-items:center;gap:22px;margin-bottom:18px}
+.sc-top h2{font-family:var(--serif);font-size:1.7rem;margin:2px 0 6px}
+.sc-top .m-ring b{font:700 1.6rem/1 var(--serif)}
+.sc-caps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.sc-caps li{font-size:.85rem;color:#B4442B}
+.sc-caps li::before{content:"! ";font-weight:700}
+.rep-end .sc-caps{margin:8px 0 12px}
+.sc-crit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin-bottom:18px}
+.sc-row .sc-h{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:5px}
+.sc-row .bar{height:7px;border-radius:7px;background:var(--track);overflow:hidden}
+.sc-row .bar i{display:block;height:100%;background:#143A73;border-radius:7px;transition:width .6s}
+.sc-row.low .bar i{background:#B4442B}.sc-row.low .sc-h span{color:#B4442B;font-weight:700}
+.sc-row p{margin:6px 0 0;color:var(--text-2)}
+.sc-ai{padding:14px 16px;border-radius:12px;background:var(--signal-soft);margin-bottom:16px}
+.sc-ai p{margin:4px 0 0}
+.sc-turns{border:1px solid var(--border);border-radius:12px;padding:4px 16px 8px;margin-bottom:16px}
+.sc-turns summary{cursor:pointer;font-weight:700;padding:10px 0}
+.sc-turns ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sc-turns li{padding:12px 14px;border-radius:10px;border-left:4px solid var(--border-strong);background:var(--subtle)}
+.sc-turns li.g2{border-left-color:#143A73}.sc-turns li.g0{border-left-color:#B4442B}
+.sc-t-h{display:flex;align-items:center;gap:10px}
+.sc-said{font-family:var(--serif);font-size:1.02rem;margin:8px 0 4px}
+.sc-better{margin-top:6px}
+@media (max-width:640px){.sc-crit{grid-template-columns:1fr}.sc-top{flex-direction:column;align-items:flex-start}}

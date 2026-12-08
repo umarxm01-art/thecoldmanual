@@ -76,6 +76,7 @@
   O.ai = {
     configure: function (s) { s = s || {}; aiState.enabled = !!s.enabled; aiState.sample = !!s.sample; aiState.left = s.left == null ? null : s.left; },
     on: function () { return aiState.enabled; },
+    sample: function () { return aiState.sample; },
     post: function (payload) {
       return fetch("/api/ai", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Requested-With": "osi" }, body: JSON.stringify(payload) }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {

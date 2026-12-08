@@ -5,6 +5,13 @@ const root = path.join(__dirname, ".."), src = path.join(root, "site-src"), dest
 const content = JSON.parse(fs.readFileSync(path.join(root, "server", "content", "content.json"), "utf8"));
 const { loadContent } = require(path.join(root, "server", "src", "content.js"));
 const meta = loadContent(path.join(root, "server", "content", "content.json")).meta;
+/* the 40-video course by pillar, niche pack names and the practice counts: titles and counts only */
+const vsrc = fs.readFileSync(path.join(root, "client", "src", "videos.js"), "utf8");
+const VIDS = JSON.parse(vsrc.slice(vsrc.indexOf("export const VIDEOS = ") + 22).trim().replace(/;\s*[\s\S]*$/, ""));
+const PIL = [["Offer", [1, 2]], ["Outreach", [3, 4]], ["Appointment setting", [5]], ["Closing", [6, 7, 8]]];
+meta.course = PIL.map((p) => ({ t: p[0], v: VIDS.filter((x) => p[1].includes(x.m)).map((x) => ({ n: x.n, t: x.t, s: x.sub })) }));
+meta.niches = content.NICHES.map((n) => n.name);
+Object.assign(meta.counts, { videos: VIDS.length, minutes: Math.round(VIDS.reduce((a, x) => a + (x.dur || 0), 0) / 60), scenarios: content.RP.length, drills: content.DRILLS.length, scripts: content.SCR.length, prompts: content.PROMPTS.length, answers: content.QA.length, cadences: Object.keys(content.CAD).length, sections: content.P.length });
 
 fs.rmSync(dest, { recursive: true, force: true });
 ["css", "fonts", "img", "js"].forEach((d) => fs.mkdirSync(path.join(dest, d), { recursive: true }));

@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { store } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
 import { Icon } from "../components/icons.jsx";
-import { markActive, Burst } from "../components/Mission.jsx";
+import { markActive, Burst, Ring } from "../components/Mission.jsx";
+import { analyse, start as talkStart, turn as talkTurn, afterAi, transcript as talkTranscript, grade as talkGrade } from "../talk.js";
 
 /* Roleplay lab.
-   - The prospect reacts to what you pick: a weak line gets pushback and costs patience; run out and they hang up.
-   - You answer in your own words first (typed or spoken), then pick the closest line and see the model answer.
+   - Open conversations: you type or say anything; the prospect reacts to what your reply does (talk.js), or an AI
+     plays the prospect when a real AI key is set. Weak replies cost patience; run out and they hang up.
+   - A strict scorecard at the end: opening, questions, objections, next step, clear language and, when spoken, delivery.
    - Voice mode reads the prospect out loud in a US voice and listens to you, with five seconds to start.
    - "Your niche" builds a call from your niche pack and your own offer.
    Results stay in `rp` (same shape as before: best, runs, last, tags) so the skill map and team view keep working; the niche call saves to `rp_niche`. */
@@ -64,18 +66,18 @@ export function delivery(text, secs, startDelay, pauses, drill) {
 function Listener({ onText, onStop, drill }) {
   /* 5 seconds to start talking; stops 2.5 seconds after you go quiet, or when you press Done */
   const [state, setState] = useState("wait"), [txt, setTxt] = useState(""), [left, setLeft] = useState(5), [err, setErr] = useState("");
-  const rec = useRef(null), t0 = useRef(Date.now()), first = useRef(0), last = useRef(0), finalTxt = useRef(""), quiet = useRef(null), pauses = useRef(0);
+  const rec = useRef(null), t0 = useRef(Date.now()), first = useRef(0), last = useRef(0), finalTxt = useRef(""), quiet = useRef(null), pauses = useRef(0), conf = useRef([0, 0]);
   useEffect(() => {
     if (!SR) return undefined;
     const r = new SR(); rec.current = r; r.lang = "en-US"; r.continuous = true; r.interimResults = true;
     r.onresult = (e) => {
-      let interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) finalTxt.current += x[0].transcript + " "; else interim += x[0].transcript; }
+      let interim = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const x = e.results[i]; if (x.isFinal) { finalTxt.current += x[0].transcript + " "; const wn = (x[0].transcript.match(/\S+/g) || []).length; if (x[0].confidence > 0) { conf.current[0] += x[0].confidence * wn; conf.current[1] += wn; } } else interim += x[0].transcript; }
       const now = Date.now(); if (!first.current) { first.current = now; setState("talk"); } else if (now - last.current > 1200) pauses.current++; last.current = now;
       const all = (finalTxt.current + interim).trim(); setTxt(all); onText(all);
       clearTimeout(quiet.current); quiet.current = setTimeout(() => { try { r.stop(); } catch (x) { /* already stopped */ } }, 3000);
     };
     r.onerror = (e) => { setErr(e.error === "not-allowed" || e.error === "service-not-allowed" ? "The microphone is blocked here. Allow it in your browser, or type your reply." : e.error === "no-speech" ? "" : "Couldn't hear you (" + e.error + "). Type your reply or try again."); };
-    r.onend = () => { clearTimeout(quiet.current); setState("done"); const secs = first.current ? (last.current - first.current) / 1000 + 0.8 : 0; onStop(finalTxt.current.trim() || txt, delivery(finalTxt.current.trim(), secs, first.current ? (first.current - t0.current) / 1000 : null, pauses.current, drill)); };
+    r.onend = () => { clearTimeout(quiet.current); setState("done"); const secs = first.current ? (last.current - first.current) / 1000 + 0.8 : 0; const dl = delivery(finalTxt.current.trim(), secs, first.current ? (first.current - t0.current) / 1000 : null, pauses.current, drill); dl.conf = conf.current[1] ? conf.current[0] / conf.current[1] : null; dl.a.conf = dl.conf; onStop(finalTxt.current.trim() || txt, dl); };
     try { r.start(); } catch (x) { setErr("Couldn't start the microphone. Type your reply instead."); }
     const iv = setInterval(() => setLeft((n) => Math.max(0, n - 1)), 1000);
     return () => { clearInterval(iv); clearTimeout(quiet.current); r.onend = null; try { r.abort(); } catch (x) { /* fine */ } };
@@ -143,116 +145,151 @@ function saveResult(s, firstPicks, won) {
   return { pc, tags: tp };
 }
 
-/* ---------- the run ---------- */
+/* ---------- the run: an open conversation ---------- */
+const GL = ["Weak", "Okay", "Strong"];
+function saveTalk(s, g, won) {
+  const map = { Opening: "Opening", Questions: "Questions", Objections: "Objections", "Next step": "Next step", "Clear language": "Tone", Delivery: "Delivery" }, tags = {};
+  g.criteria.forEach((c) => { if (c.v != null) tags[map[c.k] || c.k] = c.v * 10; });
+  const key = s.id === "niche" ? "rp_niche" : "rp", all = Object.assign({}, store.get(key, {}) || {}), id = s.id === "niche" ? s.pack : s.id, prev = all[id];
+  all[id] = { best: Math.max(g.total, prev ? prev.best : 0), runs: (prev ? prev.runs : 0) + 1, last: g.total, tags, won: !!(won || (prev && prev.won)) };
+  store.set(key, all); markActive();
+}
 function Run({ s, voice, setVoice, onExit }) {
-  const name = firstName(s.persona);
-  const [step, setStep] = useState(0), [phase, setPhase] = useState("say"), [mine, setMine] = useState(""), [patience, setPatience] = useState(START_PATIENCE);
-  const [log, setLog] = useState([{ who: "them", text: s.beats[0].p }]), [order, setOrder] = useState(() => shuffle([0, 1, 2]));
-  const [tried, setTried] = useState([]), [last, setLast] = useState(null), [firstPicks, setFirstPicks] = useState([]), [deliv, setDeliv] = useState([]), [end, setEnd] = useState(null), [burst, setBurst] = useState(false), [listening, setListening] = useState(false), [speaking, setSpeaking] = useState(false);
-  const threadRef = useRef(null), beat = s.beats[step];
-  useEffect(() => { if (threadRef.current) threadRef.current.scrollTop = threadRef.current.scrollHeight; }, [log, phase]);
-  /* voice: read the prospect's line, then listen */
+  const name = firstName(s.persona), O = window.OSI, aiReal = !!(O.ai && O.ai.on() && !(O.ai.sample && O.ai.sample()) && s.id !== "niche");
+  const [st, setSt] = useState(() => talkStart(s)), [mine, setMine] = useState(""), [listening, setListening] = useState(false), [speaking, setSpeaking] = useState(false), [typing, setTyping] = useState(false);
+  const [useAi, setUseAi] = useState(aiReal), [err, setErr] = useState(""), [res, setRes] = useState(null), [aiNote, setAiNote] = useState(null), [burst, setBurst] = useState(false);
+  const threadRef = useRef(null), live = useRef(true);
+  useEffect(() => { if (threadRef.current) threadRef.current.scrollTop = threadRef.current.scrollHeight; }, [st, typing]);
+  useEffect(() => () => { live.current = false; if (canSpeak) window.speechSynthesis.cancel(); }, []);
+  /* voice: read the prospect's newest line, then listen */
   useEffect(() => {
-    if (!voice || phase !== "say" || end) return undefined;
-    const lastThem = [...log].reverse().find((m) => m.who === "them"); setSpeaking(true); setListening(false);
-    let live = true; say(lastThem ? lastThem.text : beat.p, () => { if (live) { setSpeaking(false); if (canListen) setListening(true); } });
-    return () => { live = false; if (canSpeak) window.speechSynthesis.cancel(); };
-  }, [voice, phase, step, end]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { if (canSpeak) window.speechSynthesis.cancel(); }, []);
+    if (!voice || st.over || typing) return undefined;
+    const lastThem = [...st.log].reverse().find((m) => m.who === "them"); setSpeaking(true); setListening(false);
+    let on = true; say(lastThem.text, () => { if (on) { setSpeaking(false); if (canListen) setListening(true); } });
+    return () => { on = false; if (canSpeak) window.speechSynthesis.cancel(); };
+  }, [voice, st.log.length, typing]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (st.over && !res) finish(st); }, [st.over]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  function submitMine(text, d) {
-    const t = String(text || "").trim(); setListening(false);
-    setLog((l) => l.concat({ who: "me", text: t || "(skipped)", draft: true, d }));
-    if (d) setDeliv((x) => x.concat(d));
-    setMine(t); setPhase("pick");
+  async function send(text, d) {
+    const t = String(text || "").trim(); setListening(false); setErr(""); if (!t || st.over) return;
+    const sp = d ? { secs: d.secs, startDelay: d.startDelay, pauses: d.a ? d.a.pauses : 0, conf: d.conf } : null;
+    setMine(""); setTyping(true);
+    if (useAi) {
+      const pending = { ...st, log: st.log.concat({ who: "me", text: t }) }; setSt(pending);
+      try {
+        const r = await O.ai.post({ mode: "roleplay", scenario: s.id, difficulty: "busy", transcript: talkTranscript(pending) });
+        if (!live.current) return; setSt(afterAi(s, st, t, sp, String(r.reply || "..."), !!r.ended));
+      } catch (e) { setErr(e.message + " Switched to the built-in prospect."); setUseAi(false); setSt(talkTurn(s, st, t, sp)); }
+      setTyping(false); return;
+    }
+    const nx = talkTurn(s, st, t, sp);
+    setTimeout(() => { if (!live.current) return; setSt(nx); setTyping(false); }, 500 + Math.min(1400, nx.log[nx.log.length - 1].text.length * 18));
   }
-  function pick(i) {
-    const o = beat.opts[i], isFirst = tried.length === 0, cost = COST[o.s], np = Math.max(0, Math.min(START_PATIENCE, patience - cost));
-    const fp = firstPicks.slice(); if (isFirst) { fp[step] = i; setFirstPicks(fp); }
-    setTried((t) => t.concat(i)); setPatience(np); setLast({ i, o, isFirst });
-    const lastStep = step === s.beats.length - 1;
-    const reaction = o.s === 2 ? (lastStep ? o.r || "" : "") : (o.r || (REACT[o.tag] || REACT.Value)[(step + tried.length) % 2]);
-    if (voice && canSpeak && reaction && np > 0) say(reaction);
-    setLog((l) => { const x = l.slice(); const k = x.length - 1; if (x[k] && x[k].who === "me" && x[k].draft) x[k] = Object.assign({}, x[k], { pick: o.s }); else x.push({ who: "me", text: o.t, pick: o.s }); if (reaction) x.push({ who: "them", text: reaction, react: o.s }); return x; });
-    setPhase("fb");
-    if (np <= 0) { finish(false, fp); return; }
-    if (o.s === 2 && lastStep) finish(true, fp);
+  function finish(S) {
+    const g = talkGrade(s, S); setRes(g); saveTalk(s, g, S.won);
+    if (S.won && g.total >= 70) { setBurst(true); setTimeout(() => setBurst(false), 1400); }
+    toast(S.won ? (s.channel === "Meeting" ? "Goal reached" : "Meeting booked") : "Call ended");
+    if (useAi && S.turns.length) O.ai.post({ mode: "roleplay-score", scenario: s.id, transcript: talkTranscript(S) }).then((r) => { if (live.current) setAiNote(r); }, () => {});
   }
-  function finish(won, fp) {
-    const r = saveResult(s, fp, won);
-    setEnd({ won, ...r }); if (won) { setBurst(true); setTimeout(() => setBurst(false), 1400); toast(s.channel === "Meeting" ? "Goal reached" : "Meeting booked"); }
-    if (voice && canSpeak) setTimeout(() => say(won ? "" : name + " has left the conversation."), 200);
-  }
-  function next() {
-    if (!last) return;
-    if (last.o.s === 2) { const n = step + 1; setStep(n); setTried([]); setOrder(shuffle([0, 1, 2])); setLog((l) => l.concat({ who: "them", text: s.beats[n].p })); setPhase("say"); setMine(""); setLast(null); }
-    else { setOrder((ord) => shuffle(ord.filter((k) => !tried.includes(k)))); setPhase("pick"); setLast(null); }
-  }
-  function again() { setStep(0); setPhase("say"); setMine(""); setPatience(START_PATIENCE); setLog([{ who: "them", text: s.beats[0].p }]); setOrder(shuffle([0, 1, 2])); setTried([]); setLast(null); setFirstPicks([]); setDeliv([]); setEnd(null); }
+  function endNow() { if (!st.turns.length) { onExit(); return; } const S = { ...st, over: true }; setSt(S); }
+  function again() { setSt(talkStart(s)); setRes(null); setAiNote(null); setMine(""); setErr(""); }
 
-  const strong = beat.opts.find((x) => x.s === 2), weakestTag = end ? Object.keys(end.tags).sort((a, b) => end.tags[a] - end.tags[b])[0] : null, T = weakestTag ? (window.OSI.RP_TAGS || {})[weakestTag] : null;
-  const dAvg = deliv.length ? { wpm: Math.round(deliv.filter((d) => d.wpm).reduce((a, d) => a + d.wpm, 0) / Math.max(1, deliv.filter((d) => d.wpm).length)), fillers: deliv.reduce((a, d) => a + d.fillers.length, 0), slow: deliv.filter((d) => d.startDelay != null && d.startDelay > 5).length } : null;
+  const last = st.turns[st.turns.length - 1];
   return <div className="rpx">
     <div className="rpx-head">
       <div className="rpx-who"><span className="avatar">{name.charAt(0)}</span><div><b>{name}</b><span className="small muted">{s.persona.replace(/^[A-Z][a-z]+,\s*/, "")}</span></div></div>
-      <div className="patience" aria-label={name + "'s patience: " + patience + " of " + START_PATIENCE}><span className="small muted">Patience</span><span className="pips">{Array.from({ length: START_PATIENCE }, (_, i) => <i key={i} className={i < patience ? "on" : ""} />)}</span></div>
+      <div className="patience" aria-label={name + "'s patience: " + st.patience + " of 4"}><span className="small muted">Patience</span><span className="pips">{[0, 1, 2, 3].map((i) => <i key={i} className={i < st.patience ? "on" : ""} />)}</span></div>
       <div className="seg-row mode-row" role="group" aria-label="How you answer">
         <button type="button" className={"seg-b" + (!voice ? " on" : "")} aria-pressed={!voice} onClick={() => setVoice(false)}>Text</button>
         <button type="button" className={"seg-b" + (voice ? " on" : "")} aria-pressed={voice} onClick={() => setVoice(true)} disabled={!canListen && !canSpeak} title={canListen ? "Speak your replies" : "Speaking needs Chrome or Edge"}>Voice</button>
       </div>
     </div>
-    <p className="rpx-goal"><Icon k="target" /> <b>Goal:</b> {s.goal} <span className="muted">Step {Math.min(step + 1, s.beats.length)} of {s.beats.length}</span></p>
+    <p className="rpx-goal"><Icon k="target" /> <b>Goal:</b> {s.goal} <span className="muted">Say anything you'd really say. {useAi ? "An AI plays " + name + "." : name + " reacts to what you say."}</span></p>
 
     <div className="rpx-thread" ref={threadRef} aria-live="polite">
-      {log.map((m, i) => <div key={i} className={"bub " + m.who + (m.draft ? " draft" : "") + (m.react != null ? " react r" + m.react : "")}>
-        {m.who === "them" ? <span className="bub-who">{name}{voice && canSpeak ? <button type="button" className="replay" aria-label="Play again" onClick={() => say(m.text)}><Icon k="video" /></button> : null}</span> : <span className="bub-who">You{m.pick != null ? <em className={"grade g" + m.pick}>{m.pick === 2 ? "Strong" : m.pick === 1 ? "Okay" : "Weak"}</em> : null}</span>}
+      {st.log.map((m, i) => <div key={i} className={"bub " + m.who}>
+        <span className="bub-who">{m.who === "them" ? <>{name}{voice && canSpeak ? <button type="button" className="replay" aria-label="Play again" onClick={() => say(m.text)}><Icon k="video" /></button> : null}</> : "You"}</span>
         <p>{m.text}</p>
-        {m.d ? <span className="bub-d">{m.d.score != null ? <b className="d-score">{m.d.score}%</b> : null}{m.d.wpm ? m.d.wpm + " words a minute · " : ""}{m.d.fillers.length ? m.d.fillers.length + " filler" + (m.d.fillers.length > 1 ? "s" : "") + " (" + [...new Set(m.d.fillers)].join(", ") + ")" : "no fillers"}{m.d.startDelay != null && m.d.startDelay > 5 ? " · slow start" : ""}</span> : null}
+        {m.who === "me" && m.m && (m.m.unclear || m.m.fillers.length || m.m.urdu.length) ? <span className="bub-d warn">{m.m.unclear ? "Hard to follow · " : ""}{m.m.fillers.length ? m.m.fillers.length + " filler" + (m.m.fillers.length > 1 ? "s" : "") : ""}{m.m.urdu.length ? (m.m.fillers.length ? " · " : "") + "mixed language" : ""}</span> : null}
       </div>)}
-      {speaking ? <div className="bub them typing"><span className="bub-who">{name}</span><p><i /><i /><i /></p></div> : null}
+      {typing || speaking ? <div className="bub them typing"><span className="bub-who">{name}</span><p><i /><i /><i /></p></div> : null}
     </div>
 
-    {!end && phase === "say" ? <div className="rpx-act">
-      {voice && canListen && listening ? <Listener key={step} onText={setMine} onStop={(t, d) => { if (t) submitMine(t, d); else setListening(false); }} /> : null}
+    {!st.over ? <div className="rpx-act">
+      {voice && canListen && listening ? <Listener key={st.log.length} onText={setMine} onStop={(t, d) => { if (t) send(t, d); else setListening(false); }} /> : null}
       {voice && !canListen ? <p className="small muted">Speaking your replies needs Chrome or Edge. You'll hear {name}, and you can type back.</p> : null}
       {!(voice && listening) ? <>
         <label className="sr" htmlFor="rpx-mine">Your reply</label>
-        <textarea id="rpx-mine" rows={3} placeholder={"What would you say to " + name + "? Write it the way you'd say it."} value={mine} onChange={(e) => setMine(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && mine.trim()) submitMine(mine); }} />
+        <textarea id="rpx-mine" rows={3} disabled={typing} placeholder={"Reply to " + name + " the way you'd really say it."} value={mine} onChange={(e) => setMine(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && mine.trim()) { e.preventDefault(); send(mine); } }} />
+        {err ? <p className="err small">{err}</p> : null}
         <div className="row between">
-          <button type="button" className="linkish small" onClick={() => submitMine("")}>I'm not sure, show me the options</button>
-          <div className="row">{voice && canListen ? <button type="button" className="btn sm" onClick={() => setListening(true)}><Icon k="mic" /> Speak again</button> : null}<button type="button" className="btn primary" disabled={!mine.trim()} onClick={() => submitMine(mine)}>Send</button></div>
+          <button type="button" className="linkish small" onClick={endNow}>{st.turns.length ? "End the call and see my score" : "Back"}</button>
+          <div className="row">{voice && canListen ? <button type="button" className="btn sm" onClick={() => setListening(true)}><Icon k="mic" /> Speak</button> : null}<button type="button" className="btn primary" disabled={!mine.trim() || typing} onClick={() => send(mine)}>Send</button></div>
         </div>
+        <p className="small muted rpx-hint">Enter to send · Shift + Enter for a new line{last && last.g < 2 && !st.over ? " · " + name + " isn't convinced yet" : ""}</p>
       </> : null}
     </div> : null}
 
-    {!end && phase === "pick" ? <div className="rpx-act">
-      <p className="rpx-q">{tried.length ? <><b>{name} isn't convinced.</b> Pick what you'd say next.</> : mine ? "Which of these is closest to what you said?" : "Which would you say?"}</p>
-      <div className="opts">{order.filter((k) => !tried.includes(k)).map((k) => <button type="button" key={k} className="opt2" onClick={() => pick(k)}>{beat.opts[k].t}</button>)}</div>
-    </div> : null}
+    {res ? <Scorecard s={s} st={st} g={res} name={name} burst={burst} aiNote={aiNote} voice={voice} again={(v) => { setVoice(v); again(); }} onExit={onExit} /> : null}
+  </div>;
+}
 
-    {!end && phase === "fb" && last ? <div className={"rpx-fb g" + last.o.s}>
-      <div className="fb-head"><span className={"grade g" + last.o.s}>{last.o.s === 2 ? "Strong" : last.o.s === 1 ? "Okay" : "Weak"}</span><b>{last.o.tag}</b>{last.o.s < 2 ? <span className="small muted">{name}'s patience {COST[last.o.s] === 2 ? "dropped a lot" : "dropped"}</span> : null}</div>
-      <p>{last.o.fb}</p>
-      {last.o.s < 2 ? <div className="model"><span className="small muted">A stronger line</span><p>{strong.t}</p><span className="small muted">{strong.fb}</span></div> : null}
-      {mine && last.isFirst ? <div className="yours"><span className="small muted">What you said</span><p>{mine}</p></div> : null}
-      <div className="row"><button type="button" className="btn primary" onClick={next} autoFocus>{last.o.s === 2 ? "Next" : "Try to recover"}</button></div>
-    </div> : null}
-
-    {end ? <div className={"rpx-end" + (end.won ? " won" : " lost")}>
-      <Burst on={burst} />
-      <span className="end-ic"><Icon k={end.won ? "trophy" : "phone"} /></span>
-      <h2>{end.won ? (s.channel === "Meeting" ? "Goal reached" : "Meeting booked") : name + " ended the conversation"}</h2>
-      <p>{end.won ? "You kept " + name + " talking and got the next step. Score " + end.pc + "%." : "Their patience ran out. That's what happens on real calls when the first lines miss. Score " + end.pc + "%."}</p>
-      <div className="end-bars">{Object.keys(end.tags).map((k) => <div className="bar-row" key={k}><span>{k}</span><div className="bar"><i style={{ width: end.tags[k] + "%" }} /></div><b>{end.tags[k]}%</b></div>)}</div>
-      {dAvg ? <p className="small end-voice"><Icon k="mic" /> Your delivery: {dAvg.wpm ? dAvg.wpm + " words a minute (aim for 130 to 160)" : "pace not measured"} · {dAvg.fillers} filler word{dAvg.fillers === 1 ? "" : "s"}{dAvg.slow ? " · " + dAvg.slow + " slow start" + (dAvg.slow > 1 ? "s" : "") : ""}</p> : null}
-      {T && end.tags[weakestTag] < 100 ? <p className="small">Work on <b>{weakestTag}</b> next: <a href={"#/l/" + T.lesson}>lesson {T.lesson}, {T.text}</a>.</p> : null}
-      {dAvg && deliv.some((d) => d.score != null) ? <p className="small end-voice">Speaking score: <b>{Math.round(deliv.filter((d) => d.score != null).reduce((a, d) => a + d.score, 0) / deliv.filter((d) => d.score != null).length)}%</b> across {deliv.length} spoken repl{deliv.length === 1 ? "y" : "ies"}</p> : null}
-      <div className="row"><button type="button" className={"btn" + (!voice ? " primary" : "")} onClick={() => { setVoice(false); again(); }}><Icon k="pen" /> Again by text</button><button type="button" className={"btn" + (voice ? " primary" : "")} onClick={() => { setVoice(true); again(); }}><Icon k="mic" /> Again by voice</button><button type="button" className="btn" onClick={onExit}>All conversations</button>{window.OSI.ai && window.OSI.ai.on() && s.id !== "niche" ? <a className="btn" href={"#/rpai/" + s.id}>Try it with AI</a> : null}</div>
-    </div> : null}
+function Scorecard({ s, st, g, name, burst, aiNote, voice, again, onExit }) {
+  const T = (window.OSI.RP_TAGS || {}), map = { "Clear language": "Tone" }, wk = g.weakest, tip = wk ? T[map[wk.k] || wk.k] : null;
+  return <div className={"rpx-end sc" + (st.won ? " won" : " lost")}>
+    <Burst on={burst} />
+    <div className="sc-top">
+      <Ring n={g.total} t={100} size={92} label={"Score " + g.total + " out of 100"}><b>{g.total}</b></Ring>
+      <div><p className="small muted">{st.won ? (s.channel === "Meeting" ? "Goal reached" : "Meeting booked") : name + " ended the call"}</p><h2>{g.label}</h2>
+        {g.caps.length ? <ul className="sc-caps">{g.caps.map((c) => <li key={c}>{c}</li>)}</ul> : null}</div>
+    </div>
+    <div className="sc-crit">{g.criteria.filter((c) => c.v != null).map((c) => <div className={"sc-row" + (c.v <= 4 ? " low" : c.v >= 8 ? " hi" : "")} key={c.k}>
+      <div className="sc-h"><b>{c.k}</b><span>{c.v}/10</span></div><div className="bar"><i style={{ width: c.v * 10 + "%" }} /></div><p className="small">{c.note}</p></div>)}</div>
+    {aiNote ? <div className="sc-ai"><span className="small muted">AI review</span><p>{aiNote.summary}</p>{(aiNote.fixes || []).map((f, i) => <p className="small" key={i}><b>"{f.quote}"</b> → {f.better}</p>)}{aiNote.tip ? <p className="small"><b>Next time:</b> {aiNote.tip}</p> : null}</div> : null}
+    <details className="sc-turns" open>
+      <summary>Your replies, one by one</summary>
+      <ol>{st.turns.map((t, i) => <li key={i} className={"g" + t.g}>
+        <div className="sc-t-h"><span className={"grade g" + t.g}>{GL[t.g]}</span><span className="small muted">{t.tag}</span></div>
+        <p className="sc-said">"{t.text}"</p>
+        <p className="small">{t.why}</p>
+        {t.g < 2 && t.strong ? <p className="small sc-better"><span className="muted">A stronger line: </span>{t.strong}</p> : null}
+      </li>)}</ol>
+    </details>
+    {tip && wk.v < 8 ? <p className="small">Work on <b>{wk.k.toLowerCase()}</b> next: <a href={"#/l/" + tip.lesson}>{tip.text}</a>.</p> : null}
+    <div className="row"><button type="button" className={"btn" + (!voice ? " primary" : "")} onClick={() => again(false)}><Icon k="pen" /> Again by text</button><button type="button" className={"btn" + (voice ? " primary" : "")} onClick={() => again(true)}><Icon k="mic" /> Again by voice</button><button type="button" className="btn" onClick={onExit}>All conversations</button></div>
   </div>;
 }
 
 /* ---------- quick reps: one moment, said or typed, scored ---------- */
+/* stricter checks on top of the speaking scorer: unclear or mixed-language replies, fillers the recogniser keeps,
+   low recognition confidence, and replies that don't answer what the prospect said */
+function strict(d, t, dl, an) {
+  const m = analyse(t, dl ? { secs: dl.secs, startDelay: dl.startDelay, pauses: dl.a ? dl.a.pauses : 0, conf: dl.conf } : null);
+  const items = an.items.slice(); let score = an.score; const caps = [];
+  const it = (label, status, note) => ({ label, status, note });
+  if (m.fillers.length > an.fillers) {
+    const k = items.findIndex((x) => /^Filler words/.test(x.label)); const f = [...new Set(m.fillers)].join(", ");
+    const row = it("Filler words: " + m.fillers.length, m.fillers.length <= 1 ? "warn" : "fail", "Found: " + f + ". Replace them with a short pause.");
+    if (k > -1) items[k] = row; else items.push(row); score -= (m.fillers.length - an.fillers) * 6;
+  }
+  if (m.words && m.fillers.length / m.words > 0.08) { score = Math.min(score, 60); caps.push("Capped at 60: too many filler words for the length."); }
+  if (m.urdu.length) { items.unshift(it("Mixed language", "fail", "Heard: " + [...new Set(m.urdu)].join(", ") + ". A US owner won't follow these. Say it all in plain English.")); score -= 20; }
+  if (dl && dl.conf != null) {
+    const c = Math.round(dl.conf * 100);
+    items.push(it("Speech recognised with " + c + "% confidence", c >= 80 ? "pass" : c >= 65 ? "warn" : "fail", c >= 80 ? "Clear enough for a machine, so clear enough for a person." : "The speech recogniser struggled to make out your words. Slow down, open your mouth more and finish each word."));
+    if (c < 80) score -= Math.round((80 - c) * 0.8);
+  }
+  if (m.unclear) { items.unshift(it("Hard to follow", "fail", m.unclearWhy.join("; ") + ".")); score = Math.min(score, 40); caps.push("Capped at 40: a listener couldn't follow it."); }
+  if (d.mode !== "read" && m.words >= 3) {
+    const ctx = (d.them || "") + " " + (d.line || "") + " " + (d.sit || ""), on = analyse(ctx).text.toLowerCase();
+    const mw = t.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter((x) => x.length > 3), hit = mw.filter((x) => on.indexOf(x) > -1).length;
+    if (mw.length >= 3 && hit === 0 && !m.question) { items.push(it("Answers what they said", "fail", "This doesn't respond to the prospect's line. Acknowledge it, then ask one question.")); score = Math.min(score, 50); caps.push("Capped at 50: it doesn't answer the prospect."); }
+    if (m.argue || m.hype) { items.push(it("Tone", "fail", m.argue ? "That sounds like arguing." : "Big claims with nothing behind them sound like a pitch.")); score -= 15; }
+  }
+  return { ...an, items, score: Math.max(0, Math.min(100, Math.round(score))), fillers: Math.max(an.fillers, m.fillers.length), caps };
+}
+
+
 const ST_LABEL = { pass: "Pass", warn: "Check", fail: "Fix" };
 function RepRun({ d, voice, setVoice, list }) {
   const O = window.OSI, read = d.mode === "read";
@@ -269,8 +306,9 @@ function RepRun({ d, voice, setVoice, list }) {
   }, [voice, phase, d.id]); // eslint-disable-line react-hooks/exhaustive-deps
   function score(text, dl) {
     const t = String(text || "").trim(); if (!t) return;
-    const a = dl ? dl.a : { text: t, heard: false, audio: false }, an = O.drillAnalyse ? O.drillAnalyse(d, a) : null;
+    const a = dl ? dl.a : { text: t, heard: false, audio: false }; let an = O.drillAnalyse ? O.drillAnalyse(d, a) : null;
     if (!an || an.error) { setRes({ error: an ? an.error : "Scoring isn't available here." }); return; }
+    an = strict(d, t, dl, an);
     setListening(false); setMine(t); setRes(an); setPhase("done"); markActive();
     const st = Object.assign({}, store.get("dr", {}) || {}), c = Object.assign({ runs: 0, best: null, hist: [] }, st[d.id] || {}), e = { s: an.score, w: an.wpm, f: an.fillers, c: an.clarity, at: Date.now() };
     c.runs = (c.runs || 0) + 1; c.hist = [e].concat(c.hist || []).slice(0, 5); c.last = an.score; c.best = Math.max(an.score, c.best == null ? 0 : c.best); c.at = Date.now(); st[d.id] = c; store.set("dr", st);
@@ -306,6 +344,7 @@ function RepRun({ d, voice, setVoice, list }) {
       <Burst on={burst} />
       <div className="rep-score"><span className={"big-score" + (res.score >= 80 ? " ok" : "")}>{res.score}%</span><span>{res.score >= 80 ? "Call-ready" : res.score >= 60 ? "Nearly there" : "Keep practising"}</span></div>
       <div className="rep-kpis"><span><b>{res.wpm == null ? "–" : res.wpm}</b>words a minute</span><span><b>{res.fillers}</b>filler words</span>{read ? <span><b>{res.clarity == null ? "–" : res.clarity + "%"}</b>clarity</span> : null}</div>
+      {res.caps && res.caps.length ? <ul className="sc-caps">{res.caps.map((c) => <li key={c}>{c}</li>)}</ul> : null}
       <ul className="rep-items">{res.items.map((x, i) => <li key={i} className={x.status}><span className="st">{ST_LABEL[x.status]}</span><div><b>{x.label}</b><p>{x.note}</p></div></li>)}</ul>
       {!read ? <div className="model"><span className="small muted">A strong reply</span><p>{d.line}</p>{canSpeak ? <button type="button" className="linkish small" onClick={() => say(d.line)}>Hear it</button> : null}</div> : null}
       <div className="row"><button type="button" className={"btn" + (!voice ? " primary" : "")} onClick={() => { setVoice(false); setPhase("say"); setMine(""); setRes(null); }}><Icon k="pen" /> Again by text</button><button type="button" className={"btn" + (voice ? " primary" : "")} onClick={() => { setVoice(true); setPhase("say"); setMine(""); setRes(null); }}><Icon k="mic" /> Again by voice</button>{nx ? <a className="btn" href={"#/drill/" + nx.id}>Next rep →</a> : null}{d.lesson ? <a className="btn" href={"#/l/" + d.lesson}>Lesson {d.lesson}</a> : null}</div>
@@ -411,6 +450,6 @@ export default function Roleplay({ seg }) {
       <p className="reps-intro">One moment at a time. <b>Say the line</b> reps train how you sound on key lines; <b>Answer</b> reps give you a prospect's line to reply to in your own words. Do each one three times in a row.</p>
       {groups.map((g) => <section className="rp-stage" key={g}><div className="rp-stage-h"><h2>{g}</h2><span className="small muted">{DR.filter((d) => d.g === g).length} reps</span></div><div className="rep-list">{DR.filter((d) => d.g === g).map(rep)}</div></section>)}
     </>}
-    <p className="muted small">Scripted answers and scoring written for this course, not AI.{O.ai && O.ai.on() ? " AI practice is on: finish a conversation and choose “Try it with AI”." : ""} Voice uses your browser's built-in speech tools (in Chrome, Google handles the speech recognition). We don't record or keep anything you say.</p>
+    <p className="muted small">Conversations are open: say anything, and the prospect reacts to what your reply does.{O.ai && O.ai.on() && !(O.ai.sample && O.ai.sample()) ? " AI plays the prospect." : ""} Voice uses your browser's built-in speech tools (in Chrome, Google handles the speech recognition). We don't record or keep anything you say.</p>
   </div>;
 }
