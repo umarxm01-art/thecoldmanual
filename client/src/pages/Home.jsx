@@ -3,39 +3,72 @@ import { store } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
 import { trackStats } from "../../../shared/skills.mjs";
 import { isFresh, Welcome } from "../components/NextMoves.jsx";
-import { Road, Mission, Outreach, Streak, Banner, startTrack } from "../components/Mission.jsx";
-import { Icon } from "../components/icons.jsx";
-import { StuckNudge } from "./Upgrades.jsx";
-import { nextLesson, mmss } from "./Course.jsx";
+import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM } from "../components/Mission.jsx";
 
-/* Today: one goal (first client in 30 days), one mission for the day, one place to log outreach, and the streak.
-   Lessons, modules and practice are a tap away in the menu, so they aren't repeated here. */
+/* Today (v6.3): one plain page. The consultant's step for today, one button to finish it, a simple log of what you sent,
+   and one link to the bonus resources. Nothing else. */
 const greet = (first) => { const h = new Date().getHours(); return (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + (first ? ", " + first : ""); };
+const toast = (t) => window.OSI && window.OSI.ui && window.OSI.ui.toast(t);
 
-function StartCard({ TR, first }) {
-  return <div className="today">
-    <header className="td-head"><p className="eyebrow">First client in 30 days</p><h1>{greet(first)}</h1><p className="td-sub">Your plan hasn't started yet. It's 30 days, a short list of jobs each day, and five goals on the way to your first client.</p></header>
-    <Road TR={TR} st={{ started: false, checkpoints: [] }} />
-    <section className="start-card">
-      <ol className="start-steps">
-        <li><b>Days 1 to 7</b><span>Pick your market, write your offer, build a list of 100 leads and write your words.</span></li>
-        <li><b>Days 8 to 21</b><span>Reach out every day on email, DMs, calls and video. Tap to log each one.</span></li>
-        <li><b>Days 22 to 30</b><span>Run your meetings and close your first client.</span></li>
-      </ol>
-      <button type="button" className="btn primary big" onClick={() => { startTrack(); window.dispatchEvent(new Event("osi-rerender")); }}>Start day 1 today</button>
-    </section>
-  </div>;
+/* a supporting resource for today's step */
+export function resLink(u, O) {
+  if (u.k === "l") { const l = O.byId ? O.byId(u.id) : null; return { href: "#/l/" + u.id, label: l ? l.t : "Lesson " + u.id }; }
+  if (u.k === "t") { const r = O.toolRef ? O.toolRef(u.id) : null; return { href: r ? r.href : "#/t/" + u.id, label: u.t || (r ? r.title : "Tool") }; }
+  if (u.k === "r") return { href: "#/rp/" + u.id, label: u.t || "Practice" };
+  if (u.k === "p") return { href: u.href, label: u.t };
+  if (u.k === "x") { const cfg = window.OSI_CFG || {}; return { href: u.key === "instantly" ? cfg.instantlyLink || "https://instantly.ai" : "#/", label: u.t, ext: true }; }
+  return null;
 }
 
-function Extras() {
-  const O = window.OSI, done = store.get("done", {}) || {}, nx = O.L.find((l) => !done[l.id]), mod = nx ? O.P[nx.p - 1] : null, nv = nextLesson();
-  const tiles = [
-    nv ? { href: "#/course/" + nv.n, ic: "video", k: "Continue the course", t: "Lesson " + nv.n + ": " + nv.t, s: mmss(nv.dur) + " video · then today's job" } : { href: "#/cert", ic: "trophy", k: "Course complete", t: "Get your certificate", s: "Download it from your account" },
-    { href: "#/practice", ic: "chat", k: "Practise", t: "Talk to a tough prospect", s: "By text or by voice" },
-    { href: "#/drill/r-opener", ic: "mic", k: "Warm up", t: "Say your opener out loud", s: "A 15-second rep, scored on pace and clarity" },
-    { href: "#/ask", ic: "ask", k: "Stuck?", t: "Ask the manual", s: "In English or Roman Urdu" }
-  ];
-  return <section className="extras" aria-label="More for today">{tiles.filter(Boolean).map((x) => <a key={x.href} className="extra" href={x.href}><span className="extra-ic"><Icon k={x.ic} /></span><span className="eyebrow">{x.k}</span><b>{x.t}</b><span className="small muted">{x.s}</span><span className="extra-go" aria-hidden="true">→</span></a>)}</section>;
+function Step({ TR, st, dnum, onNext, nextLabel }) {
+  const O = window.OSI, day = TR.days[dnum - 1], ds = st.days[dnum - 1];
+  const trk = store.get("trk", {}) || {}, out = trk.out || {};
+  const [more, setMore] = useState(false);
+  if (!day || !ds) return null;
+  const manual = day.tasks.map((t, i) => [t, i]).filter(([t]) => t.k === "c" || t.k === "p");
+  const stepDone = manual.every(([, i]) => ds.tasks[i]), needLog = day.tasks.some((t, i) => t.k === "s" && !ds.tasks[i]);
+  const markStep = (on) => { manual.forEach(([, i]) => tickTask(dnum + "." + i, on)); if (on) { markActive(); toast("Step done"); } };
+  const setOut = (v) => { const cur = store.get("trk", {}) || {}; store.set("trk", Object.assign({}, cur, { out: Object.assign({}, cur.out || {}, { [day.out.k]: v.slice(0, 400) }) })); if (v.trim()) markActive(); };
+  const use = (day.use || []).map((u) => resLink(u, O)).filter(Boolean), shown = more ? use : use.slice(0, 3);
+
+  return <section className={"step" + (ds.done ? " done" : "")} aria-labelledby="step-h">
+    <p className="coach"><span className="coach-av" aria-hidden="true">C</span><span><b>Your consultant</b> {day.say || day.goal}</span></p>
+    <h2 id="step-h">{day.t}</h2>
+    {day.how && day.how.length ? <ol className="step-how">{day.how.map((h, i) => <li key={i}>{h}</li>)}</ol> : null}
+
+    {use.length ? <p className="step-use"><span>Use:</span>{shown.map((l, i) => <a key={i} href={l.href} {...(l.ext ? { target: "_blank", rel: "noopener" } : {})}>{l.label}{l.ext ? " ↗" : ""}</a>)}
+      {use.length > 3 ? <button type="button" className="linkish" onClick={() => setMore(!more)}>{more ? "Less" : "+" + (use.length - 3) + " more"}</button> : null}</p> : null}
+
+    {day.out ? <label className="step-out"><span>{day.out.l}</span><input inputMode={day.out.num ? "numeric" : undefined} placeholder={day.out.ph} value={out[day.out.k] || ""} onChange={(e) => setOut(e.target.value)} /></label> : null}
+
+    {day.d === 30 ? <p className="step-client">{st.client ? <><b>First client signed.</b> <button type="button" className="linkish" onClick={() => setClient(false)}>Undo</button></> : <button type="button" className="btn" onClick={() => { setClient(true); toast("First client signed. Huge."); }}>I signed my first client</button>}</p> : null}
+
+    <div className="step-act">
+      {ds.done ? <><span className="step-ok">✓ Day {dnum} done</span>{onNext ? <button type="button" className="btn primary" onClick={onNext}>{nextLabel}</button> : <span className="muted">See you tomorrow.</span>}</>
+        : stepDone ? <><span className="step-ok">✓ Step done</span>{needLog ? <span className="muted">Now log what you sent below to finish the day.</span> : day.out && !ds.outOk ? <span className="muted">Fill in the answer above to finish the day.</span> : null}<button type="button" className="linkish" onClick={() => markStep(false)}>Undo</button></>
+        : <button type="button" className="btn primary big" onClick={() => markStep(true)}>I've done today's step</button>}
+    </div>
+  </section>;
+}
+
+/* the simple log: tap + each time you send one */
+const LOG = [["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["convos", "Replies"], ["booked", "Calls booked"]];
+function Log({ st }) {
+  const sp = getSprint(st.start), t = iso(new Date()), e = sp.log[t] || {};
+  function add(k, n) {
+    const s = getSprint(st.start), cur = Object.assign({}, s.log[t] || {}), v = Math.max(0, (+cur[k] || 0) + n);
+    cur[k] = v; s.log = Object.assign({}, s.log, { [t]: cur }); store.set("t_sprint", s); markActive();
+    if (n > 0 && k === "booked") toast("Call booked. Nice.");
+  }
+  const rows = LOG.filter(([k]) => k !== "emails" || st.day >= EMAIL_FROM || +e.emails);
+  return <section className="log" id="outreach" aria-labelledby="log-h">
+    <h3 id="log-h">Log what you sent today</h3>
+    <ul>{rows.map(([k, l]) => { const v = +e[k] || 0, tg = ["convos", "booked"].includes(k) ? 0 : chanTarget(sp, k, st.day);
+      return <li key={k}><span className="log-l">{l}{tg ? <small> · target {tg}</small> : null}</span>
+        <button type="button" className="log-b" onClick={() => add(k, -1)} disabled={!v} aria-label={"One less " + l}>−</button>
+        <b className="log-v">{v}</b>
+        <button type="button" className="log-b plus" onClick={() => add(k, 1)} aria-label={"One more " + l}>+</button></li>; })}</ul>
+  </section>;
 }
 
 export default function Home({ me }) {
@@ -44,38 +77,26 @@ export default function Home({ me }) {
   const first = String((me && me.user && me.user.name) || kv.name || "").trim().split(/\s+/)[0];
   const auto = st.started ? (st.next && st.next <= st.day ? st.next : st.day) : 1;
   const [hold, setHold] = useState(null), dnum = hold || auto;
-  /* keep a finished day on screen so the member sees it done, until they choose to move on */
   useEffect(() => { if (st.started && !hold && st.days[auto - 1] && st.days[auto - 1].done) setHold(auto); }, [st.started, auto, hold, st.started && st.days[auto - 1] && st.days[auto - 1].done]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { document.title = "Today | The Cold Manual"; }, []);
 
   if (!TR.days.length) return null;
-  if (isFresh(kv)) return <div className="today"><header className="td-head"><p className="eyebrow">Welcome</p><h1>{first ? "Welcome, " + first : "Welcome"}</h1></header><Welcome /></div>;
-  if (!st.started) return <StartCard TR={TR} first={first} />;
+  if (isFresh(kv)) return <div className="today plain"><header className="td-plain"><h1>{first ? "Welcome, " + first : "Welcome"}</h1></header><Welcome /></div>;
+  if (!st.started) return <div className="today plain"><header className="td-plain"><h1>{greet(first)}</h1><p className="muted">Your consultant gives you one step a day for 30 days.</p></header>
+    <button type="button" className="btn primary big" onClick={() => { startTrack(); window.dispatchEvent(new Event("osi-rerender")); }}>Start day 1</button>
+    <p className="bonus-link"><a href="#/bonus">Bonus resources →</a></p></div>;
 
-  const ds = st.days[dnum - 1], catchUp = dnum < st.day, ahead = dnum > st.day;
-  const nextOpen = st.next && st.next !== dnum && st.next <= st.day ? st.next : null;
-  const status = st.finished && !st.behind ? "Your 30 days are up. Review your numbers on the plan and keep going." :
-    st.behind > 0 ? "You're " + st.behind + " day" + (st.behind === 1 ? "" : "s") + " behind. That's normal. Finish day " + (st.next || dnum) + " first, then carry on." :
-    st.todayDone ? "Today's done. You're on track." : "You're on track. Finish today's jobs and log your outreach.";
-  const sp = kv.t_sprint || {}, hasLog = Object.keys(sp.log || {}).length > 0;
-
-  return <div className="today">
-    <Banner eyebrow={"Day " + st.day + " of 30 · First client in 30 days"} title={greet(first)} sub={status} st={st} kv={kv} />
-    <Road TR={TR} st={st} />
-    <div className="td-grid">
-      <div className="td-main">
-        <Mission TR={TR} st={st} dnum={dnum} title={catchUp ? "Catch up · day " + dnum : ahead ? "Working ahead · day " + dnum : "Today · day " + dnum}
-          onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
-          nextLabel={nextOpen ? "Go to day " + nextOpen : "Work ahead: day " + (dnum + 1)}
-          doneNote={ds && ds.done && !nextOpen ? (dnum >= st.day ? "Come back tomorrow, or work ahead." : "") : ""} />
-        {hold && hold !== auto && !(st.days[auto - 1] || {}).done ? <p className="small muted back-link"><button type="button" className="linkish" onClick={() => setHold(null)}>Back to day {auto}</button></p> : null}
-        <StuckNudge trk={st} />
-      </div>
-      <aside className="td-side">
-        <Outreach st={st} locked={st.day < 8 && !hasLog} />
-        <Streak kv={kv} st={st} />
-      </aside>
-    </div>
-    <Extras />
+  const ds = st.days[dnum - 1], nextOpen = st.next && st.next !== dnum && st.next <= st.day ? st.next : null, sp = kv.t_sprint || {};
+  return <div className="today plain">
+    <header className="td-plain">
+      <p className="td-day">Day {dnum} of 30{st.behind > 0 && dnum < st.day ? " · catching up" : ""}</p>
+      <h1>{greet(first)}</h1>
+      <div className="td-bar" role="img" aria-label={st.doneDays + " of 30 days done"}><i style={{ width: (st.doneDays / 30 * 100) + "%" }} /></div>
+    </header>
+    <Step TR={TR} st={st} dnum={dnum}
+      onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
+      nextLabel={nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1)} />
+    {st.day >= 7 || Object.keys(sp.log || {}).length ? <Log st={st} /> : null}
+    <p className="bonus-link"><a href="#/bonus">Bonus resources: course, practice, tools, niche packs →</a></p>
   </div>;
 }

@@ -9,6 +9,7 @@ import Admin from "../pages/Admin.jsx";
 import Track from "../pages/Track.jsx";
 import Roleplay from "../pages/Roleplay.jsx";
 import Upgrades from "../pages/Upgrades.jsx";
+import Bonus from "../pages/Bonus.jsx";
 import Course, { Redirect, lessonForNote, completed } from "../pages/Course.jsx";
 import { trackStats } from "../../../shared/skills.mjs";
 import { markActive } from "./Mission.jsx";
@@ -30,11 +31,13 @@ const Ic = ({ k }) => <svg className="ni" viewBox="0 0 20 20" fill="none" stroke
 const APP_VIEWS = ["programs", "pillar", "p", "l", "playbooks", "pb", "tools", "t", "search", "cert"];
 const LAB_VIEWS = ["ask", "rpai", "review", "niches", "niche", "prompts"];
 const OWN_TOOLS = ["objections"];
+const BONUS_VIEWS = ["bonus", "course", "videos", "l", "practice", "roleplay", "rp", "rpai", "drills", "drill", "review", "tools", "t", "niches", "niche", "playbooks", "pb", "prompts", "upgrades", "cert", "search"];
 
 function Page({ seg, me, setMe }) {
   const k = seg[0] || "";
   if (k === "") return <Home me={me} />;
   if (k === "track") return <Track />;
+  if (k === "bonus") return <Bonus />;
   if (["practice", "roleplay", "rp", "drills", "drill"].includes(k)) return <Roleplay seg={seg} />;
   if (k === "upgrades") return <Upgrades seg={seg} />;
   if (k === "course" || k === "videos") return <Course seg={seg} />;
@@ -60,7 +63,6 @@ export default function Shell({ me, setMe, onLogout }) {
   useEffect(() => { const f = (e) => { if (e.key === "Escape") setOpen(false); }; document.addEventListener("keydown", f); return () => document.removeEventListener("keydown", f); }, []);
 
   const cp = (on) => (on ? { "aria-current": "page" } : {});
-  const inLib = ["tools", "niches", "niche", "playbooks", "pb", "prompts"].includes(cur) || (cur === "t"), [libPref, setLib] = useState(null), libOpen = libPref == null ? inLib : libPref;
   /* count an active day when a lesson gets finished anywhere in the platform, for the streak */
   const lastDn = useRef(dn); useEffect(() => { if (dn > lastDn.current) markActive(); lastDn.current = dn; }, [dn]);
   const name = me.user.name || "Member", statusText = { saved: "", saving: "Saving...", offline: "Offline. Changes will sync.", error: "Could not save one entry." }[status];
@@ -71,27 +73,13 @@ export default function Shell({ me, setMe, onLogout }) {
         <a className="mark light" href="#/"><img src="/app/img/logo-light.svg" alt="" width="32" height="32" /><b>The Cold Manual</b></a>
         <nav>
           <a href="#/" {...cp(cur === "")}><Ic k="home" /><span>Today</span></a>
-          <a href="#/track" {...cp(cur === "track")}><Ic k="flag" /><span>Your 30 days</span><span className="n">{trk.started ? "Day " + trk.day : "Start"}</span></a>
-          <a href="#/course" {...cp(["course", "videos", "l"].includes(cur))}><Ic k="play" /><span>Course</span><span className="n">{Object.keys(completed()).length}/40</span></a>
-          <h5>Practise</h5>
-          <a href="#/practice" {...cp(["practice", "roleplay", "rp", "rpai", "drills", "drill"].includes(cur))}><Ic k="chat" /><span>Practice</span><span className="n">Text · Voice</span></a>
-          <a href="#/review" {...cp(cur === "review")}><Ic k="check" /><span>Call and email review</span></a>
-          <button type="button" className={"rail-group" + (libOpen ? " open" : "")} aria-expanded={libOpen} onClick={() => setLib(!libOpen)}><span>Library</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-          {libOpen ? <div className="rail-sub">
-            <a href="#/tools" {...cp(cur === "tools" || (cur === "t" && !OWN_TOOLS.includes(seg[1])))}><span>Tools</span></a>
-            <a href="#/niches" {...cp(cur === "niches" || cur === "niche")}><span>Niche packs</span></a>
-            <a href="#/playbooks" {...cp(cur === "playbooks" || cur === "pb")}><span>Playbooks</span></a>
-            <a href="#/t/objections" {...cp(path === "t/objections")}><span>Objection bank</span></a>
-            <a href="#/prompts" {...cp(cur === "prompts")}><span>Prompt library</span></a>
-          </div> : null}
-          <h5>Help</h5>
-          <a href="#/ask" {...cp(cur === "ask")}><Ic k="ask" /><span>Ask the manual</span> <span className="tag beta-tag">Beta</span></a>
-          {role === "member" && <a href="#/upgrades" {...cp(cur === "upgrades")}><Ic k="user" /><span>1:1 strategy call</span></a>}
-          {(role === "manager" || role === "admin") && <h5>Manage</h5>}
-          {role === "manager" && <a href="#/team" {...cp(cur === "team")}><span>Team dashboard</span></a>}
-          {role === "admin" && <a href="#/admin" {...cp(cur === "admin")}><span>Admin</span></a>}
+          <a href="#/track" {...cp(cur === "track")}><Ic k="flag" /><span>Your 30 steps</span><span className="n">{trk.started ? "Day " + trk.day : "Start"}</span></a>
+          <a href="#/bonus" {...cp(BONUS_VIEWS.includes(cur))}><Ic k="book" /><span>Bonus resources</span></a>
+          <a href="#/ask" {...cp(cur === "ask")}><Ic k="ask" /><span>Ask the manual</span></a>
+          {role === "manager" && <a href="#/team" {...cp(cur === "team")}><Ic k="user" /><span>Team dashboard</span></a>}
+          {role === "admin" && <a href="#/admin" {...cp(cur === "admin")}><Ic k="user" /><span>Admin</span></a>}
         </nav>
-        <div className="rail-foot"><a href="#/cert" {...cp(cur === "cert")}>Certificate</a><a href="#/settings" {...cp(cur === "settings")}>Settings</a></div>
+        <div className="rail-foot"><a href="#/settings" {...cp(cur === "settings")}>Settings</a></div>
       </aside>
       <div>
         <a className="sr" href="#main">Skip to content</a>

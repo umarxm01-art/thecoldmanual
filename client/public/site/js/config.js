@@ -1,7 +1,7 @@
 /* The Cold Manual sales page settings. Edit, then run `npm run build`. Anything left empty ("" or []) is hidden on the page. */
 window.OSI_CFG = {
   name: "The Cold Manual",
-  tagline: "Find, book and close your own US clients.",
+  tagline: "Your first US client in 30 days, one step a day.",
   price: "Rs 2,700",
   priceNote: "One payment. Lifetime access to this edition, updates included. Founding price for the first 50 members only.",
   checkoutUrl: "#pay-details", /* "#pay-details" shows the manual payment details below. Put a Safepay, PayFast or Stripe link here to use online checkout instead. */
@@ -24,9 +24,9 @@ window.OSI_CFG = {
   founderVideo: "",
   /* VSL: the sales video shown right under the hero. A Loom or YouTube link, or an .mp4 file in site-src/img/. vslPoster: optional still image for an .mp4.
      vslPlaceholder: true shows an empty "Video coming soon" frame while there's no video yet; set it to false to hide the section. */
-  vsl: "https://www.loom.com/embed/6321a9b42ea04da1b49201a7300f8975",
+  vsl: "", /* removed for now (Dec 2026); the old Loom was https://www.loom.com/embed/6321a9b42ea04da1b49201a7300f8975 */
   vslPoster: "",
-  vslPlaceholder: true,
+  vslPlaceholder: false,
   founderVideoPoster: "",
   /* Welcome video for new members, shown on their first screen in the portal: a YouTube link, about 60 seconds on how to use it. Leave "" to hide. */
   welcomeVideo: "", /* optional still image for an .mp4, e.g. "img/umar-poster.jpg" */
@@ -35,6 +35,7 @@ window.OSI_CFG = {
   videoBase: "",
 
   supportEmail: "support@thecoldmanual.com",
+  instantlyLink: "", /* your Instantly affiliate link. The portal's "Set up Instantly" buttons open it; empty = they open instantly.ai */
   applyUrl: "",
   refund: "14-day refund if you complete the steps and don't like the product. Use the manual for 14 days and complete days 1 to 14 of the 30-day plan. If you've done the steps and don't like the product, ask within 7 days after that and we'll refund you in full.",
   refundShort: "14-day refund if you complete the steps and don't like the product",

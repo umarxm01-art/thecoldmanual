@@ -33,7 +33,7 @@ fs.writeFileSync(path.join(dest, "index.html"), html);
 fs.copyFileSync(path.join(src, "legal.js"), path.join(dest, "js", "legal.js"));
 /* the portal shows the same WhatsApp number and support email as the sales page */
 const vm = require("vm"), sb = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(src, "config.js"), "utf8"), sb);
-const sc = sb.window.OSI_CFG || {}, pc = { name: sc.name || "The Cold Manual", whatsapp: String(sc.whatsapp || "").replace(/\D/g, ""), supportEmail: sc.supportEmail || "", welcomeVideo: sc.welcomeVideo || "", videoBase: sc.videoBase || "" };
+const sc = sb.window.OSI_CFG || {}, pc = { name: sc.name || "The Cold Manual", whatsapp: String(sc.whatsapp || "").replace(/\D/g, ""), supportEmail: sc.supportEmail || "", welcomeVideo: sc.welcomeVideo || "", videoBase: sc.videoBase || "", instantlyLink: sc.instantlyLink || "" };
 fs.writeFileSync(path.join(root, "client", "public", "embed-config.js"), "/* Loaded before the course code. Marks the page as hosted by the React app. Written by scripts/build-site.js from site-src/config.js: edit that file, not this one. */\nwindow.OSI_EMBED = true;\nwindow.OSI_CFG = " + JSON.stringify(pc) + ";\n");
 console.log("site built: " + meta.counts.lessons + " lessons, " + meta.counts.tools + " tools shown as counts");
 void content;
