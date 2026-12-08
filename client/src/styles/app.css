@@ -1611,6 +1611,55 @@ ul.plain { padding-left: 20px; }
 .sc-better{margin-top:6px}
 @media (max-width:640px){.sc-crit{grid-template-columns:1fr}.sc-top{flex-direction:column;align-items:flex-start}}
 
+/* ---- v6.3 plain Today: one step a day, a simple log, one link to the bonus resources ---- */
+.today.plain { max-width: 680px; margin: 0 auto; }
+.td-plain { margin: 8px 0 24px; }
+.td-plain h1 { margin: 0 0 4px; }
+.td-plain .muted { margin: 0; }
+.td-day { margin: 0 0 4px; font: 500 14px/20px var(--sans); color: var(--ink); }
+.td-bar { height: 4px; margin-top: 14px; border-radius: 4px; background: var(--border-soft); overflow: hidden; }
+.td-bar i { display: block; height: 100%; background: var(--ink); transition: width .4s var(--ease); }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); padding: 28px; margin: 0 0 16px; }
+.step.done { border-color: var(--ink); }
+.coach { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 22px; color: var(--text-2); line-height: 1.55; }
+.coach b { display: block; color: var(--text); font-weight: 600; }
+.coach-av { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--on-ink); display: grid; place-items: center; font: 700 15px/1 var(--sans); }
+.step h2 { margin: 0 0 14px; font-size: 28px; line-height: 1.2; }
+.step-how { margin: 0 0 20px; padding-left: 22px; }
+.step-how li { margin: 0 0 10px; line-height: 1.55; padding-left: 4px; }
+.step-use { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 14px; }
+.step-use > span { color: var(--muted); }
+.step-use a { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); text-decoration: none; }
+.step-use a:hover, .step-use a:focus-visible { border-color: var(--ink); color: var(--ink); }
+.step-out { display: block; margin: 0 0 20px; }
+.step-out span { display: block; margin-bottom: 6px; font-weight: 500; }
+.step-out input { width: 100%; }
+.step-client { margin: 0 0 16px; }
+.step-act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border); }
+.step-act .btn.big { width: 100%; justify-content: center; }
+.step-ok { font-weight: 600; color: var(--ink); }
+.log { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); padding: 20px 28px; margin: 0 0 16px; }
+.log h3 { margin: 0 0 8px; font: 600 15px/22px var(--sans); }
+.log ul { list-style: none; margin: 0; padding: 0; }
+.log li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border-soft); }
+.log li:first-child { border-top: 0; }
+.log-l { flex: 1; }
+.log-l small { color: var(--muted); }
+.log-v { min-width: 28px; text-align: center; font-size: 18px; }
+.log-b { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: none; color: var(--text); font: 500 18px/1 var(--sans); cursor: pointer; }
+.log-b.plus { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.log-b:disabled { opacity: .35; cursor: default; }
+.bonus-link { margin: 8px 0 0; }
+.bonus-link a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.bonus-g { margin: 0 0 22px; }
+.bonus-g h3 { margin: 0 0 8px; font: 600 13px/18px var(--sans); color: var(--muted); }
+.bonus-g ul { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); }
+.bonus-g li + li { border-top: 1px solid var(--border-soft); }
+.bonus-g a { display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--text); text-decoration: none; }
+.bonus-g a b { font-weight: 500; min-width: 170px; }
+.bonus-g a span { flex: 1; color: var(--muted); font-size: 14px; }
+.bonus-g a:hover b { color: var(--ink); }
+@media (max-width: 640px) { .step, .log { padding: 20px; } .step h2 { font-size: 23px; } .bonus-g a { flex-wrap: wrap; } .bonus-g a b { min-width: 0; width: 100%; } }
 /* ---- phones ---- */
 @media (max-width: 760px) {
   /* 16px text in fields stops iPhone Safari from zooming the page when a field is tapped */

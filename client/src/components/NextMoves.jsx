@@ -19,11 +19,11 @@ export function Welcome() {
   const wa = waLink("Hi, I just joined The Cold Manual and have a question before I start.");
   return <section className="welcome" aria-labelledby="wl-h">
     {yt ? <div className="wl-video"><iframe src={"https://www.youtube-nocookie.com/embed/" + yt[1] + "?rel=0"} title="How to use The Cold Manual" allow="encrypted-media; picture-in-picture" allowFullScreen loading="lazy" /></div> : null}
-    <h2 id="wl-h">Your first step: start day 1 of the plan</h2>
-    <p>Don't try to read everything. The plan tells you what to do each day, and each job opens the lesson or tool you need.</p>
+    <h2 id="wl-h">Your consultant gives you one step a day</h2>
+    <p>Don't try to read everything. Open this page each day, do the one step on it, and tick it off. Everything else in the portal is there to support that step.</p>
     <ol className="wl-steps">
-      <li><b>One short list of jobs a day.</b><span>About 1 to 2 hours. Tick them off as you go, and the plan keeps your place if you miss a day.</span></li>
-      <li><b>Offer first, then outreach.</b><span>Days 1 to 3 cover your numbers, your market and your offer. Outreach starts on day 8, once you have a list and your words ready.</span></li>
+      <li><b>One step a day, for 30 days.</b><span>About 1 to 2 hours. Each step tells you exactly what to do and links the tools, templates and lessons you need.</span></li>
+      <li><b>Set up first, then outreach.</b><span>Days 1 to 6: niche, offer, Instantly, profiles, leads and messages. Cold DMs start on day 7 and cold email on day 17.</span></li>
       <li><b>Everything is saved.</b><span>Your answers, notes and leads are on your account, on your phone and your laptop.</span></li>
     </ol>
     {d1 ? <p className="wl-d1"><span>Day 1</span>{d1.t}{d1.mins ? " · about " + d1.mins + " minutes" : ""}</p> : null}

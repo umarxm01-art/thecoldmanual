@@ -47,9 +47,12 @@ export function streakOf(kv) {
 }
 
 /* ---- outreach numbers ---- */
-export const CHANNELS = [["emails", "Emails"], ["dms", "DMs"], ["dials", "Calls"], ["looms", "Videos"], ["fu", "Follow-ups"]];
+export const CHANNELS = [["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["looms", "Videos"], ["dials", "Calls"]];
+/* cold email starts on day 17, once the Instantly inboxes have warmed up for two weeks */
+export const EMAIL_FROM = 17;
 export const PRESETS = {
-  hundred: { l: "The daily hundred (about 2 hours)", t: { dials: 25, emails: 35, dms: 25, looms: 5, fu: 10 } },
+  hundred: { l: "DMs and email (about 2 hours)", t: { dms: 45, emails: 90, fu: 15, looms: 3, dials: 0 } },
+  calls: { l: "DMs, email and calls", t: { dms: 40, emails: 90, fu: 15, looms: 3, dials: 25 } },
   starter: { l: "Lighter: 70 a day", t: { dials: 25, emails: 25, dms: 10, looms: 2, fu: 10 } },
   setter: { l: "Full-time setter", t: { dials: 80, emails: 40, dms: 20, looms: 5, fu: 25 } },
   agency: { l: "Agency owner", t: { dials: 20, emails: 50, dms: 15, looms: 5, fu: 15 } }
@@ -64,7 +67,8 @@ export function getSprint(start) {
   return o;
 }
 export const rampOf = (day) => (day <= 10 ? 0.5 : day <= 14 ? 0.75 : 1);
-const dailyTarget = (sp, day) => { const f = day ? rampOf(day) : 1; return CHANNELS.reduce((a, [k]) => a + Math.round((+sp.t[k] || 0) * f), 0); };
+export const chanTarget = (sp, k, day) => (day && k === "emails" && day < EMAIL_FROM ? 0 : Math.round((+sp.t[k] || 0) * (day ? rampOf(day) : 1)));
+const dailyTarget = (sp, day) => CHANNELS.reduce((a, [k]) => a + chanTarget(sp, k, day), 0);
 const touchesOf = (e) => CHANNELS.reduce((a, [k]) => a + (+(e || {})[k] || 0), 0);
 
 /* ---- small parts ---- */
@@ -172,7 +176,7 @@ export function Outreach({ st, locked }) {
   function setPreset(p) { const s = getSprint(st.start); s.preset = p; s.t = Object.assign({}, PRESETS[p].t); save(s); }
   function setT(k, v) { const s = getSprint(st.start); s.t = Object.assign({}, s.t, { [k]: Math.max(0, Math.min(500, Math.round(+v || 0))) }); s.preset = "custom"; save(s); }
   if (locked) return <section className="outreach locked" id="outreach" aria-labelledby="or-h">
-    <div className="or-top"><div><p className="eyebrow">Outreach</p><h2 id="or-h">Opens on day 8</h2><p className="muted">First you build your offer, your list and your words. From day 8 you tap here every time you send something.</p></div></div>
+    <div className="or-top"><div><p className="eyebrow">Outreach</p><h2 id="or-h">Opens on day 7</h2><p className="muted">First you set up your offer, inboxes, profiles, list and messages. From day 7 you tap here every time you send something.</p></div></div>
     <div className="or-ghost" aria-hidden="true">{CHANNELS.map(([k, l]) => <span key={k}><Icon k={CHANNEL_ICON[k]} />{l}</span>)}<span className="or-lock"><Icon k="lock" /></span></div>
   </section>;
   return <section className="outreach" id="outreach" aria-labelledby="or-h">
@@ -180,7 +184,7 @@ export function Outreach({ st, locked }) {
       <div><p className="eyebrow">Today's outreach{ramp < 1 ? " · ramp week, " + Math.round(ramp * 100) + "% of your target" : ""}</p><h2 id="or-h">{done >= target && target ? "Target hit" : plural(Math.max(0, target - done), "touch", "touches") + " to go"}</h2><p className="muted">Tap a channel each time you send one.</p></div>
       <div className="mission-ring"><Ring n={done} t={target} size={72} label={done + " of " + target + " touches today"}><b>{done}</b>/{target}</Ring><Burst on={burst} /></div>
     </div>
-    <div className="chips">{CHANNELS.map(([k, l]) => { const v = +e[k] || 0, tg = Math.round((+sp.t[k] || 0) * ramp); if (!tg && !v) return null;
+    <div className="chips">{CHANNELS.map(([k, l]) => { const v = +e[k] || 0, tg = chanTarget(sp, k, st.day || 15); if (!tg && !v) return null;
       return <div key={k} className={"chip" + (tg && v >= tg ? " met" : "")}>
         <button type="button" className="chip-add" onClick={() => add(k, 1)} aria-label={"Add one " + l.toLowerCase().replace(/s$/, "")}><span className="chip-l"><Icon k={CHANNEL_ICON[k]} />{l}</span><span className={"chip-v" + (bump === k + v ? " bump" : "")}>{v}<small>/{tg}</small></span><span className="chip-plus" aria-hidden="true">+1</span></button>
         <button type="button" className="chip-minus" onClick={() => add(k, -1)} disabled={!v} aria-label={"Take one " + l.toLowerCase().replace(/s$/, "") + " off"}>−</button>
@@ -199,7 +203,7 @@ export function Outreach({ st, locked }) {
     {edit ? <div className="or-edit">
       <div className="seg-row" role="group" aria-label="Pick a target level">{Object.keys(PRESETS).map((p) => <button type="button" key={p} className={"seg-b" + (sp.preset === p ? " on" : "")} aria-pressed={sp.preset === p} onClick={() => setPreset(p)}>{PRESETS[p].l}</button>)}</div>
       <div className="or-targets">{CHANNELS.map(([k, l]) => <label key={k}><span>{l}</span><input type="number" min="0" inputMode="numeric" value={+sp.t[k] || 0} onChange={(ev) => setT(k, ev.target.value)} /></label>)}</div>
-      <p className="small muted">Not using a channel? Set it to 0. US business hours are your evening in Pakistan, so most calls happen after 7 pm.</p>
+      <p className="small muted">Not using a channel? Set it to 0. Calls are optional. Emails count from day {EMAIL_FROM}, when your Instantly inboxes are warm.</p>
     </div> : null}
   </section>;
 }
