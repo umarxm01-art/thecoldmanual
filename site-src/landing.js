@@ -94,8 +94,12 @@
 
   /* VSL: a YouTube link or an .mp4 in config.js; an empty frame while vslPlaceholder is on */
   var vsl = String(C.vsl || ""), vf = $("#vsl-frame"), vyt = vsl.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  var vlm = vsl.match(/loom\.com\/(?:share|embed)\/([a-f0-9]{20,})/);
   if (vf && vsl) {
-    if (vyt) {
+    if (vlm) {
+      vf.classList.add("is-loom");
+      vf.innerHTML = '<iframe src="https://www.loom.com/embed/' + vlm[1] + '?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true" title="The Cold Manual" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    } else if (vyt) {
       vf.innerHTML = '<button type="button" class="f-play" aria-label="Play the video"><img src="https://i.ytimg.com/vi/' + vyt[1] + '/hqdefault.jpg" alt="" loading="lazy"><span class="f-play-btn" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 5v10l8-5z" fill="currentColor"/></svg></span></button>';
       vf.querySelector("button").addEventListener("click", function () { vf.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vyt[1] + '?autoplay=1&rel=0" title="The Cold Manual" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; });
     } else vf.innerHTML = '<video controls preload="metadata" playsinline' + (C.vslPoster ? ' poster="' + O.esc(C.vslPoster) + '"' : "") + ' src="' + O.esc(vsl) + '"></video>';
