@@ -22,9 +22,9 @@ window.OSI_CFG = {
   /* Founder video: a YouTube link (https://www.youtube.com/watch?v=... or https://youtu.be/...) or an .mp4 file in site-src/img/.
      Shows in the "Why I built this" section and adds a "Watch" link under the hero buttons. */
   founderVideo: "",
-  /* VSL: the sales video shown right under the hero. A YouTube link or an .mp4 file in site-src/img/. vslPoster: optional still image for an .mp4.
+  /* VSL: the sales video shown right under the hero. A Loom or YouTube link, or an .mp4 file in site-src/img/. vslPoster: optional still image for an .mp4.
      vslPlaceholder: true shows an empty "Video coming soon" frame while there's no video yet; set it to false to hide the section. */
-  vsl: "",
+  vsl: "https://www.loom.com/embed/6321a9b42ea04da1b49201a7300f8975",
   vslPoster: "",
   vslPlaceholder: true,
   founderVideoPoster: "",
