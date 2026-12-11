@@ -13,7 +13,8 @@
     var pc = $("#pay-contact");
     if (C.whatsapp) { pc.textContent = "WhatsApp"; pc.href = "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi, I paid for The Cold Manual. Here is my screenshot and my email address:"); pc.target = "_blank"; pc.rel = "noopener"; }
     else { pc.textContent = C.supportEmail || ""; pc.href = "mailto:" + (C.supportEmail || ""); }
-    buy.addEventListener("click", function (e) { e.preventDefault(); pd.hidden = false; buy.hidden = true; if ($("#pay")) $("#pay").hidden = true; pd.focus({ preventScroll: true }); pd.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    var price = parseInt(String(C.price || "").replace(/\D/g, ""), 10) || 0;
+    buy.addEventListener("click", function (e) { e.preventDefault(); if (pd.hidden && window.tcmTrack) window.tcmTrack("InitiateCheckout", { value: price, currency: "PKR" }); pd.hidden = false; buy.hidden = true; if ($("#pay")) $("#pay").hidden = true; pd.focus({ preventScroll: true }); pd.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
     if (location.hash === "#pay-details") { pd.hidden = false; buy.hidden = true; }
     pd.addEventListener("click", function (e) {
       var b = e.target.closest("[data-copy]"); if (!b) return;

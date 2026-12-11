@@ -26,6 +26,12 @@ fs.writeFileSync(path.join(dest, "js", "landing.js"), fs.readFileSync(path.join(
 
 /* payment details and the "I've paid" form, shared by both pages */
 fs.copyFileSync(path.join(src, "pay.js"), path.join(dest, "js", "pay.js"));
+/* Meta Pixel: the ID comes from metaPixel in config.js (digits only; empty turns it off) */
+{
+  const cfgBox = { window: {} }; require("vm").runInNewContext(fs.readFileSync(path.join(src, "config.js"), "utf8"), cfgBox);
+  const pixelId = String((cfgBox.window.OSI_CFG || {}).metaPixel || "").replace(/\D/g, "");
+  fs.writeFileSync(path.join(dest, "js", "pixel.js"), fs.readFileSync(path.join(src, "pixel.js"), "utf8").replace("/*PIXEL_ID*/", pixelId));
+}
 const links = (h) => h.replace(/href="app\.html"/g, 'href="/app/"').replace(/href="index\.html"/g, 'href="/site/"');
 
 /* home page (/site/): the VSL landing page. Its script tags are written in the page itself. */
