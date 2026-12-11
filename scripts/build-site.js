@@ -24,11 +24,19 @@ fs.writeFileSync(path.join(dest, "js", "meta.js"), "window.OSI_META = " + JSON.s
 const method = fs.readFileSync(path.join(src, "method.txt"), "utf8").trim();
 fs.writeFileSync(path.join(dest, "js", "landing.js"), fs.readFileSync(path.join(src, "landing.js"), "utf8").replace("/*METHOD*/", method));
 
-let html = fs.readFileSync(path.join(src, "index.html"), "utf8");
+/* payment details and the "I've paid" form, shared by both pages */
+fs.copyFileSync(path.join(src, "pay.js"), path.join(dest, "js", "pay.js"));
+const links = (h) => h.replace(/href="app\.html"/g, 'href="/app/"').replace(/href="index\.html"/g, 'href="/site/"');
+
+/* home page (/site/): the VSL landing page. Its script tags are written in the page itself. */
+fs.copyFileSync(path.join(src, "home.js"), path.join(dest, "js", "home.js"));
+fs.writeFileSync(path.join(dest, "index.html"), links(fs.readFileSync(path.join(src, "index.html"), "utf8")));
+
+/* full sales page (/site/sales.html) */
+let html = fs.readFileSync(path.join(src, "sales.html"), "utf8");
 html = html.replace(/<script src="js\/[^"]+"><\/script>\s*/g, "");
-html = html.replace("</body>", '<script src="js/config.js"></script>\n<script src="js/core.js"></script>\n<script src="js/meta.js"></script>\n<script src="js/landing.js"></script>\n</body>');
-html = html.replace(/href="app\.html"/g, 'href="/app/"').replace(/href="index\.html"/g, 'href="/site/"');
-fs.writeFileSync(path.join(dest, "index.html"), html);
+html = html.replace("</body>", '<script src="js/config.js"></script>\n<script src="js/core.js"></script>\n<script src="js/meta.js"></script>\n<script src="js/landing.js"></script>\n<script src="js/pay.js"></script>\n</body>');
+fs.writeFileSync(path.join(dest, "sales.html"), links(html));
 ["terms.html", "privacy.html"].forEach((f) => fs.copyFileSync(path.join(src, f), path.join(dest, f)));
 fs.copyFileSync(path.join(src, "legal.js"), path.join(dest, "js", "legal.js"));
 /* the portal shows the same WhatsApp number and support email as the sales page */

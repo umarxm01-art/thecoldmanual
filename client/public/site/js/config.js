@@ -24,7 +24,7 @@ window.OSI_CFG = {
   founderVideo: "",
   /* VSL: the sales video shown right under the hero. A Loom or YouTube link, or an .mp4 file in site-src/img/. vslPoster: optional still image for an .mp4.
      vslPlaceholder: true shows an empty "Video coming soon" frame while there's no video yet; set it to false to hide the section. */
-  vsl: "", /* removed for now (Dec 2026); the old Loom was https://www.loom.com/embed/6321a9b42ea04da1b49201a7300f8975 */
+  vsl: "https://youtu.be/3Za1oY988sE", /* the home page video (and the full sales page's video) */
   vslPoster: "",
   vslPlaceholder: false,
   founderVideoPoster: "",

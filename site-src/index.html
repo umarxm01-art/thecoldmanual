@@ -1,196 +1,353 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Cold Manual: your first US client in 30 days, one step a day</title>
-<meta name="description" content="Open the portal each morning and your consultant gives you one step for the day: cold DMs on LinkedIn, Instagram and Facebook, then cold email. Follow the 30 steps and go for your first US client by day 30. Course, practice, tools and niche packs included as bonuses.">
-<meta property="og:title" content="The Cold Manual: your first US client in 30 days">
-<meta property="og:description" content="One step a day for 30 days. You follow it. By day 30 you go for your first US client.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#F5F3EE">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/landing.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f7f2"><meta name="description" content="Your first US client in 30 days. One step a day. Watch the 5-minute video, then decide. The Cold Manual 30-day challenge, Rs 2,700."><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="css/fonts.css">
+<title>The Cold Manual | Your first US client in 30 days</title>
+<style>
+:root{--paper:#f8f7f2;--white:#fff;--ink:#0E1116;--muted:#4a5261;--blue:#143A73;--blue-d:#0f2c58;--sky:#6FA8EC;--sky-l:#dbe8fa;--sky-xl:#eef4fd;--line:#dcdfe6;--serif:"Schola","TeX Gyre Schola","Century Schoolbook","New Century Schoolbook","Century Schoolbook L",Georgia,serif;--sans:"Heros","TeX Gyre Heros","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-padding-top:80px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.wrap{width:min(1112px,calc(100% - 48px));margin:auto}
+.top{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:30}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{text-decoration:none;font:700 21px/1 var(--serif);letter-spacing:-.01em;display:inline-flex;gap:10px;align-items:center}
+.mark{width:30px;height:30px;flex:none}
+.nav-r{display:flex;align-items:center;gap:18px}
+.nav-watch{display:inline-flex;align-items:center;gap:7px;font-weight:700;text-decoration:none;color:var(--blue)}
+.nav-watch svg{width:18px;height:18px}
+.nav-cta{font-weight:700;text-decoration:none;border-bottom:2px solid var(--sky);padding-bottom:2px}
+.label{font:700 .9rem/1.4 var(--sans);color:var(--blue);margin-bottom:10px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid var(--line);background:var(--white);border-radius:999px;color:var(--blue);margin:0}
+.tag i{height:7px;width:7px;background:var(--sky);border-radius:50%}
+@media (prefers-reduced-motion:no-preference){.tag i{animation:live 1.6s ease-in-out infinite}}
+@keyframes live{50%{box-shadow:0 0 0 5px #6FA8EC40}}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:700;letter-spacing:-.025em;line-height:1.04}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);margin:16px 0 12px}
+h1 em{color:var(--blue);font-style:italic}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
+.btn{border:0;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 20px;font-weight:700;text-decoration:none;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue-d)}
+.ghost{color:var(--blue);background:transparent;border:1.5px solid var(--blue)}.ghost:hover{background:var(--sky-xl)}
+.sub{color:var(--muted);margin-top:12px;max-width:560px;font-size:1.06rem}
+.section{border-top:1px solid var(--line);padding:64px 0}
+
+/* ---- Hero: the video is the page ---- */
+.hero{padding:32px 0 56px;text-align:center}
+.hero .intro{font-size:clamp(1.05rem,1.7vw,1.22rem);max-width:600px;margin:0 auto;color:var(--muted)}
+.stage{max-width:clamp(560px,calc((100svh - 360px) * 1.778),920px);margin:26px auto 0;text-align:left}
+.vsl-slot{position:relative;aspect-ratio:16/9}
+.vsl-frame{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:var(--ink);border:1px solid var(--ink);box-shadow:8px 9px 0 var(--sky);z-index:5}
+.vsl-frame iframe,.vsl-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vsl-poster{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;color:#fff;background:radial-gradient(circle at 1px 1px,#ffffff22 1px,transparent 1.4px) 0 0/18px 18px,linear-gradient(135deg,var(--blue) 0%,var(--ink) 100%);display:grid;place-items:center;text-align:center}
+.vsl-poster[disabled]{cursor:default}
+.vsl-poster .play{position:relative;width:clamp(72px,12vw,108px);height:clamp(72px,12vw,108px);border-radius:50%;background:var(--sky);display:grid;place-items:center;margin:0 auto 16px;transition:transform .2s}
+.vsl-poster .play:before,.vsl-poster .play:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--sky);opacity:0}
+@media (prefers-reduced-motion:no-preference){.vsl-poster:not([disabled]) .play:before{animation:ring 2.2s ease-out infinite}.vsl-poster:not([disabled]) .play:after{animation:ring 2.2s 1.1s ease-out infinite}}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.vsl-poster:not([disabled]):hover .play{transform:scale(1.06)}
+.vsl-poster .play svg{width:38%;margin-left:8%}
+.vsl-poster b{display:block;font:700 clamp(1.2rem,2.6vw,1.8rem)/1.2 var(--serif);padding:0 16px}
+.vsl-poster .sound[hidden]{display:none}
+.vsl-poster small{display:block;margin-top:6px;color:var(--sky-l);font-size:.92rem}
+.vsl-poster .sound{display:inline-flex;gap:6px;align-items:center;margin-top:14px;padding:4px 10px;border-radius:999px;background:#ffffff1a;font-size:.8rem;color:#e8f0fc}
+/* floating mini player once the video is playing and you scroll away */
+.vsl-frame.is-mini{position:fixed;inset:auto 20px 20px auto;width:min(360px,calc(100vw - 32px));height:auto;aspect-ratio:16/9;z-index:40;border-radius:12px;box-shadow:0 18px 40px #0e111659,4px 5px 0 var(--sky)}
+.mini-x{display:none;position:absolute;top:8px;right:8px;z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:#0e1116cc;color:#fff;cursor:pointer;font-size:18px;line-height:1}
+.vsl-frame.is-mini .mini-x{display:block}
+.mini-back{display:none;position:absolute;left:8px;top:8px;z-index:3;border:0;border-radius:999px;background:#0e1116cc;color:#fff;padding:4px 10px;font-size:.8rem;font-weight:700;cursor:pointer}
+.vsl-frame.is-mini .mini-back{display:block}
+
+/* chapters under the video */
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:0;list-style:none;counter-reset:ch}
+.chapters button{width:100%;height:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;display:grid;gap:2px;transition:border-color .2s,background .2s,transform .2s}
+.chapters button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.chapters button[aria-current="true"]{border-color:var(--blue);background:var(--sky-xl)}
+.chapters .t{font:700 .78rem/1 var(--sans);color:var(--blue);display:flex;align-items:center;gap:6px}
+.chapters .t:before{counter-increment:ch;content:counter(ch,decimal-leading-zero)}
+.chapters b{font-size:.92rem;line-height:1.3}
+.watch-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;margin-top:22px;padding:16px 18px;border-radius:12px;background:var(--white);border:1px solid var(--line);transition:background .4s,border-color .4s,color .4s}
+.watch-bar p{color:var(--muted);font-size:.95rem}
+.watch-bar .meter{flex:1 1 180px;height:6px;border-radius:6px;background:var(--line);overflow:hidden;max-width:260px}
+.watch-bar .meter i{display:block;height:100%;width:0;background:var(--sky);transition:width .5s}
+.watch-bar.done{background:var(--ink);border-color:var(--ink);color:#fff}
+.watch-bar.done p{color:#e8f0fc}
+.watch-bar.done .btn{background:var(--sky);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.watch-bar.done .btn{animation:nudge 1.2s .3s ease 2}}
+@keyframes nudge{30%{transform:scale(1.05)}60%{transform:scale(.98)}}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.pills li{font-size:.875rem;color:var(--muted);padding:4px 10px;border-radius:999px;background:var(--white);border:1px solid var(--line)}
+
+/* "see it in the video" links throughout the page */
+.seek{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:none;border:0;padding:0;cursor:pointer;font-weight:700;color:var(--blue);border-bottom:1.5px solid var(--sky)}
+.seek svg{width:16px;height:16px;flex:none}
+.on-dark .seek{color:#fff}
+
+/* Mentor band */
+.mentor-short{background:var(--blue);color:#fff;overflow:hidden}
+.mentor-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:45px;align-items:center;padding-block:56px;perspective:800px}
+.mentor-stage:before{position:absolute;inset:0;content:"";background:radial-gradient(circle at 1px 1px,#fff3 1px,transparent 1.5px) 0 0/19px 19px;mask-image:linear-gradient(90deg,transparent 15%,#000 80%);-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 80%);pointer-events:none}
+.mentor-stage h2{font-size:clamp(2rem,4.2vw,3.3rem);position:relative}
+.mentor-pop{isolation:isolate;padding:16px 18px;background:var(--sky);border:2px solid var(--ink);border-radius:15px;color:var(--ink);box-shadow:4px 4px 0 var(--ink),9px 9px 0 var(--blue-d);transform:rotate(-5deg) rotateY(-8deg);display:flex;align-items:center;gap:12px;position:relative;justify-self:start}
+.mentor-pop:after{position:absolute;content:"";width:16px;height:16px;background:var(--sky);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);bottom:-9px;left:22%;transform:rotate(45deg);z-index:-1}
+.mentor-face{display:block;width:clamp(46px,8vw,72px);flex:none}
+.mentor-pop p{font:700 clamp(1.6rem,3.6vw,2.7rem)/1.08 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.mentor-stage.is-visible .mentor-pop{animation:mentor-thump .64s cubic-bezier(.17,.8,.29,1.2) both}}
+@keyframes mentor-thump{0%{transform:translateY(-19px) rotate(6deg) rotateY(-18deg) scale(.9);opacity:.25}100%{transform:rotate(-5deg) rotateY(-8deg);opacity:1}}
+
+/* 30-day explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.phases{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.phases button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--muted)}
+.phases button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.grid30{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.grid30 button{aspect-ratio:1;border:1px solid var(--line);background:var(--white);border-radius:8px;cursor:pointer;font:700 1rem/1 var(--serif);color:var(--ink);display:grid;place-items:center;transition:background .15s,border-color .15s,transform .15s,opacity .2s}
+.grid30 button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.grid30 button.p1{background:#fff}.grid30 button.p2{background:var(--sky-xl)}.grid30 button.p3{background:var(--sky-l)}.grid30 button.p4{background:#c6dbf7}
+.grid30 button.dim{opacity:.35}
+.grid30 button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}
+.grid30 button.mile{position:relative}
+.grid30 button.mile:after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.grid30 button[aria-pressed="true"].mile:after{background:var(--sky)}
+.day-card{position:sticky;top:90px;background:var(--blue);color:#fff;border-radius:16px;padding:26px;min-height:300px;overflow:hidden;isolation:isolate}
+.day-card:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 1px 1px,#ffffff55 1px,transparent 1.4px) 6px 6px/18px 18px;opacity:.3}
+.day-card .head{display:flex;justify-content:space-between;gap:10px;color:var(--sky-l);font-weight:700;font-size:.9rem;margin-bottom:14px}
+.day-task{color:var(--ink);background:#fff;padding:22px;border-radius:10px;box-shadow:7px 8px 0 var(--blue-d)}
+.day-task strong{display:block;font:700 1.6rem/1.15 var(--serif);letter-spacing:-.015em;margin:10px 0 8px}
+.day-task p{color:var(--muted);line-height:1.5}
+.badge{display:inline-block;background:var(--sky-l);color:var(--blue);border-radius:4px;padding:3px 8px;font:700 .78rem var(--sans)}
+.day-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.day-nav button{background:#ffffff1a;border:1px solid #ffffff40;color:#fff;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.day-nav button:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:no-preference){.day-task.swap{animation:swap .3s ease}}
+@keyframes swap{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.explore-hint{color:var(--muted);font-size:.9rem;margin-top:12px}
+
+/* Numbers */
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}
+.split p{margin-top:12px;color:var(--muted);max-width:500px}
+.rates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rates>div{background:#fff;padding:17px 16px}
+.rates .us{background:var(--sky-l)}
+.rates span{display:block;font-size:.875rem;font-weight:700}
+.rates b{display:block;font:700 clamp(1.42rem,3vw,2.1rem)/1.2 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.rates small{font-size:.875rem;color:var(--muted)}
+.money-scene{display:block;width:100%;height:auto;margin:0 0 8px;overflow:hidden;border-radius:7px;background:var(--sky-xl)}
+.us .money-scene{background:#c6dbf7}
+.pk-wobble{transform-box:fill-box;transform-origin:center 85%}
+.fee{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.fee label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.95rem}
+.fee output{color:var(--blue)}
+.fee input{width:100%;margin:12px 0 4px;accent-color:var(--blue);height:28px}
+.fee .x{font:700 1.15rem/1.4 var(--serif);color:var(--ink)}
+.fee .x b{color:var(--blue)}
+.replay{background:transparent;border:0;border-bottom:1px solid currentColor;color:var(--blue);padding:0;margin-top:10px;font-size:.875rem;font-weight:700;cursor:pointer}
+.source{font-size:.875rem!important;line-height:1.45}
+@media (prefers-reduced-motion:no-preference){
+.money-rates.is-playing .pk-wobble{animation:note-wobble 1.45s cubic-bezier(.33,0,.3,1) 2}
+.money-rates.is-playing .pupil{animation:side-eye 2.5s ease 1}
+.money-rates.is-playing .rain use{animation:money-rain 1.65s var(--delay) cubic-bezier(.24,.72,.31,1.16) both}
+}
+@keyframes note-wobble{0%,100%{transform:none}18%{transform:translateY(-8px) rotate(-8deg)}38%{transform:translateY(1px) rotate(7deg)}60%{transform:translateY(-4px) rotate(-4deg)}78%{transform:rotate(3deg)}}
+@keyframes side-eye{0%,100%{transform:translateX(0)}35%,75%{transform:translateX(-4px)}}
+@keyframes money-rain{0%{opacity:0;transform:translate(-61px,-175px) rotate(-28deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+
+/* Fit check */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.qs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.qs li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.qs span{font-weight:700;line-height:1.35}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{min-width:52px;min-height:40px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;font-weight:700;cursor:pointer}
+.yn button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.verdict{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;min-height:200px}
+.verdict h3{font:700 1.6rem/1.15 var(--serif);margin:0 0 8px}
+.verdict p{color:var(--muted)}
+.verdict.good{background:var(--ink);border-color:var(--ink);color:#fff}
+.verdict.good p{color:#e8f0fc}.verdict.good .seek{color:#fff}
+.verdict .btn{margin-top:18px}
+
+/* Deal */
+.deal{background:var(--ink);color:#fff;border-radius:18px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.deal .label{color:var(--sky)}
+.deal ul{padding-left:0;margin:18px 0 0;list-style:none}
+.deal li{margin:7px 0;color:#e9edf4;display:flex;gap:10px}
+.deal li:before{content:"✓";color:var(--sky);font-weight:700}
+.deal li b{color:#fff}
+.cost{padding:20px;background:#ffffff0a;border-radius:12px;border:1px solid #ffffff2b}
+.cost .label{margin-bottom:4px}
+.price{font:700 clamp(2.6rem,5vw,3.8rem)/1.1 var(--serif);letter-spacing:-.02em;margin-bottom:14px}
+.cost .btn{background:var(--sky);color:var(--ink);width:100%}.cost .btn:hover{background:#8dbbf1}
+.cost p{font-size:.87rem;color:#c9d2e0;margin-top:10px}
+.terms{color:var(--muted);text-align:center;margin-top:16px;font-size:.87rem}
+.footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.9rem}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* bigger tap areas without changing the look */
+.seek,.nav-watch,.replay,.footer a{position:relative}.seek:after,.nav-watch:after,.replay:after,.footer a:after{content:"";position:absolute;inset:-12px -6px}
+/* phone bar: watch first, then join */
+.phonebar{display:none}
+@media(max-width:750px){
+.wrap{width:calc(100% - 32px)}.nav{min-height:58px}.brand{font-size:18px;white-space:nowrap;gap:8px}.mark{width:26px;height:26px}.nav-cta{white-space:nowrap;font-size:.92rem}.nav-watch span{display:none}.nav-r{gap:14px}
+.hero{padding:26px 0 40px}h1{margin:14px 0 10px}
+.stage{margin-top:22px}.vsl-frame{box-shadow:5px 6px 0 var(--sky);border-radius:12px}
+.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.watch-bar{padding:14px}.watch-bar .meter{max-width:none}.watch-bar .btn{flex:1 1 100%}
+.section{padding:44px 0}
+.split,.deal,.explorer,.fit{grid-template-columns:1fr;gap:24px}.deal{padding:22px}.rates>div{padding:13px 10px}
+.mentor-stage{grid-template-columns:1fr;gap:20px;padding-block:34px 44px}.mentor-pop{margin-inline:8px}
+.day-card{position:static;padding:20px;min-height:0}
+.grid30{grid-template-columns:repeat(6,minmax(0,1fr))}
+.qs li{flex-direction:column;align-items:flex-start}
+.vsl-frame.is-mini{inset:auto 12px calc(84px + env(safe-area-inset-bottom)) auto;width:min(240px,calc(100vw - 24px))}
+.phonebar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.phonebar.on{transform:none}
+.phonebar .btn{flex:1;min-height:48px}
+.footer{padding-bottom:96px}
+}
+@media(max-width:400px){.nav-price{display:none}.brand{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* header log in link */
+.nav-login{font-weight:700;text-decoration:none;color:var(--muted)}.nav-login:hover{color:var(--ink)}
+/* video poster uses the YouTube thumbnail when there is one */
+.vsl-poster.has-thumb{background:linear-gradient(0deg,#0e1116b3,#0e111600 55%),var(--thumb) center/cover no-repeat}.vsl-poster.has-thumb b{display:none}.vsl-poster.has-thumb>span{position:absolute;left:clamp(12px,2.5vw,24px);bottom:clamp(12px,2.5vw,22px);display:flex;align-items:center;gap:12px;text-align:left}.vsl-poster.has-thumb .play{width:clamp(52px,7vw,72px);height:clamp(52px,7vw,72px);margin:0;flex:none}.vsl-poster.has-thumb small{margin:0;color:#fff;font-weight:700}.vsl-poster.has-thumb .sound{margin:4px 0 0}.vsl-meta{display:block}.vsl-poster.has-thumb .vsl-meta{display:grid;justify-items:start;text-shadow:0 1px 3px #0009}
+/* payment details and the "I've paid" form under the deal box */
+.pay-details{margin:18px auto 0;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;outline:0}
+.pay-details h3{font:700 1.4rem/1.2 var(--serif);margin:0 0 12px}
+.pay-details dl{margin:0;border-top:1px solid var(--line)}
+.pay-details dl>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.pay-details dt{font-size:.9rem;color:var(--muted)}
+.pay-details dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pay-details .btn.sm{min-height:34px;padding:4px 12px;font-size:.85rem;background:var(--sky-xl);color:var(--blue);border:1px solid var(--sky-l);flex:none}
+.pay-details .next{margin:16px 0 0;padding-left:20px;color:var(--muted)}
+.pay-details .next li{margin:4px 0}
+.paid-form{margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
+.paid-form h3{font:700 1.2rem/1.3 var(--serif);margin:0 0 12px}
+.pf-field{margin:0 0 12px}
+.pf-field label{display:block;margin:0 0 4px;font-size:.9rem;font-weight:700}
+.pf-field input,.pf-field select{width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.pf-field input:focus,.pf-field select:focus{outline:2px solid var(--sky);outline-offset:1px}
+.pf-field input[type="file"]{padding:8px;background:#fff}
+.pf-field small{display:block;margin-top:4px;color:var(--muted);font-size:.85rem}
+.pf-field img{display:block;max-width:100%;max-height:220px;margin-top:8px;border:1px solid var(--line);border-radius:6px}
+.pf-err{margin:0 0 8px;color:#b42318;font-size:.92rem}
+.paid-form .btn{width:100%}
+.paid-form .fine{margin-top:10px;font-size:.85rem;color:var(--muted)}
+.paid-done{margin-top:18px;padding:18px;border:1px solid var(--sky-l);background:var(--sky-xl);border-radius:12px;outline:0}
+.paid-done b{display:block;margin-bottom:4px}
+.paid-done p{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(max-width:750px){.vsl-poster.has-thumb .vsl-meta{display:none}.nav-login{display:none}.pay-details{padding:18px}.pay-details dl>div{grid-template-columns:1fr;gap:2px}}
+</style></head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap">
-    <a class="mark" href="/site/" aria-label="The Cold Manual home"><img src="img/logo.svg" alt="" width="26" height="26"><b>The Cold Manual</b></a>
-    <span class="spacer"></span>
-    <a class="nav-login" href="/app/">Log in</a>
-    <a class="btn dark sm" href="#price">Get the manual</a>
-  </div>
-</header>
+<header class="top"><nav class="wrap nav" aria-label="Main">
+<a class="brand" href="#top"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#0E1116"/><path d="M20.6 9.6a7.6 7.6 0 1 0 0 10.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>The Cold Manual</a>
+<div class="nav-r"><a class="nav-watch" href="#watch" data-play aria-label="Watch the video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#143A73"/><path d="M10 8v8l6-4z" fill="#fff"/></svg><span>Watch the video</span></a><a class="nav-login" href="/app/">Log in</a><a class="nav-cta" href="#join">Join<span class="nav-price"> · Rs 2,700</span></a></div>
+</nav></header>
 
-<main id="main">
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Your first US client<br>in 30 days.</h1>
-      <p class="lead">Open the portal each morning. Your consultant gives you one step for the day. You do it and tick it off. Thirty steps later, you're going for your first client.</p>
-      <a class="btn primary big" href="#price">Get the manual<span class="cta-price" data-cfg="price"></span></a>
-      <ul class="pills"><li>No experience needed</li><li>About 2 hours a day</li><li>No cold calls needed</li></ul>
-    </div>
-    <div class="phone" aria-label="What a day in the portal looks like" role="img">
-      <div class="phone-in">
-        <div class="ph-top"><span class="ph-av">C</span><div><b>Your consultant</b><small>Day 4 of 30</small></div></div>
-        <div class="ph-body">
-          <p class="bub">Good morning. Today you send your first DMs.</p>
-          <div class="bub card"><b>Today's step</b>
-            <span class="ck">Like 3 posts from each prospect</span>
-            <span class="ck">Set your daily targets</span>
-            <span class="ck">Send 10 LinkedIn and 10 Instagram DMs</span>
-          </div>
-          <p class="bub me">I've done today's step</p>
-          <p class="bub">Nice work. See you tomorrow.</p>
-        </div>
-      </div>
-    </div>
-  </div>
+<main id="top">
+<section class="wrap hero" id="watch" aria-labelledby="headline">
+<p class="tag label"><i aria-hidden="true"></i> 30-day client challenge</p>
+<h1 id="headline">Your first US client <em>in 30 days.</em></h1>
+<p class="intro">Watch this short video first. It shows how the 30 days work, what you'll do each day, and who this is for (and who it isn't).</p>
+
+<div class="stage">
+<div class="vsl-slot" id="vsl-slot">
+<div class="vsl-frame" id="vsl-frame">
+<button type="button" class="mini-back" id="mini-back">Back to video</button>
+<button type="button" class="mini-x" id="mini-x" aria-label="Close the small player">×</button>
+<button type="button" class="vsl-poster" id="vsl-play" aria-label="Play the video"><span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#0E1116"/></svg></span><span class="vsl-meta"><b>Your first US client in 30 days</b><small id="vsl-note">Under 5 minutes · with Umar</small><span class="sound" id="vsl-sound">🔊 Turn your sound on</span></span></span></button>
+</div>
+</div>
+
+<ul class="pills" aria-label="Who it's for"><li>No experience needed</li><li>About 2 hours a day</li><li>No cold calls needed</li></ul>
+</div>
 </section>
 
-<!-- THE 30 DAYS -->
-<section class="sec white" id="plan">
-  <div class="wrap">
-    <h2>Your month in 5 steps.</h2>
-    <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <ol class="months">
-      <li><b>1</b><small>Day</small><span>Pick your niche and offer</span></li>
-      <li><b>2-3</b><small>Days</small><span>Set up email, profiles, leads and messages</span></li>
-      <li><b>4-14</b><small>Days</small><span>Cold DMs: start 10 conversations</span></li>
-      <li><b>15-21</b><small>Days</small><span>Add cold email and book your first call</span></li>
-      <li class="wide"><b>22-30</b><small>Days</small><span>Proposals, follow-ups and your first client</span></li>
-    </ol>
-  </div>
-</section>
+<section class="mentor-short" id="roadmap"><div class="wrap mentor-stage on-dark">
+<div><h2>How will I land my first client, you may ask?</h2><button type="button" class="seek" data-chapter="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".2"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Umar explains it in the video</button></div>
+<div class="mentor-pop"><svg class="mentor-face" viewBox="0 0 76 76" aria-hidden="true"><rect x="5" y="12" width="66" height="52" rx="18" fill="#0E1116"/><rect x="11" y="8" width="54" height="49" rx="16" fill="#fff"/><path d="M21 24l12 4m23-4l-12 4" fill="none" stroke="#143A73" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="36" r="4" fill="#143A73"/><circle cx="48" cy="36" r="4" fill="#143A73"/><path d="M34 46h9" stroke="#143A73" stroke-width="3" stroke-linecap="round"/></svg><p>Do as I say.</p></div>
+</div></section>
 
-<!-- READY-MADE -->
-<section class="sec" id="how">
-  <div class="wrap">
-    <h2>You don't write anything from scratch.</h2>
-    <div class="cards">
-      <div class="card-b"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 5h18v4H3zM12 5v15"/></svg></span><h3>A ready offer</h3><p>Pick a market from <span data-count="niches"></span> niche packs and fill in the offer builder. Nothing to invent.</p></div>
-      <div class="card-b"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span><h3>Ready messages</h3><p>DMs for LinkedIn, Instagram and Facebook, and a 3-email sequence. Fill in the blanks. Hit send.</p></div>
-      <div class="card-b wide"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4zM9 9h6M9 12h4"/></svg></span><h3>Ready answers</h3><p>A reply for every response you get, from "how much?" to "not now", plus the call plan and the proposal.</p></div>
-    </div>
-  </div>
-</section>
+<section class="section" id="numbers"><div class="wrap split">
+<div><p class="label">The Rs 2,700 question</p><h2>What if your first client is “only” <span id="h-fee">$300</span>?</h2><p>One small US project covers the challenge many times over. Move the slider to try your own price.</p>
+<div class="fee"><label for="fee">Your first project fee <output id="fee-out" for="fee">$300</output></label><input type="range" id="fee" min="100" max="2000" step="50" value="300"><p class="x">That's <b id="fee-x">30×</b> what the challenge costs.</p></div>
+</div>
+<div><div class="rates money-rates" aria-label="Challenge cost versus example project fee">
+<div class="local"><svg class="money-scene" viewBox="0 0 240 155" aria-hidden="true" focusable="false">
+<defs><g id="pk-note"><rect width="120" height="61" rx="5" fill="#dbe8fa" stroke="#143A73" stroke-width="2"/><rect x="5" y="5" width="110" height="51" rx="3" fill="none" stroke="#6FA8EC"/><path d="M9 18h27m-27 5h17m54 25h29m-20-5h20" stroke="#6FA8EC" stroke-width="1.4"/><ellipse cx="63" cy="31" rx="20" ry="20" fill="#b9d3f5" stroke="#6FA8EC"/><text x="11" y="50" font-size="10" fill="#143A73" font-weight="800" font-family="Helvetica,Arial,sans-serif">PKR</text><text x="86" y="17" font-size="11" fill="#143A73" font-weight="800" font-family="Helvetica,Arial,sans-serif">500</text></g></defs>
+<ellipse cx="121" cy="135" rx="67" ry="9" fill="#c6dbf7"/><g class="pk-wobble"><g transform="translate(63 60) rotate(12 60 30)"><use href="#pk-note"/></g><g transform="translate(53 47) rotate(-13 60 30)"><use href="#pk-note"/><ellipse cx="57" cy="29" rx="6" ry="8" fill="white"/><ellipse cx="69" cy="29" rx="6" ry="8" fill="white"/><circle class="pupil" cx="60" cy="30" r="2.4" fill="#0E1116"/><circle class="pupil" cx="72" cy="30" r="2.4" fill="#0E1116"/><path d="M59 40q6 5 12-1" stroke="#143A73" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>
+<path d="M190 35l4 8 8 3-8 3-4 8-3-8-8-3 8-3zM37 74l3 5 6 2-6 2-3 6-2-6-5-2 5-2z" fill="#6FA8EC"/>
+</svg><span>Your investment</span><b>Rs 2,700</b><small>30-day challenge</small></div>
+<div class="us"><svg class="money-scene" viewBox="0 0 240 155" aria-hidden="true" focusable="false">
+<defs><g id="us-note"><rect width="76" height="36" rx="4" fill="#fff" stroke="#143A73" stroke-width="2"/><rect x="5" y="5" width="66" height="26" rx="3" fill="none" stroke="#6FA8EC"/><ellipse cx="38" cy="18" rx="10" ry="10" fill="#dbe8fa" stroke="#6FA8EC"/><text x="38" y="23" text-anchor="middle" font-size="14" font-weight="900" fill="#143A73" font-family="Helvetica,Arial,sans-serif">$</text><path d="M9 11h9m40 14h8" stroke="#6FA8EC" stroke-width="1.5"/></g></defs>
+<path d="M14 130q106-38 212 0" stroke="#143A73" stroke-width="1.2" stroke-dasharray="4 6" fill="none" opacity=".4"/><g class="rain" style="--delay:0ms" transform="translate(20 20) rotate(-17 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:200ms" transform="translate(145 29) rotate(17 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:380ms" transform="translate(82 58) rotate(-10 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:590ms" transform="translate(20 103) rotate(16 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:800ms" transform="translate(142 105) rotate(-13 38 18)"><use href="#us-note"/></g><path d="M119 13l4 8 8 3-8 3-4 8-3-8-8-3 8-3zM111 117l3 5 6 2-6 2-3 6-2-6-5-2 5-2z" fill="#143A73"/>
+</svg><span>One US client</span><b id="us-fee">$300</b><small id="us-pkr">≈ Rs 83,200</small></div>
+</div>
+</div>
+</div></section>
 
-<!-- BONUSES -->
-<section class="sec white" id="bonus">
-  <div class="wrap">
-    <h2>Plus everything that supports the steps.</h2>
-    <p class="sub">Each day's step links only what you need that day. The rest is yours whenever you want more.</p>
-    <ul class="bonus">
-      <li><b><span data-count="videos"></span>-lesson video course</b><span>Offer, outreach, booking calls and closing, in short videos.</span></li>
-      <li><b>Practice lab</b><span><span data-count="scenarios"></span> roleplay conversations and <span data-count="drills"></span> speaking drills, by text or voice.</span></li>
-      <li><b><span data-count="tools"></span> tools and kits</b><span>Offer builder, message builder, lead tracker, reply handler, proposal and contract kit.</span></li>
-      <li><b><span data-count="niches"></span> niche packs</b><span>Ready markets with what they buy and what to say.</span></li>
-      <li><b>Playbooks and objection bank</b><span>Real conversations, start to finish, and answers to what prospects say.</span></li>
-      <li><b>Cold email setup help</b><span>We help you set up Instantly, your domains and your inboxes.</span></li>
-    </ul>
-  </div>
-</section>
+<section class="section" id="fit" aria-labelledby="fit-title"><div class="wrap fit">
+<div><p class="label">Quick check</p><h2 id="fit-title">Is this for you?</h2><p class="sub">Three honest questions. The video covers who this isn't for, too.</p>
+<ul class="qs" id="qs">
+<li><span>Can you give it about 2 hours a day for 30 days?</span><div class="yn" data-q="0"><button type="button" aria-pressed="false" data-v="1">Yes</button><button type="button" aria-pressed="false" data-v="0">No</button></div></li>
+<li><span>Do you have a skill or service you could sell?</span><div class="yn" data-q="1"><button type="button" aria-pressed="false" data-v="1">Yes</button><button type="button" aria-pressed="false" data-v="0">No</button></div></li>
+<li><span>Will you message strangers even when most don't reply?</span><div class="yn" data-q="2"><button type="button" aria-pressed="false" data-v="1">Yes</button><button type="button" aria-pressed="false" data-v="0">No</button></div></li>
+</ul></div>
+<div class="verdict" id="verdict" aria-live="polite"><h3>Answer the three questions.</h3><p>You'll see right here whether the challenge fits you.</p></div>
+</div></section>
 
-<!-- RISK -->
-<section class="sec" id="risk">
-  <div class="wrap">
-    <h2>Start with less risk.</h2>
-    <div class="cards three">
-      <div class="card-g"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></span><h3>14-day refund</h3><p data-cfg="refund"></p></div>
-      <div class="card-g"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM4 7l8 6 8-6"/></svg></span><h3>Setup help</h3><p>Stuck on Instantly, domains or inboxes? We help you get them running.</p></div>
-      <div class="card-g"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5 5.2 16A8 8 0 1 1 8.3 18.9Z"/></svg></span><h3>Real people on WhatsApp</h3><p>Questions before or after you buy go to us, not a bot.</p></div>
-    </div>
-
-    <div class="price" id="price">
-      <div>
-        <p class="p-k">One payment. Lifetime access.</p>
-        <p class="p-v" data-cfg="price"></p>
-        <p class="p-s" data-cfg="launchNote" hidden></p>
-        <p class="p-s">Pay by JazzCash or bank transfer.</p>
-      </div>
-      <div class="p-act">
-        <a class="btn primary big" id="buy" href="#">Get the manual</a>
-        <a class="btn ghost wa-link" href="#" data-wa-text="Hi, I have a question about The Cold Manual.">Chat on WhatsApp</a>
-      </div>
-      <div class="pay-details" id="pay-details" tabindex="-1" hidden>
-        <h3>Pay <span data-cfg="price"></span> by JazzCash or bank transfer</h3>
-        <dl id="pay-rows"></dl>
-        <ol class="next">
-          <li><span>Send <span data-cfg="price"></span> to either account above</span></li>
-          <li>Send us your payment screenshot with the form below</li>
-          <li>We check it and email you a sign-up link, usually within a few hours</li>
-          <li>Make your account and start day one</li>
-        </ol>
-        <form class="paid-form" id="paid-form" novalidate>
-          <h3>I've paid. Here are my details</h3>
-          <div class="pf-field"><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" maxlength="60" required></div>
-          <div class="pf-field"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" autocomplete="email" maxlength="254" required><small>Your sign-up link is sent here.</small></div>
-          <div class="pf-field"><label for="pf-wa">WhatsApp number (optional)</label><input id="pf-wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="03xx xxxxxxx"></div>
-          <div class="pf-field"><label for="pf-method">Paid by</label><select id="pf-method" name="method"><option value="jazzcash">JazzCash</option><option value="bank">Bank transfer</option><option value="easypaisa">Easypaisa</option><option value="other">Other</option></select></div>
-          <div class="pf-field"><label for="pf-ref">Transaction ID (optional)</label><input id="pf-ref" name="reference" maxlength="60" autocomplete="off"></div>
-          <div class="pf-field"><label for="pf-shot">Payment screenshot</label><input id="pf-shot" name="screenshot" type="file" accept="image/*"><img id="pf-preview" alt="Your screenshot" hidden></div>
-          <p class="pf-err" id="pf-err" role="alert"></p>
-          <button class="btn primary" type="submit" id="pf-send">Send payment details</button>
-          <p class="fine">Trouble with the form? Send your screenshot and email to <a id="pay-contact" href="#"></a>.</p>
-        </form>
-        <div class="paid-done" id="paid-done" tabindex="-1" hidden role="status">
-          <b>Thanks, we've got your details</b>
-          <p>We'll check the payment and email your sign-up link to <span id="pd-email"></span>, usually within a few hours (10am to 10pm Pakistan time). Check your spam folder if it doesn't arrive.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- REAL RESULTS: hidden until config.js has real testimonials -->
-<section class="sec white" id="voices" hidden>
-  <div class="wrap"><h2>Real people. Real replies.</h2><div class="voices" id="voice-list"></div></div>
-</section>
-
-<!-- FAQ -->
-<section class="sec" id="faq">
-  <div class="wrap">
-    <h2>4 quick answers.</h2>
-    <div class="cards">
-      <div class="card-b"><h3>Is my English good enough?</h3><p>If you can read this page, yes. The messages are written for you, and the practice lab helps you say them clearly.</p></div>
-      <div class="card-b"><h3>Do I have to make cold calls?</h3><p>No. The plan uses cold DMs and cold email. Calls are optional.</p></div>
-      <div class="card-b"><h3>How do I get paid by US clients?</h3><p>Ask us on WhatsApp before you buy and we'll walk you through the options for Pakistan.</p></div>
-      <div class="card-b"><h3>Will I definitely get a client?</h3><p>Nobody can promise that. We give you the steps, the tools and the help. You do the work every day.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- CLOSE -->
-<section class="close" id="start">
-  <div class="wrap">
-    <h2>Day 1 is one small step.</h2>
-    <a class="btn primary big" href="#price">Get the manual<span class="cta-price" data-cfg="price"></span></a>
-    <p class="fine">No income guarantee. Results depend on your effort and your market. Not legal, financial or tax advice.</p>
-  </div>
-</section>
+<section class="section" id="join"><div class="wrap">
+<div class="deal">
+<div><p class="label">What's included</p><h2>Everything you need to start.</h2>
+<ul>
+<li><span><b>One step a day for 30 days</b>, with the exact words and tools for each one</span></li>
+<li><span>40 short training videos, when you need them</span></li>
+<li><span>Practice prospect conversations by text or voice</span></li>
+<li><span>Outreach scripts, templates and 30 niche packs</span></li>
+<li><span>Help setting up your cold email domains and inboxes</span></li>
+<li><span>WhatsApp support if you get stuck</span></li>
+</ul>
+<button type="button" class="seek" data-chapter="3" style="color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".2"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Hear about the price in the video</button></div>
+<div class="cost"><p class="label">30-day client challenge</p><div class="price">Rs 2,700</div><a class="btn" id="buy" href="#pay-details">Start the challenge</a><p>Pay by bank transfer or JazzCash. Start with Day 1. You don't need to watch the training videos first.</p></div>
+</div>
+<div class="pay-details" id="pay-details" tabindex="-1" hidden>
+<h3>Pay Rs 2,700 by JazzCash or bank transfer</h3>
+<dl id="pay-rows"></dl>
+<ol class="next">
+<li>Send Rs 2,700 to either account above</li>
+<li>Send us your payment screenshot with the form below</li>
+<li>We check it and email you a sign-up link, usually within a few hours</li>
+<li>Make your account and start Day 1</li>
+</ol>
+<form class="paid-form" id="paid-form" novalidate>
+<h3>I've paid. Here are my details</h3>
+<div class="pf-field"><label for="pf-name">Your name</label><input id="pf-name" name="name" autocomplete="name" maxlength="60" required></div>
+<div class="pf-field"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" autocomplete="email" maxlength="254" required><small>Your sign-up link is sent here.</small></div>
+<div class="pf-field"><label for="pf-wa">WhatsApp number (optional)</label><input id="pf-wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="03xx xxxxxxx"></div>
+<div class="pf-field"><label for="pf-method">Paid by</label><select id="pf-method" name="method"><option value="jazzcash">JazzCash</option><option value="bank">Bank transfer</option><option value="other">Other</option></select></div>
+<div class="pf-field"><label for="pf-ref">Transaction ID (optional)</label><input id="pf-ref" name="reference" maxlength="60" autocomplete="off"></div>
+<div class="pf-field"><label for="pf-shot">Payment screenshot</label><input id="pf-shot" name="screenshot" type="file" accept="image/*"><img id="pf-preview" alt="Your screenshot" hidden></div>
+<p class="pf-err" id="pf-err" role="alert"></p>
+<button class="btn primary" type="submit" id="pf-send">Send payment details</button>
+<p class="fine">Trouble with the form? Send your screenshot and email on <a id="pay-contact" href="#"></a>.</p>
+</form>
+<div class="paid-done" id="paid-done" tabindex="-1" hidden role="status">
+<b>Thanks, we've got your details</b>
+<p>We'll check the payment and email your sign-up link to <span id="pd-email"></span>, usually within a few hours (10am to 10pm Pakistan time). Check your spam folder if it doesn't arrive.</p>
+</div>
+</div>
+<p class="terms">14-day refund: complete the steps, and if it isn't for you, you get your money back (<a href="terms.html#refund">refund policy</a>). The 30 days are the challenge timeline. Client and earnings results aren't guaranteed.</p>
+</div></section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <a class="mark" href="/site/"><img src="img/logo.svg" alt="" width="22" height="22"><b>The Cold Manual</b></a>
-    <p class="foot-links"><a href="terms.html">Terms</a><a href="terms.html#refund">Refund policy</a><a href="privacy.html">Privacy</a></p>
-    <p>&copy; <span data-cfg="year"></span> The Cold Manual</p>
-  </div>
-</footer>
+<footer class="footer"><div class="wrap"><span>The Cold Manual</span><nav class="foot-links" aria-label="Legal and support"><a href="/app/">Log in</a><a href="terms.html">Terms</a><a href="terms.html#refund">Refund policy</a><a href="privacy.html">Privacy</a><a href="mailto:support@thecoldmanual.com">support@thecoldmanual.com</a></nav></div></footer>
 
-<a class="wa-float wa-link" id="wa-float" href="#" hidden aria-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.2 16A8 8 0 1 1 8.3 18.9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>WhatsApp</span></a>
-<div class="buybar" id="buybar" aria-hidden="true">
-  <div><b data-cfg="price"></b><span>One payment, lifetime access</span></div>
-  <a class="btn primary" href="#price" tabindex="-1">Get the manual</a>
-</div>
+<div class="phonebar" id="phonebar"><a href="#watch" class="btn primary" id="pb-btn" data-play>▶ Watch the video first</a></div>
+
+
 <script src="js/config.js"></script>
 <script src="js/core.js"></script>
-<script src="js/meta.js"></script>
-<script src="js/landing.js"></script>
-</body>
-</html>
+<script src="js/pay.js"></script>
+<script src="js/home.js"></script>
+</body></html>
