@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f7f2"><meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="stylesheet" href="css/fonts.css">
+<title>Thank you | The Cold Manual</title>
+<style>
+:root{--paper:#f8f7f2;--white:#fff;--ink:#0E1116;--muted:#4a5261;--blue:#143A73;--blue-d:#0f2c58;--sky:#6FA8EC;--sky-l:#dbe8fa;--sky-xl:#eef4fd;--line:#dcdfe6;--serif:"Schola","TeX Gyre Schola","Century Schoolbook",Georgia,serif;--sans:"Heros","TeX Gyre Heros","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit}a:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.wrap{width:min(1112px,calc(100% - 48px));margin:auto}
+.top{border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center}
+.brand{text-decoration:none;font:700 21px/1 var(--serif);letter-spacing:-.01em;display:inline-flex;gap:10px;align-items:center}
+.mark{width:30px;height:30px;flex:none}
+main{flex:1;display:grid;place-items:center;padding:56px 0 72px}
+.card{width:min(640px,calc(100% - 32px));background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,5vw,44px);box-shadow:8px 9px 0 var(--sky);text-align:center}
+.tick{width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.tick svg{width:34px;height:34px}
+@media (prefers-reduced-motion:no-preference){.tick{animation:pop .5s cubic-bezier(.17,.8,.29,1.3) both}.tick path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .25s ease-out forwards}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+h1{font:700 clamp(2rem,5vw,2.8rem)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px}
+.lead{font-size:1.12rem;color:var(--muted);margin:0 auto;max-width:480px}
+.lead b{color:var(--ink)}
+.steps{list-style:none;margin:28px 0 0;padding:0;text-align:left;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps .n{width:30px;height:30px;border-radius:50%;background:var(--sky-xl);border:1px solid var(--sky-l);color:var(--blue);font:700 .95rem/28px var(--serif);text-align:center}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:.95rem}
+.help{margin:24px 0 0;color:var(--muted);font-size:.95rem}
+.help a{font-weight:700;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:22px;padding:12px 22px;border-radius:8px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--blue-d)}
+.footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.9rem}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+@media(max-width:750px){.wrap{width:calc(100% - 32px)}.nav{min-height:58px}.brand{font-size:18px}.mark{width:26px;height:26px}main{padding:32px 0 48px}.card{box-shadow:5px 6px 0 var(--sky)}}
+</style></head>
+<body>
+<header class="top"><nav class="wrap nav" aria-label="Main">
+<a class="brand" href="/site/"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#0E1116"/><path d="M20.6 9.6a7.6 7.6 0 1 0 0 10.8" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>The Cold Manual</a>
+</nav></header>
+
+<main>
+<section class="card" aria-labelledby="t">
+<div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1 id="t">Thank you. We've received your details.</h1>
+<p class="lead">Within the next <b>12 hours</b>, we'll check your payment and email you your access<span id="to-email" hidden> at <b id="email"></b></span>.</p>
+<ol class="steps">
+<li><span class="n">1</span><div><b>We check your payment</b><span>We match your screenshot or transaction ID with our JazzCash or bank account.</span></div></li>
+<li><span class="n">2</span><div><b>You get an email with your sign-up link</b><span>It comes from The Cold Manual. If you don't see it, check your spam or promotions folder.</span></div></li>
+<li><span class="n">3</span><div><b>Make your account and start Day 1</b><span>Day 1 opens as soon as you sign up.</span></div></li>
+</ol>
+<p class="help">No email after 12 hours? Message us on <a class="wa" href="https://wa.me/923136336666?text=Hi%2C%20I%20sent%20my%20payment%20details%20for%20The%20Cold%20Manual%20and%20haven%27t%20received%20my%20access%20yet." target="_blank" rel="noopener">WhatsApp</a> or email <a href="mailto:support@thecoldmanual.com">support@thecoldmanual.com</a>.</p>
+<a class="btn" href="/site/">Back to the home page</a>
+</section>
+</main>
+
+<footer class="footer"><div class="wrap"><span>The Cold Manual</span><nav class="foot-links" aria-label="Legal and support"><a href="/app/">Log in</a><a href="terms.html">Terms</a><a href="terms.html#refund">Refund policy</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<script src="js/config.js"></script>
+<script src="js/thanks.js"></script>
+</body></html>

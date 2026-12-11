@@ -37,8 +37,10 @@ let html = fs.readFileSync(path.join(src, "sales.html"), "utf8");
 html = html.replace(/<script src="js\/[^"]+"><\/script>\s*/g, "");
 html = html.replace("</body>", '<script src="js/config.js"></script>\n<script src="js/core.js"></script>\n<script src="js/meta.js"></script>\n<script src="js/landing.js"></script>\n<script src="js/pay.js"></script>\n</body>');
 fs.writeFileSync(path.join(dest, "sales.html"), links(html));
-["terms.html", "privacy.html"].forEach((f) => fs.copyFileSync(path.join(src, f), path.join(dest, f)));
+["terms.html", "privacy.html", "thanks.html"].forEach((f) => fs.copyFileSync(path.join(src, f), path.join(dest, f)));
 fs.copyFileSync(path.join(src, "legal.js"), path.join(dest, "js", "legal.js"));
+/* the thank-you page buyers land on after the "I've paid" form */
+fs.copyFileSync(path.join(src, "thanks.js"), path.join(dest, "js", "thanks.js"));
 /* the portal shows the same WhatsApp number and support email as the sales page */
 const vm = require("vm"), sb = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(src, "config.js"), "utf8"), sb);
 const sc = sb.window.OSI_CFG || {}, pc = { name: sc.name || "The Cold Manual", whatsapp: String(sc.whatsapp || "").replace(/\D/g, ""), supportEmail: sc.supportEmail || "", welcomeVideo: sc.welcomeVideo || "", videoBase: sc.videoBase || "", instantlyLink: sc.instantlyLink || "" };

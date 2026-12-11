@@ -74,6 +74,9 @@
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           if (!x.ok) return fail(x.j.error || "That didn't go through. Try again, or send your screenshot to us directly.");
+          /* go to the thank-you page; the email stays in this tab only (sessionStorage), never in the URL */
+          try { sessionStorage.setItem("tcm_paid_email", body.email); } catch (z) {}
+          if (!C.noThanksPage) { location.href = "/site/thanks.html"; return; }
           $("#pd-email").textContent = body.email; pf.hidden = true;
           var dn = $("#paid-done"); dn.hidden = false; dn.focus({ preventScroll: true }); dn.scrollIntoView({ block: "center", behavior: "smooth" });
         }, function () { fail("No connection. Check your internet and try again."); });
