@@ -97,7 +97,7 @@ function Listener({ onText, onStop, drill }) {
 
 /* ---------- your niche ---------- */
 function matchNiche(kv) {
-  const N = (window.OSI.NICHES || []), want = String(((kv.trk || {}).out || {}).niche || "").toLowerCase(); if (!want) return null;
+  const N = (window.OSI.NICHES || []), want = String(((kv.trk || {}).out || {}).niche || ((kv.trk || {}).out || {}).offer || "").toLowerCase(); if (!want) return null;
   let best = null, top = 0;
   N.forEach((n) => { const words = (n.name + " " + n.id.replace(/-/g, " ")).toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3); const hit = words.filter((w) => want.indexOf(w) > -1 || want.indexOf(w.replace(/s$/, "")) > -1).length; if (hit > top) { top = hit; best = n; } });
   return best;

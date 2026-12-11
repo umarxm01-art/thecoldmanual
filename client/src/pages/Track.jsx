@@ -23,7 +23,7 @@ function FullLog({ start }) {
 function Numbers({ st }) {
   const sp = getSprint(st.start), log = sp.log || {};
   let touches = 0; Object.keys(log).forEach((k) => { if (k >= st.start) CHANNELS.forEach(([c]) => { touches += +log[k][c] || 0; }); });
-  const tip = !touches ? "Your numbers start on day 8, when outreach begins." :
+  const tip = !touches ? "Your numbers start on day 4, when outreach begins." :
     touches >= 150 && st.convos / touches < 0.05 ? "Lots of sending, few replies. Fix your list and your first line before sending more: lesson 3.1." :
     st.convos >= 20 && st.booked / Math.max(1, st.convos) < 0.1 ? "Conversations aren't turning into meetings. Practise the ask: lesson 7.3 and the roleplay lab." :
     "Keep the same time slot every day. Steady days beat big days.";

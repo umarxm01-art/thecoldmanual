@@ -23,7 +23,7 @@ export function Welcome() {
     <p>Don't try to read everything. Open this page each day, do the one step on it, and tick it off. Everything else in the portal is there to support that step.</p>
     <ol className="wl-steps">
       <li><b>One step a day, for 30 days.</b><span>About 1 to 2 hours. Each step tells you exactly what to do and links the tools, templates and lessons you need.</span></li>
-      <li><b>Set up first, then outreach.</b><span>Days 1 to 6: niche, offer, Instantly, profiles, leads and messages. Cold DMs start on day 7 and cold email on day 17.</span></li>
+      <li><b>Set up first, then outreach.</b><span>Days 1 to 3: niche and offer, Instantly and profiles, leads and messages. Cold DMs start on day 4 and cold email on day 16.</span></li>
       <li><b>Everything is saved.</b><span>Your answers, notes and leads are on your account, on your phone and your laptop.</span></li>
     </ol>
     {d1 ? <p className="wl-d1"><span>Day 1</span>{d1.t}{d1.mins ? " · about " + d1.mins + " minutes" : ""}</p> : null}

@@ -96,7 +96,7 @@ export default function Home({ me }) {
     <Step TR={TR} st={st} dnum={dnum}
       onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
       nextLabel={nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1)} />
-    {st.day >= 7 || Object.keys(sp.log || {}).length ? <Log st={st} /> : null}
+    {st.day >= 4 || Object.keys(sp.log || {}).length ? <Log st={st} /> : null}
     <p className="bonus-link"><a href="#/bonus">Bonus resources: course, practice, tools, niche packs →</a></p>
   </div>;
 }
