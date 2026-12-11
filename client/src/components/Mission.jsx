@@ -48,8 +48,8 @@ export function streakOf(kv) {
 
 /* ---- outreach numbers ---- */
 export const CHANNELS = [["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["looms", "Videos"], ["dials", "Calls"]];
-/* cold email starts on day 17, once the Instantly inboxes have warmed up for two weeks */
-export const EMAIL_FROM = 17;
+/* cold email starts on day 16, once the Instantly inboxes have warmed up for two weeks */
+export const EMAIL_FROM = 16;
 export const PRESETS = {
   hundred: { l: "DMs and email (about 2 hours)", t: { dms: 45, emails: 90, fu: 15, looms: 3, dials: 0 } },
   calls: { l: "DMs, email and calls", t: { dms: 40, emails: 90, fu: 15, looms: 3, dials: 25 } },
@@ -176,7 +176,7 @@ export function Outreach({ st, locked }) {
   function setPreset(p) { const s = getSprint(st.start); s.preset = p; s.t = Object.assign({}, PRESETS[p].t); save(s); }
   function setT(k, v) { const s = getSprint(st.start); s.t = Object.assign({}, s.t, { [k]: Math.max(0, Math.min(500, Math.round(+v || 0))) }); s.preset = "custom"; save(s); }
   if (locked) return <section className="outreach locked" id="outreach" aria-labelledby="or-h">
-    <div className="or-top"><div><p className="eyebrow">Outreach</p><h2 id="or-h">Opens on day 7</h2><p className="muted">First you set up your offer, inboxes, profiles, list and messages. From day 7 you tap here every time you send something.</p></div></div>
+    <div className="or-top"><div><p className="eyebrow">Outreach</p><h2 id="or-h">Opens on day 4</h2><p className="muted">First you set up your offer, inboxes, profiles, list and messages. From day 4 you tap here every time you send something.</p></div></div>
     <div className="or-ghost" aria-hidden="true">{CHANNELS.map(([k, l]) => <span key={k}><Icon k={CHANNEL_ICON[k]} />{l}</span>)}<span className="or-lock"><Icon k="lock" /></span></div>
   </section>;
   return <section className="outreach" id="outreach" aria-labelledby="or-h">
