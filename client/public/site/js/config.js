@@ -28,7 +28,7 @@ window.OSI_CFG = {
   metaPixel: "310072693668761",
 
   vsl: "https://youtu.be/3Za1oY988sE", /* the home page video (and the full sales page's video) */
-  vslPoster: "",
+  vslPoster: "img/vsl-poster.jpg", /* vertical (9:16) picture shown before the home page video plays */
   vslPlaceholder: false,
   founderVideoPoster: "",
   /* Welcome video for new members, shown on their first screen in the portal: a YouTube link, about 60 seconds on how to use it. Leave "" to hide. */

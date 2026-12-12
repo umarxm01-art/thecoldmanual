@@ -239,6 +239,34 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 .paid-done p{color:var(--muted)}
 .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
 @media(max-width:750px){.vsl-poster.has-thumb .vsl-meta{display:none}.nav-login{display:none}.pay-details{padding:18px}.pay-details dl>div{grid-template-columns:1fr;gap:2px}}
+/* ---- The video is vertical (9:16). Phones: headline, then the whole video on the first screen; once playing it grows to fill the screen.
+   Wider screens: text on the left, video on the right. --vh is the height the video may use. ---- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(32px,6vw,88px);text-align:left;padding:32px 0 56px}
+.hero-head{grid-column:1;grid-row:2}.hero-more{grid-column:1;grid-row:3}
+.hero .intro{margin:0}.pills{justify-content:flex-start;margin-top:22px}
+.stage{grid-column:2;grid-row:1/-1;margin:0;max-width:none;--vh:clamp(400px,calc(100vh - 140px),700px);--vh:clamp(400px,calc(100svh - 140px),700px)}
+.vsl-slot{aspect-ratio:9/16;height:var(--vh)}
+.vsl-poster.has-thumb{background:var(--thumb) center/cover no-repeat var(--ink)}
+.vsl-poster.has-thumb>span{left:0;right:0;bottom:3.5%;flex-direction:column;gap:7px;text-align:center}
+.vsl-poster.has-thumb .play{width:68px;height:68px}
+.vsl-poster.has-thumb .vsl-meta{justify-items:center}
+.vsl-poster.has-thumb .sound{display:none}
+.vsl-frame.is-mini{width:200px;aspect-ratio:9/16}
+@media(max-width:750px){
+.hero{display:block;padding:16px 0 40px;text-align:center}
+.hero-head .tag{display:none}
+.hero h1{font-size:clamp(1.7rem,8vw,2.2rem);margin:0 0 14px}.hero h1 em{display:block}
+/* header 59 + headline about 100 + a little air, so the whole video and its play button show without scrolling */
+.stage{--vh:clamp(380px,calc(100vh - 190px),640px);--vh:clamp(380px,calc(100svh - 190px),640px)}
+.vsl-slot{height:auto;width:min(100%,calc(var(--vh) * .5625));margin:0 auto;scroll-margin-top:-12px}
+/* playing: as big as fits between the header and the bottom of the screen */
+.vsl-slot.playing{--vh:calc(100vh - 80px);--vh:calc(100svh - 80px)}
+.vsl-poster.has-thumb .vsl-meta{display:grid}
+.vsl-poster.has-thumb .play{width:56px;height:56px}
+.hero-more{margin-top:26px}.pills{justify-content:center;margin-top:18px}
+.vsl-frame.is-mini{width:132px;inset:auto 12px calc(84px + env(safe-area-inset-bottom)) auto}
+.mini-lbl{display:none}.mini-back,.mini-x{width:40px;height:40px;padding:0;border-radius:50%;font-size:18px;line-height:1;top:6px}.mini-back{left:6px}.mini-x{right:6px}
+}
 </style></head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=310072693668761&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -249,19 +277,23 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 
 <main id="top">
 <section class="wrap hero" id="watch" aria-labelledby="headline">
+<div class="hero-head">
 <p class="tag label"><i aria-hidden="true"></i> 30-day client challenge</p>
 <h1 id="headline">Your first US client <em>in 30 days.</em></h1>
-<p class="intro">Watch this short video first. It shows how the 30 days work, what you'll do each day, and who this is for (and who it isn't).</p>
+</div>
 
 <div class="stage">
 <div class="vsl-slot" id="vsl-slot">
 <div class="vsl-frame" id="vsl-frame">
-<button type="button" class="mini-back" id="mini-back">Back to video</button>
+<button type="button" class="mini-back" id="mini-back" aria-label="Back to video"><span aria-hidden="true">↑</span><span class="mini-lbl"> Back to video</span></button>
 <button type="button" class="mini-x" id="mini-x" aria-label="Close the small player">×</button>
 <button type="button" class="vsl-poster" id="vsl-play" aria-label="Play the video"><span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z" fill="#0E1116"/></svg></span><span class="vsl-meta"><b>Your first US client in 30 days</b><small id="vsl-note">Under 5 minutes · with Umar</small><span class="sound" id="vsl-sound">🔊 Turn your sound on</span></span></span></button>
 </div>
 </div>
+</div>
 
+<div class="hero-more">
+<p class="intro">Watch this short video first. It shows how the 30 days work, what you'll do each day, and who this is for (and who it isn't).</p>
 <ul class="pills" aria-label="Who it's for"><li>No experience needed</li><li>About 2 hours a day</li><li>No cold calls needed</li></ul>
 </div>
 </section>

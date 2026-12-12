@@ -41,7 +41,9 @@ const V = (function () {
 
   if (CONFIG.length) note.textContent = fmt(CONFIG.length) + ' · with Umar';
   const ytId = (url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
-  if (ytId) { poster.classList.add('has-thumb'); poster.style.setProperty('--thumb', 'url("https://i.ytimg.com/vi/' + ytId + '/maxresdefault.jpg")'); }
+  // the poster: our own sharp vertical picture, or the middle of YouTube's thumbnail when there isn't one
+  const thumb = C.vslPoster ? new URL(C.vslPoster, document.baseURI).href : ytId ? 'https://i.ytimg.com/vi/' + ytId + '/maxresdefault.jpg' : '';
+  if (url && thumb) { poster.classList.add('has-thumb'); poster.style.setProperty('--thumb', 'url("' + thumb + '")'); }
   if (!url) { poster.disabled = true; poster.setAttribute('aria-label', 'Video coming soon'); note.textContent = 'Video coming soon'; $('#vsl-sound').hidden = true; }
 
   function source(u, at) {
@@ -84,11 +86,14 @@ const V = (function () {
       const len = CONFIG.length || 300;
       tick = setInterval(() => { if (!ytReports && document.visibilityState === 'visible') { playedSecs++; emit(Math.min(1, playedSecs / len)); } }, 1000);
     }
-    poster.remove(); frame.appendChild(el); started = true; startedAt = Date.now(); emit(0.001);
+    poster.remove(); frame.appendChild(el); slot.classList.add('playing'); started = true; startedAt = Date.now(); emit(0.001);
     return true;
   }
 
-  poster.addEventListener('click', () => start(null));
+  // line the video up under the header (it fills most of a phone's screen once it plays)
+  // jumps when the video is only just starting: loading the player cuts a smooth scroll short
+  const toVideo = jump => slot.scrollIntoView({ behavior: jump || noMotion.matches ? 'instant' : 'smooth', block: 'start' });
+  poster.addEventListener('click', () => { start(null); if (window.matchMedia('(max-width:750px)').matches) toVideo(true); });
 
   // mini player: keep the video playing in the corner while you read the rest of the page
   if ('IntersectionObserver' in window) {
@@ -98,12 +103,12 @@ const V = (function () {
     }, { threshold: 0.25 }).observe(slot);
   }
   $('#mini-x').addEventListener('click', () => { closedMini = true; frame.classList.remove('is-mini'); if (kind === 'mp4') el.pause(); else if (kind === 'yt') el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*'); else if (kind === 'vimeo') el.contentWindow.postMessage(JSON.stringify({ method: 'pause' }), '*'); });
-  $('#mini-back').addEventListener('click', () => { closedMini = false; slot.scrollIntoView({ behavior: noMotion.matches ? 'auto' : 'smooth', block: 'center' }); });
+  $('#mini-back').addEventListener('click', () => { closedMini = false; toVideo(); });
 
   return {
     start, onProgress: f => listeners.push(f), has: !!url,
     reopen() { closedMini = false; },
-    goTo(at) { closedMini = false; slot.scrollIntoView({ behavior: noMotion.matches ? 'auto' : 'smooth', block: 'center' }); start(at); }
+    goTo(at) { const fresh = !started; closedMini = false; start(at); toVideo(fresh); }
   };
 })();
 
@@ -122,7 +127,7 @@ const V = (function () {
   const pb = $('#pb-btn'), phonebar = $('#phonebar'); let done = false;
   const toJoin = () => { pb.textContent = 'Start the challenge · Rs 2,700'; pb.href = '#join'; pb.removeAttribute('data-play'); };
   if (!V.has) toJoin();
-  V.onProgress(p => { if (!done && p >= CONFIG.watchedAt) { done = true; toJoin(); } });
+  V.onProgress(p => { if (!done && p < CONFIG.watchedAt) pb.textContent = '▶ Back to the video'; if (!done && p >= CONFIG.watchedAt) { done = true; toJoin(); } });
   // shows once the video is scrolled past; hides again while the price and payment section is on screen
   if ('IntersectionObserver' in window) {
     let pastVideo = false, inJoin = false;
