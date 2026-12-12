@@ -30,7 +30,7 @@ services:
       - key: WEBHOOK_SECRET
         sync: false
       - key: APP_URL
-        value: https://thecoldmanual.com
+        value: https://www.thecoldmanual.com
       - key: SMTP_HOST
         value: smtpout.secureserver.net
       - key: SMTP_PORT
