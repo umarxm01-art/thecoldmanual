@@ -19,7 +19,14 @@
     pd.addEventListener("click", function (e) {
       var b = e.target.closest("[data-copy]"); if (!b) return;
       var v = b.getAttribute("data-copy"), done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
-      try { navigator.clipboard.writeText(v).then(done, function () { window.prompt("Copy this:", v); }); } catch (x) { window.prompt("Copy this:", v); }
+      /* in-app browsers (Instagram, Facebook) often block the clipboard API: copy through a hidden text box instead, and only ask as a last resort */
+      var fallback = function () {
+        var ta = document.createElement("textarea"), ok = false; ta.value = v; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, v.length);
+        try { ok = document.execCommand("copy"); } catch (x) {} document.body.removeChild(ta);
+        if (ok) done(); else window.prompt("Copy this:", v);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, fallback); else fallback();
     });
   }
 

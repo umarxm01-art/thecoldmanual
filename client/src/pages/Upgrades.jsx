@@ -81,7 +81,10 @@ function CallStatus({ r, off }) {
 function shrink(file) {
   return new Promise((res, rej) => {
     if (!file || !/^image\//.test(file.type)) return rej(new Error("Choose an image: a screenshot or photo of your payment."));
-    const url = URL.createObjectURL(file), img = new Image();
+    /* read it as a data: URL; the security header blocks blob: images, so URL.createObjectURL can't be used here */
+    const rd = new FileReader(), img = new Image();
+    rd.onerror = () => rej(new Error("That file couldn't be read. Try a JPG or PNG screenshot."));
+    rd.onload = () => { img.src = rd.result; };
     img.onload = () => {
       let out = "";
       for (const [max, q] of [[1400, 0.82], [1100, 0.7], [900, 0.6]]) {
@@ -90,10 +93,10 @@ function shrink(file) {
         const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
         out = c.toDataURL("image/jpeg", q); if (out.length < 850000) break;
       }
-      URL.revokeObjectURL(url); out.length < 900000 ? res(out) : rej(new Error("That image is too large. Try a cropped screenshot."));
+      out.length < 900000 ? res(out) : rej(new Error("That image is too large. Try a cropped screenshot."));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("That file couldn't be read. Try a JPG or PNG screenshot.")); };
-    img.src = url;
+    img.onerror = () => rej(new Error("That file couldn't be read. Try a JPG or PNG screenshot."));
+    rd.readAsDataURL(file);
   });
 }
 
