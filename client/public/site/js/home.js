@@ -180,3 +180,11 @@ if ('IntersectionObserver' in window) {
   const stage = $('.mentor-stage');
   const stageObserver = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { stage.classList.add('is-visible'); stageObserver.disconnect(); } }, { threshold: .4 }); stageObserver.observe(stage);
 }
+
+/* Arriving from another page with #join (the challenge page's buy button): browsers often skip the jump on this page,
+   so open the payment details and scroll there once the page has loaded, as a "Join" click here would. */
+if (location.hash === '#join') window.addEventListener('load', () => {
+  const buy = $('#buy'), pd = $('#pay-details'); if (!buy || !pd) return;
+  if (pd.hidden) buy.click();
+  pd.scrollIntoView({ behavior: 'instant', block: 'start' });
+});
