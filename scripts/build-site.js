@@ -44,6 +44,9 @@ html = html.replace(/<script src="js\/[^"]+"><\/script>\s*/g, "");
 html = html.replace("</body>", '<script src="js/config.js"></script>\n<script src="js/core.js"></script>\n<script src="js/meta.js"></script>\n<script src="js/landing.js"></script>\n<script src="js/pay.js"></script>\n</body>');
 fs.writeFileSync(path.join(dest, "sales.html"), links(html));
 ["terms.html", "privacy.html", "thanks.html"].forEach((f) => fs.copyFileSync(path.join(src, f), path.join(dest, f)));
+/* the 30-day challenge page: standalone, same href rewrites as the main page */
+fs.writeFileSync(path.join(dest, "challenge.html"), fs.readFileSync(path.join(src, "challenge.html"), "utf8").replace(/href="app\.html"/g, 'href="/app/"').replace(/href="index\.html/g, 'href="/site/'));
+fs.copyFileSync(path.join(src, "challenge.js"), path.join(dest, "js", "challenge.js"));
 fs.copyFileSync(path.join(src, "legal.js"), path.join(dest, "js", "legal.js"));
 /* the thank-you page buyers land on after the "I've paid" form */
 fs.copyFileSync(path.join(src, "thanks.js"), path.join(dest, "js", "thanks.js"));
