@@ -1,4 +1,4 @@
-/* Meta Pixel for the public pages (home, sales page, thank-you page). Not loaded in the members' portal.
+/* Meta Pixel for the public pages (home, challenge page, sales page, thank-you page). Not loaded in the members' portal.
    The pixel ID is written in by scripts/build-site.js from metaPixel in site-src/config.js; empty = no pixel.
    This is Meta's standard base code, kept in a file because the site's security header only runs scripts from this site.
    Other scripts send events with window.tcmTrack("InitiateCheckout", {...}); it does nothing when the pixel is off or blocked. */
