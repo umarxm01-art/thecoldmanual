@@ -5,7 +5,7 @@ services:
   - type: web
     name: outbound-si
     runtime: node
-    plan: free  # spins down when idle; switch to starter ($7/mo) for always-on
+    plan: starter  # $7/mo, always on (free spins down when idle)
     buildCommand: npm run install:all && npm run build
     # seed is safe to run on every start: it only creates the admin / preview code if missing
     startCommand: npm run seed && npm start
