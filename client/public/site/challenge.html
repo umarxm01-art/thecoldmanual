@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#F5F3EE"><meta name="description" content="One step a day to win your first paying US client. The Cold Manual 30-day client challenge, Rs 2,700.">
+<title>The Cold Manual | Your 30-Day Client Challenge</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<script src="js/pixel.js"></script>
+<style>
+/* The Cold Manual: 30-day challenge page. Brand tokens match site-src/css/landing.css (warm paper, dark ink blue, sky blue, Heros + Schola). */
+:root{--paper:#F5F3EE;--white:#fff;--ink:#17181B;--text-2:#4A4D55;--muted:#6B6F78;--line:#E6E2D9;--blue:#143A73;--blue-hover:#0D2A55;--blue-deep:#0A2147;--sky:#6FA8EC;--sky-hi:#8FB3EC;--tint:#E7EFFB;--tint-2:#D3E2F7;--dark:#16181D;--sans:"Heros","Helvetica Neue",Arial,sans-serif;--serif:"Schola","Century Schoolbook",Georgia,serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{-webkit-tap-highlight-color:transparent}a{color:inherit}button{font:inherit}[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+.wrap{width:min(1112px,calc(100% - 48px));margin:auto}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.035em;line-height:1.03;font-weight:700}
+.code{font:700 .78rem/1.55 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.btn{border:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .15s,transform .1s}.btn:active{transform:scale(.98)}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue-hover)}
+
+/* nav */
+.top{border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{text-decoration:none;font-weight:700;letter-spacing:-.02em;font-size:18px;display:inline-flex;gap:10px;align-items:center}.brand svg{width:28px;height:28px;flex:none}
+.nav-links{display:flex;gap:22px;align-items:center}.nav-links a{text-decoration:none;font-size:15px;color:var(--text-2)}.nav-links .nav-cta{color:var(--blue);font-weight:700;border-bottom:1px solid}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .88fr;align-items:center;gap:44px;padding:72px 0 76px}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--blue)}.tag i{height:7px;width:7px;background:var(--sky);border-radius:50%}
+h1{font-size:clamp(2.9rem,6.3vw,5.3rem);margin:22px 0 20px}
+h1 em{display:block;color:var(--blue);font:italic 700 1em/1.04 var(--serif);letter-spacing:-.03em}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
+.intro{font-size:clamp(1.04rem,1.7vw,1.22rem);max-width:470px;color:var(--text-2)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px}
+.watch-link{font-weight:700;font-size:15px;color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:8px}.watch-link span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--blue)}.watch-link svg{width:12px;height:12px;margin-left:2px}
+.caption{color:var(--muted);font-size:.875rem;margin-top:14px}
+
+.visual{position:relative;padding:38px 32px 30px;border-radius:20px;color:#fff;background:var(--blue);overflow:hidden;isolation:isolate}
+.visual:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 1px 1px,#ffffff55 1px,transparent 1.4px) 6px 6px/18px 18px;opacity:.3}
+.visual .code{display:flex;justify-content:space-between;gap:10px;margin-bottom:13px;color:var(--tint-2)}
+.task{color:var(--ink);background:#fff;padding:22px;border-radius:12px;min-height:174px;box-shadow:7px 8px 0 var(--blue-deep)}
+.task strong{display:block;font:700 1.6rem/1.15 var(--serif);letter-spacing:-.02em;margin:12px 0 6px}.task p{color:var(--text-2);line-height:1.45;font-size:.97rem}
+.badge{display:inline-block;background:var(--tint);color:var(--blue);border-radius:4px;padding:4px 8px;font:700 .74rem var(--sans);letter-spacing:.08em}
+.days{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:24px 0 13px}.days span{aspect-ratio:1;background:#ffffff1c;border:1px solid #ffffff36;border-radius:2px}.days span:first-child{background:var(--sky);border-color:var(--sky)}
+.day-note{color:var(--tint);font-size:.875rem}
+
+/* consultant strip */
+.mentor-short{background:var(--blue);color:#fff;overflow:hidden}
+.mentor-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:45px;align-items:center;padding-block:60px;perspective:800px}
+.mentor-stage:before{position:absolute;inset:0;content:"";background:radial-gradient(circle at 1px 1px,#fff3 1px,transparent 1.5px) 0 0/19px 19px;-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 80%);mask-image:linear-gradient(90deg,transparent 15%,#000 80%);pointer-events:none}
+.mentor-stage h2{font-size:clamp(2rem,4.2vw,3.4rem);position:relative}
+.mentor-pop{isolation:isolate;max-width:380px;padding:16px 20px;background:#fff;border:2px solid var(--dark);border-radius:16px;color:var(--dark);box-shadow:4px 4px 0 var(--dark),9px 9px 0 var(--blue-deep);transform:rotate(-5deg) rotateY(-8deg);display:flex;align-items:center;gap:12px;position:relative}
+.mentor-pop:after{position:absolute;content:"";width:16px;height:16px;background:#fff;border-right:2px solid var(--dark);border-bottom:2px solid var(--dark);bottom:-9px;left:22%;transform:rotate(45deg);z-index:-1}
+.mentor-face{display:block;width:clamp(46px,8vw,70px);flex:none}
+.mentor-pop p{font:italic 700 clamp(1.6rem,4vw,3rem)/1.08 var(--serif);letter-spacing:-.03em}
+
+/* VSL */
+.vsl{padding:68px 0 72px;background:#fff;border-bottom:1px solid var(--line)}
+.vsl-head{text-align:center;max-width:680px;margin:0 auto 30px}.vsl-head .label{margin-bottom:10px}.vsl-head p{color:var(--text-2);margin-top:12px}
+.vsl-frame{position:relative;max-width:min(380px,100%);margin:auto;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--dark);box-shadow:0 0 0 1px var(--line),0 24px 60px -24px #0d2a5566}
+.vsl-frame iframe,.vsl-frame video,.vsl-frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.vsl-play{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer}
+.play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 0 0 10px #ffffff26;transition:transform .15s}.vsl-play:hover .play-btn{transform:translate(-50%,-50%) scale(1.06)}.play-btn svg{width:30px;height:30px;margin-left:4px}
+.vsl-empty{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;color:var(--tint);background:radial-gradient(circle at 1px 1px,#ffffff1f 1px,transparent 1.4px) 0 0/18px 18px,linear-gradient(135deg,var(--blue-deep),var(--blue))}.vsl-empty .play-btn{position:static;transform:none;opacity:.9}.vsl-empty b{font-size:1rem}
+.vsl-foot{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}.vsl-foot small{color:var(--muted);font-size:.875rem}
+
+/* numbers */
+.section{border-top:1px solid var(--line);padding:64px 0}.label{color:var(--blue)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:55px}.split .label{margin-bottom:10px}
+.rates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rates>div{padding:17px 16px}.rates .local{background:#fff}.rates .us{background:var(--tint)}
+.rates span{display:block;font-size:.875rem;font-weight:700;color:var(--text-2)}.rates b{display:block;font-weight:700;font-size:clamp(1.42rem,3vw,2.1rem);letter-spacing:-.04em;white-space:nowrap}.rates .us b{color:var(--blue)}.rates small{font-size:.875rem;color:var(--muted)}
+.money-scene{display:block;width:100%;height:auto;margin:0 0 8px;overflow:hidden;border-radius:8px;background:#eef3ef}.us .money-scene{background:var(--tint-2)}
+.pk-wobble{transform-box:fill-box;transform-origin:center 85%}
+.replay{background:transparent;border:0;border-bottom:1px solid currentColor;color:var(--blue);padding:0;margin-top:10px;font-size:.875rem;font-weight:700;cursor:pointer}
+.source{font-size:.82rem;line-height:1.45;color:var(--muted);margin-top:10px}
+
+/* deal */
+.deal{background:var(--dark);color:#fff;border-radius:20px;padding:36px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.deal .code{color:var(--sky-hi);margin-bottom:9px}.deal ul{padding-left:0;margin:18px 0 0;list-style:none}.deal li{margin:7px 0;color:#e9ecf3}.deal li:before{content:"✓";margin-right:10px;color:var(--sky);font-weight:700}
+.cost{padding:20px;background:#ffffff0b;border-radius:12px;border:1px solid #ffffff26}
+.price{letter-spacing:-.04em;font-weight:700;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1.1;margin:4px 0 14px}
+.cost .btn{background:var(--sky);color:var(--dark);width:100%}.cost .btn:hover{background:var(--sky-hi)}
+.cost p{font-size:.87rem;color:#c9cdd8;margin-top:10px}
+.terms{color:var(--muted);text-align:center;margin-top:16px;font-size:.87rem}
+.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.9rem}.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}.footer a{color:var(--muted)}
+
+@media(max-width:750px){.wrap{width:calc(100% - 32px)}.nav{min-height:60px}.nav-links .nav-hide{display:none}.hero{grid-template-columns:1fr;gap:28px;padding:42px 0 40px}.visual{padding:24px 20px 20px}.mentor-stage{grid-template-columns:1fr;gap:22px;padding-block:34px 44px}.mentor-pop{max-width:310px;margin-inline:8px}.vsl{padding:44px 0 48px}.vsl-frame{border-radius:12px}.play-btn{width:64px;height:64px}.section{padding:40px 0}.split,.deal{grid-template-columns:1fr;gap:22px}.deal{padding:24px}.rates>div{padding:13px 10px}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.mentor-stage.is-visible .mentor-pop{animation:mentor-thump .64s cubic-bezier(.17,.8,.29,1.2) both}
+.money-rates.is-playing .pk-wobble{animation:note-wobble 1.45s cubic-bezier(.33,0,.3,1) 2}
+.money-rates.is-playing .pupil{animation:side-eye 2.5s ease 1}
+.money-rates.is-playing .rain use{animation:money-rain 1.65s var(--delay) cubic-bezier(.24,.72,.31,1.16) both}
+}
+@keyframes mentor-thump{0%{transform:translateY(-19px) rotate(6deg) rotateY(-18deg) scale(.9);opacity:.25}100%{transform:rotate(-5deg) rotateY(-8deg);opacity:1}}
+@keyframes note-wobble{0%,100%{transform:none}18%{transform:translateY(-8px) rotate(-8deg)}38%{transform:translateY(1px) rotate(7deg)}60%{transform:translateY(-4px) rotate(-4deg)}78%{transform:rotate(3deg)}}
+@keyframes side-eye{0%,100%{transform:translateX(0)}35%,75%{transform:translateX(-4px)}}
+@keyframes money-rain{0%{opacity:0;transform:translate(-61px,-175px) rotate(-28deg)}30%{opacity:1}100%{opacity:1;transform:none}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav class="wrap nav" aria-label="Main">
+  <a class="brand" href="#top" aria-label="The Cold Manual home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#171717"/><path d="M45.81 23.19A16.62 16.62 0 1 0 45.81 40.81" fill="none" stroke="#fff" stroke-width="4.75"/><path d="M48.34 29.05L51.29 32L48.34 34.95L45.4 32Z" fill="#8FB3EC"/></svg>The Cold Manual</a>
+  <div class="nav-links"><a class="nav-hide" href="#vsl">Watch</a><a class="nav-hide" href="/app/">Log in</a><a class="nav-cta" href="#join">Join · Rs 2,700</a></div>
+</nav></header>
+
+<main id="main"><div id="top"></div>
+<section class="wrap hero" aria-labelledby="headline"><div>
+  <div class="tag code"><i aria-hidden="true"></i> 30-day client challenge</div>
+  <h1 id="headline">Land a new international client <em>in 30 days.</em></h1>
+  <p class="intro">Follow one step a day to work toward your first paying US client. Your consultant tells you exactly what to do next.</p>
+  <div class="hero-cta"><a href="#join" class="btn primary">Start the challenge · Rs 2,700</a><a href="#vsl" class="watch-link"><span aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z" fill="currentColor"/></svg></span>Watch how it works</a></div>
+  <p class="caption">For beginner freelancers and agency owners.</p>
+</div>
+<aside class="visual" aria-label="Sample daily step"><div class="code"><span>Today’s step</span><span>01 / 30</span></div>
+  <div class="task"><span class="badge">SAMPLE STEP</span><strong>Pick one service to sell.</strong><p>Write down who it’s for and the result it gets them. Then ask your consultant for feedback.</p></div>
+  <div class="days" aria-hidden="true"></div><div class="day-note">One box at a time. One clear next step.</div>
+</aside></section>
+
+<!-- VSL. Paste a YouTube or Loom link, or an .mp4 path (e.g. img/vsl.mp4), into data-vsl. Optional data-poster for an .mp4. Empty shows a "Video coming soon" frame. -->
+<section class="vsl" id="vsl" aria-labelledby="vsl-title"><div class="wrap">
+  <div class="vsl-head"><p class="code label">Watch first</p><h2 id="vsl-title">See how the 30 days work.</h2><p>A short walk-through from Umar: the plan, what you do each day, and how your first client conversation happens.</p></div>
+  <div class="vsl-frame" id="vsl-frame" data-vsl="https://youtu.be/3Za1oY988sE" data-poster=""></div>
+  <div class="vsl-foot"><a href="#join" class="btn primary">Start the challenge · Rs 2,700</a><small>One payment. 14-day refund if you complete the steps.</small></div>
+</div></section>
+
+<section class="mentor-short" id="roadmap"><div class="wrap mentor-stage"><h2>How will I land my first client, you may ask?</h2>
+  <div class="mentor-pop"><svg class="mentor-face" viewBox="0 0 76 76" aria-hidden="true"><rect x="5" y="12" width="66" height="52" rx="18" fill="#16181D"/><rect x="11" y="8" width="54" height="49" rx="16" fill="#E7EFFB"/><path d="M21 24l12 4m23-4l-12 4" fill="none" stroke="#143A73" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="36" r="4" fill="#143A73"/><circle cx="48" cy="36" r="4" fill="#143A73"/><path d="M34 46h9" stroke="#143A73" stroke-width="3" stroke-linecap="round"/></svg><p>Do as I say.</p></div>
+</div></section>
+
+<section class="section" id="numbers"><div class="wrap split"><div><p class="code label">The Rs 2,700 question</p><h2>What if your first client is “only” $300?</h2></div><div>
+  <div class="rates money-rates" aria-label="Challenge cost versus example project fee"><div class="local"><svg class="money-scene" viewBox="0 0 240 155" aria-hidden="true" focusable="false">
+<defs><g id="pk-note"><rect width="120" height="61" rx="5" fill="#cde9cf" stroke="#095642" stroke-width="2"/><rect x="5" y="5" width="110" height="51" rx="3" fill="none" stroke="#43886d"/><path d="M9 18h27m-27 5h17m54 25h29m-20-5h20" stroke="#43886d" stroke-width="1.4"/><ellipse cx="63" cy="31" rx="20" ry="20" fill="#a5cfad" stroke="#43886d"/><text x="11" y="50" font-size="10" fill="#095642" font-weight="800">PKR</text><text x="86" y="17" font-size="11" fill="#095642" font-weight="800">500</text></g></defs>
+<ellipse cx="121" cy="135" rx="67" ry="9" fill="#d3e0d8"/><g class="pk-wobble"><g transform="translate(63 60) rotate(12 60 30)"><use href="#pk-note"/></g><g transform="translate(53 47) rotate(-13 60 30)"><use href="#pk-note"/><ellipse cx="57" cy="29" rx="6" ry="8" fill="white"/><ellipse cx="69" cy="29" rx="6" ry="8" fill="white"/><circle class="pupil" cx="60" cy="30" r="2.4" fill="#172e26"/><circle class="pupil" cx="72" cy="30" r="2.4" fill="#172e26"/><path d="M59 40q6 5 12-1" stroke="#095642" stroke-width="2" fill="none" stroke-linecap="round"/></g></g>
+<path d="M190 35l4 8 8 3-8 3-4 8-3-8-8-3 8-3zM37 74l3 5 6 2-6 2-3 6-2-6-5-2 5-2z" fill="#6FA8EC"/>
+</svg><span>Your investment</span><b>Rs 2,700</b><small>30-day challenge</small></div><div class="us"><svg class="money-scene" viewBox="0 0 240 155" aria-hidden="true" focusable="false">
+<defs><g id="us-note"><rect width="76" height="36" rx="4" fill="#f4ffe6" stroke="#21533d" stroke-width="2"/><rect x="5" y="5" width="66" height="26" rx="3" fill="none" stroke="#6f9b6d"/><ellipse cx="38" cy="18" rx="10" ry="10" fill="#c7e6a3" stroke="#6f9b6d"/><text x="38" y="23" text-anchor="middle" font-size="14" font-weight="900" fill="#21533d">$</text><path d="M9 11h9m40 14h8" stroke="#437753" stroke-width="1.5"/></g></defs>
+<path d="M14 130q106-38 212 0" stroke="#143A73" stroke-width="1.2" stroke-dasharray="4 6" fill="none" opacity=".35"/><g class="rain" style="--delay:0ms" transform="translate(20 20) rotate(-17 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:200ms" transform="translate(145 29) rotate(17 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:380ms" transform="translate(82 58) rotate(-10 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:590ms" transform="translate(20 103) rotate(16 38 18)"><use href="#us-note"/></g><g class="rain" style="--delay:800ms" transform="translate(142 105) rotate(-13 38 18)"><use href="#us-note"/></g><path d="M119 13l4 8 8 3-8 3-4 8-3-8-8-3 8-3zM111 117l3 5 6 2-6 2-3 6-2-6-5-2 5-2z" fill="#143A73"/>
+</svg><span>One US client</span><b>$300</b><small>≈ Rs 83,200</small></div></div>
+  <button type="button" class="replay" hidden>Replay the money animation</button>
+  <p class="source">Example only. Landing a client isn’t guaranteed. PKR estimate before fees, based on <a href="https://www.sbp.org.pk/assets/document/open-market-closing-exchange-rates-10-December-2026.pdf#page=1">SBP’s Dec 10, 2026 reference</a>.</p>
+</div></div></section>
+
+<section class="section" id="join"><div class="wrap"><div class="deal"><div><p class="code">What’s included</p><h2>Everything you need to start.</h2><ul><li>Your consultant: one step a day, with feedback and check-ins</li><li>40+ training videos, when you need them</li><li>Tools, outreach scripts and ready-to-use templates</li><li>14-day refund if you complete the steps and don’t like it</li></ul></div>
+  <div class="cost"><div class="code">30-day client challenge</div><div class="price">Rs 2,700</div><a class="btn" href="/site/#join">Start the challenge</a><p>Pay by JazzCash or bank transfer. Start with Day 1; you don’t need to watch all 40+ videos first.</p></div></div>
+  <p class="terms">The 30 days are the challenge timeline. Client and earnings results aren’t guaranteed.</p></div></section>
+</main>
+<footer class="footer"><div class="wrap"><span>© 2026 The Cold Manual</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+<script src="js/challenge.js"></script></body></html>
