@@ -8,7 +8,7 @@
   /* manual payment: the buy button opens the account details */
   var pd = $("#pay-details"), mp = C.manualPay;
   if (pd && mp && String(C.checkoutUrl || "").charAt(0) === "#") {
-    var rows = [["JazzCash", mp.jazzcash, 1], ["Bank", mp.bank], ["Account name", mp.accountName], ["IBAN", mp.iban, 1]].filter(function (r) { return r[1]; });
+    var rows = [["Easypaisa", mp.easypaisa, 1], ["Bank", mp.bank], ["Account name", mp.accountName], ["IBAN", mp.iban, 1]].filter(function (r) { return r[1]; });
     $("#pay-rows").innerHTML = rows.map(function (r) { return "<div><dt>" + O.esc(r[0]) + "</dt><dd><span>" + O.esc(r[1]) + "</span>" + (r[2] ? '<button type="button" class="btn sm" data-copy="' + O.esc(r[1]) + '">Copy</button>' : "") + "</dd></div>"; }).join("");
     var pc = $("#pay-contact");
     if (C.whatsapp) { pc.textContent = "WhatsApp"; pc.href = "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi, I paid for The Cold Manual. Here is my screenshot and my email address:"); pc.target = "_blank"; pc.rel = "noopener"; }

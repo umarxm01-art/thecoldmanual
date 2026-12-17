@@ -64,7 +64,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     ok(!(await (await ctx.request.get(base + "/api/content")).ok()), "content is not public");
     await p.click("#buy"); await p.waitForSelector("#pay-details:not([hidden])");
     const payText = await p.locator("#pay-details").innerText();
-    ok(/03239865779/.test(payText) && /PK80ABPA0010075293440018/.test(payText) && /Allied Bank/.test(payText), "the buy button shows the JazzCash and bank details");
+    ok(/03397336666/.test(payText) && /PK80ABPA0010075293440018/.test(payText) && /Allied Bank/.test(payText), "the buy button shows the Easypaisa and bank details");
     ok(!(await p.locator("#buy").isVisible()), "the buy button gives way to the details");
     ok(/complete days 1 to 14/.test(await p.locator(".guarantee").innerText()), "the sales page shows the refund promise");
     for (const [f, t] of [["terms.html", /Refund policy/], ["privacy.html", /What we collect/]]) { const lp = await ctx.newPage(); const r = await lp.goto(base + "/site/" + f); ok(r.ok() && t.test(await lp.locator("main").innerText()), f + " loads"); const body = await lp.locator("main").innerText(); ok(!/\[ADD|undefined/.test(body) && /Islamabad/.test(body), f + " is filled from the settings"); if (f === "terms.html") ok(/complete days 1 to 14/.test(body), "the terms show the same refund promise"); await lp.close(); }

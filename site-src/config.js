@@ -7,14 +7,14 @@ window.OSI_CFG = {
   checkoutUrl: "#pay-details", /* "#pay-details" shows the manual payment details below. Put a Safepay, PayFast or Stripe link here to use online checkout instead. */
 
   /* Manual payment, shown when the buyer clicks the buy button. Leave a value empty to hide its line. */
-  manualPay: { jazzcash: "03239865779", bank: "Allied Bank", iban: "PK80ABPA0010075293440018", accountName: "Muhammad Umar" },
+  manualPay: { easypaisa: "03397336666", bank: "Allied Bank", iban: "PK80ABPA0010075293440018", accountName: "Muhammad Umar" },
 
   /* Payment methods your checkout really takes, shown under the buy button, e.g. ["Debit or credit card", "JazzCash", "Easypaisa", "Bank transfer"]. */
-  payMethods: ["JazzCash", "Bank transfer"],
+  payMethods: ["Easypaisa", "Bank transfer"],
 
   /* WhatsApp: full international number, digits only, e.g. "923001234567".
      Turns on the floating WhatsApp button, the "pay by bank transfer, JazzCash or Easypaisa" line and the WhatsApp links in the questions. */
-  whatsapp: "923136336666",
+  whatsapp: "923397336666",
   whatsappText: "Hi, I have a question about The Cold Manual.",
 
   /* Founder photo: put the file in site-src/img/ and write its name, e.g. "img/umar.jpg" (portrait, about 960 x 1120). */

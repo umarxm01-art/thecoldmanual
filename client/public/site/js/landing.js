@@ -6,7 +6,7 @@
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
   var counts = M.counts;
   var pays = (C.payMethods || []).filter(Boolean);
-  C.payLine = C.manualPay && String(C.checkoutUrl || "").charAt(0) === "#" ? "Pay by JazzCash or bank transfer. The details are in the price section." : pays.length ? "Pay online with " + (pays.length > 1 ? pays.slice(0, -1).join(", ") + " or " + pays[pays.length - 1] : pays[0]) + "." : "Pay online with the button in the price section.";
+  C.payLine = C.manualPay && String(C.checkoutUrl || "").charAt(0) === "#" ? "Pay by Easypaisa or bank transfer. The details are in the price section." : pays.length ? "Pay online with " + (pays.length > 1 ? pays.slice(0, -1).join(", ") + " or " + pays[pays.length - 1] : pays[0]) + "." : "Pay online with the button in the price section.";
 
   each("[data-count]", function (el) { var k = el.getAttribute("data-count"); if (counts[k] != null) el.textContent = counts[k]; });
   each("[data-cfg]", function (el) {

@@ -31,6 +31,12 @@ document.addEventListener('click', e => {
   if (pd.hidden) buy.click(); else pd.scrollIntoView({ behavior: noMotion.matches ? 'auto' : 'smooth', block: 'start' });
 });
 
+/* WhatsApp button: number and opening message come from config.js; stays hidden without a number */
+(function () {
+  const a = $('#wa-float'), n = String(C.whatsapp || '').replace(/\D/g, ''); if (!a || !n) return;
+  a.href = 'https://wa.me/' + n + (C.whatsappText ? '?text=' + encodeURIComponent(C.whatsappText) : ''); a.hidden = false;
+})();
+
 /* ---------- VSL ---------- */
 const V = (function () {
   const slot = $('#vsl-slot'), frame = $('#vsl-frame'), poster = $('#vsl-play'), note = $('#vsl-note');
