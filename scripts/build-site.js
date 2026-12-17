@@ -40,7 +40,7 @@ fs.writeFileSync(path.join(dest, "index.html"), links(fs.readFileSync(path.join(
 
 /* full sales page (/site/sales.html) */
 let html = fs.readFileSync(path.join(src, "sales.html"), "utf8");
-html = html.replace(/<script src="js\/[^"]+"><\/script>\s*/g, "");
+html = html.replace(/<script src="js\/(?!pixel\.js")[^"]+"><\/script>\s*/g, ""); /* keep the Meta Pixel in <head>; the rest move to the end of <body> */
 html = html.replace("</body>", '<script src="js/config.js"></script>\n<script src="js/core.js"></script>\n<script src="js/meta.js"></script>\n<script src="js/landing.js"></script>\n<script src="js/pay.js"></script>\n</body>');
 fs.writeFileSync(path.join(dest, "sales.html"), links(html));
 ["terms.html", "privacy.html", "thanks.html"].forEach((f) => fs.copyFileSync(path.join(src, f), path.join(dest, f)));
