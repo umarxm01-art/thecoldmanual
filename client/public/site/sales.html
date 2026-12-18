@@ -134,8 +134,7 @@
           <div class="pf-field"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email" autocomplete="email" maxlength="254" required><small>Your sign-up link is sent here.</small></div>
           <div class="pf-field"><label for="pf-wa">WhatsApp number (optional)</label><input id="pf-wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" placeholder="03xx xxxxxxx"></div>
           <div class="pf-field"><label for="pf-method">Paid by</label><select id="pf-method" name="method"><option value="easypaisa">Easypaisa</option><option value="bank">Bank transfer</option><option value="other">Other</option></select></div>
-          <div class="pf-field"><label for="pf-ref">Transaction ID (optional)</label><input id="pf-ref" name="reference" maxlength="60" autocomplete="off"></div>
-          <div class="pf-field"><label for="pf-shot">Payment screenshot</label><input id="pf-shot" name="screenshot" type="file" accept="image/*"><img id="pf-preview" alt="Your screenshot" hidden></div>
+          <div class="pf-field"><label for="pf-shot">Payment screenshot</label><input id="pf-shot" name="screenshot" type="file" accept="image/*" aria-required="true"><img id="pf-preview" alt="Your screenshot" hidden></div>
           <p class="pf-err" id="pf-err" role="alert"></p>
           <button class="btn primary" type="submit" id="pf-send">Send payment details</button>
           <p class="fine">Trouble with the form? Send your screenshot and email to <a id="pay-contact" href="#"></a>.</p>

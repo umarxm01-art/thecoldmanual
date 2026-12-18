@@ -45,12 +45,13 @@ test("sending again replaces the waiting entry; validation", async () => {
   assert.equal(box.sent.length, 2, "no second round of emails");
   const items = (await t.call("GET", "/api/admin/purchases", undefined, o)).json.items;
   assert.equal(items.length, 1); assert.equal(items[0].reference, "TX999");
-  for (const [b, re] of [[{ name: "" }, /name/], [{ email: "nope" }, /email/], [{ screenshot: "", reference: "" }, /screenshot or the transaction/], [{ screenshot: "data:text/html;base64,PHA+" }, /couldn't be read/], [{ screenshot: "data:image/png;base64," + "A".repeat(1200000) }, /couldn't be read/], [{ method: "crypto" }, /how you paid/]]) {
+  for (const [b, re] of [[{ name: "" }, /name/], [{ email: "nope" }, /email/], [{ screenshot: "" }, /screenshot/], [{ screenshot: "data:text/html;base64,PHA+" }, /couldn't be read/], [{ screenshot: "data:image/png;base64," + "A".repeat(1200000) }, /couldn't be read/], [{ method: "crypto" }, /how you paid/]]) {
     const r = await t.call("POST", "/api/purchase", buyer(Object.assign({ email: "v@x.com" }, b)), { ipn: 2 });
     assert.ok(r.status === 400 || r.status === 413, JSON.stringify(b).slice(0, 60) + " " + r.status); if (r.status === 400) assert.match(r.json.error, re);
   }
-  /* screenshot or transaction ID alone is enough */
-  assert.equal((await t.call("POST", "/api/purchase", buyer({ email: "r@x.com", screenshot: "" }), { ipn: 3 })).status, 201);
+  /* the screenshot is required; a transaction ID alone is not enough */
+  const noShot = await t.call("POST", "/api/purchase", buyer({ email: "r@x.com", screenshot: "" }), { ipn: 3 });
+  assert.equal(noShot.status, 400); assert.match(noShot.json.error, /screenshot/);
   /* needs the page's header, like every other form */
   assert.equal((await t.call("POST", "/api/purchase", buyer({ email: "c@x.com" }), { noCsrf: true, ipn: 4 })).status, 403);
 });

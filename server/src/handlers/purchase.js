@@ -23,7 +23,7 @@ async function submit(ctx) {
   if (!isEmail(p.email)) throw new HttpError(400, "Enter a valid email address. Your sign-up link goes there.");
   if (p.method && !METHODS[p.method]) throw new HttpError(400, "Pick how you paid.");
   if (shot && (shot.length > SHOT_MAX || !SHOT_RE.test(shot))) throw new HttpError(400, "That screenshot couldn't be read. Try a JPG or PNG under 5 MB.");
-  if (!shot && !p.reference) throw new HttpError(400, "Add your payment screenshot or the transaction ID.");
+  if (!shot) throw new HttpError(400, "Attach your payment screenshot.");
   if (await ctx.db.getUserByEmail(p.email)) throw new HttpError(409, "This email already has an account. Log in at " + access.baseUrl(ctx) + "/app/");
   Object.assign(p, { shot, hasShot: !!shot, ip: String(ctx.ip || "").slice(0, 64) });
 

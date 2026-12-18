@@ -73,10 +73,10 @@
     pf.addEventListener("submit", function (e) {
       e.preventDefault(); pfErr.textContent = "";
       var v = function (n) { return (pf.elements[n].value || "").trim(); };
-      var body = { name: v("name"), email: v("email"), whatsapp: v("whatsapp"), method: v("method"), reference: v("reference"), amount: C.price || "", screenshot: shot };
+      var body = { name: v("name"), email: v("email"), whatsapp: v("whatsapp"), method: v("method"), amount: C.price || "", screenshot: shot };
       if (!body.name) return fail("Enter your name.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return fail("Enter a valid email address. Your sign-up link goes there.");
-      if (!shot && !body.reference) return fail("Add your payment screenshot or the transaction ID.");
+      if (!shot) return fail("Attach your payment screenshot.");
       pfBtn.disabled = true; pfBtn.textContent = "Sending...";
       fetch("/api/purchase", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Requested-With": "osi" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
