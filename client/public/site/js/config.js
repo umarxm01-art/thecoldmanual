@@ -14,7 +14,7 @@ window.OSI_CFG = {
 
   /* WhatsApp: full international number, digits only, e.g. "923001234567".
      Turns on the floating WhatsApp button, the "pay by bank transfer, JazzCash or Easypaisa" line and the WhatsApp links in the questions. */
-  whatsapp: "923397336666",
+  whatsapp: "923136336666", /* temporary while the business WhatsApp (923397336666) is restricted; switch back when it is restored */
   whatsappText: "Hi, I have a question about The Cold Manual.",
 
   /* Founder photo: put the file in site-src/img/ and write its name, e.g. "img/umar.jpg" (portrait, about 960 x 1120). */
