@@ -207,7 +207,7 @@ Over the last two years, Google, Yahoo and Microsoft moved their sender rules fr
 
 ## The setup most cold emailers use
 - **Separate domains** that look like your brand (yourbrand-mail.com, getyourbrand.com). Never your main domain.
-- **Two or three mailboxes per domain**, on a proper email provider.
+- **At least 10 mailboxes to start**: two or three per domain across four or five domains, on a proper email provider.
 - **Warm up for two to three weeks** before the first campaign.
 - **Send around 20 to 30 cold emails a day per mailbox** to start. Many practitioners cap at about 50. Need more volume? Add mailboxes, don't push each one harder.
 - **Plain text, no images, few or no links in the first email**, and no open tracking. Tracking pixels and links can hurt inbox placement.
@@ -449,15 +449,15 @@ Set up sending domains and mailboxes that pass the providers' rules and are warm
 Once, then again each time you add a domain. About 2 hours of setup, then 2 to 3 weeks of warm-up.
 
 ## You need
-- A budget for 2 to 3 domains and 4 to 6 mailboxes.
+- A budget for 4 to 5 domains and at least 10 mailboxes (or 10+ mailboxes bought inside FoxReach).
 - An email provider and a sending tool with warm-up.
 - Access to your domain's DNS settings.
 - The Cold email pre-flight checklist.
 
 ## Steps
-1. **Buy domains** (20 min). Two or three variations of your brand, e.g. getyourbrand.com, yourbrandhq.com. Never use your main domain. *Done when* domains are registered.
+1. **Buy domains** (20 min). Four or five variations of your brand, e.g. getyourbrand.com, yourbrandhq.com. Never use your main domain. *Done when* domains are registered.
 2. **Point each domain to your main website** (10 min). So anyone who types it lands somewhere real. *Done when* each redirects.
-3. **Create mailboxes** (20 min). Two or three per domain, with real names (sam@, sam.k@). Add a profile photo and a simple signature with your name, company and a physical address. *Done when* each mailbox can send and receive.
+3. **Create mailboxes** (30 min). Two or three per domain, at least 10 in total, with real names (sam@, sam.k@). Add a profile photo and a simple signature with your name, company and a physical address. *Done when* each mailbox can send and receive.
 4. **Set SPF, DKIM and DMARC** (30 min). Follow your provider's steps for each domain. Start DMARC on monitoring. *Done when* a free checker shows all three passing.
 5. **Connect to your sending tool** (15 min). Add every mailbox. *Done when* all show as connected.
 6. **Turn on warm-up** (5 min). Let each mailbox warm for 2 to 3 weeks. *Done when* warm-up is running for all.

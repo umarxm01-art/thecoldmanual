@@ -43,7 +43,7 @@ function buildConfig(env) {
     mail: { host: env.SMTP_HOST || "smtpout.secureserver.net", port: +env.SMTP_PORT || 465, user: env.SMTP_USER || "", pass: env.SMTP_PASS || "", from: env.MAIL_FROM || env.SMTP_USER || env.MAIL_REPLY_TO || "", fromName: env.MAIL_FROM_NAME || "The Cold Manual", replyTo: env.MAIL_REPLY_TO || "", notify: env.MAIL_NOTIFY || env.MAIL_REPLY_TO || env.SMTP_USER || "", api: String(env.MAIL_API || (env.BREVO_API_KEY ? "brevo" : env.RESEND_API_KEY ? "resend" : "")).toLowerCase(), apiKey: env.MAIL_API_KEY || env.BREVO_API_KEY || env.RESEND_API_KEY || "" },
     /* upsells: set these in .env */
     offers: { call: { enabled: env.CALL_ENABLED !== "0", price: env.CALL_PRICE || "Rs 15,000", minutes: +env.CALL_MINUTES || 60, payUrl: env.CALL_PAY_URL || "", bookUrl: env.CALL_BOOK_URL || "",
-      bank: { name: env.CALL_BANK_NAME || "", title: env.CALL_ACCOUNT_TITLE || "", account: env.CALL_ACCOUNT_NUMBER || "", iban: env.CALL_IBAN || "", wallet: env.CALL_WALLET || "" } } }
+      bank: { name: env.CALL_BANK_NAME || "Allied Bank", title: env.CALL_ACCOUNT_TITLE || "Muhammad Umar", account: env.CALL_ACCOUNT_NUMBER || "02800010075293440018", iban: env.CALL_IBAN || "PK80ABPA0010075293440018", wallet: env.CALL_WALLET || "Easypaisa: 0339 7336666" } } }
   };
   if (prod && cfg.secret.length < 32) throw new Error("SESSION_SECRET must be set to at least 32 random characters in production.");
   if (!cfg.secret) cfg.secret = "dev-only-secret-change-me-dev-only-secret";

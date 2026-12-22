@@ -1673,3 +1673,11 @@ ul.plain { padding-left: 20px; }
   .rail-foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .topbar .menu { width: 44px; min-height: 44px; }
 }
+
+/* v6.7 daily social routine and repeat-until-signed */
+.routine { margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 12px; }
+.routine summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.routine-step h3 { margin: 16px 0 6px; font-size: 16px; }
+.routine-step ul { margin: 0; padding-left: 20px; }
+.routine-step li { margin: 0 0 6px; line-height: 1.5; }
+.step.repeat h3 { margin: 18px 0 8px; font-size: 16px; }

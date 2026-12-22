@@ -7,7 +7,7 @@ window.OSI_CFG = {
   checkoutUrl: "#pay-details", /* "#pay-details" shows the manual payment details below. Put a Safepay, PayFast or Stripe link here to use online checkout instead. */
 
   /* Manual payment, shown when the buyer clicks the buy button. Leave a value empty to hide its line. */
-  manualPay: { easypaisa: "03397336666", bank: "Allied Bank", iban: "PK80ABPA0010075293440018", accountName: "Muhammad Umar" },
+  manualPay: { easypaisa: "03397336666", bank: "Allied Bank", accountNumber: "02800010075293440018", iban: "PK80ABPA0010075293440018", accountName: "Muhammad Umar" },
 
   /* Payment methods your checkout really takes, shown under the buy button, e.g. ["Debit or credit card", "JazzCash", "Easypaisa", "Bank transfer"]. */
   payMethods: ["Easypaisa", "Bank transfer"],
@@ -38,7 +38,7 @@ window.OSI_CFG = {
   videoBase: "",
 
   supportEmail: "support@thecoldmanual.com",
-  instantlyLink: "", /* your Instantly affiliate link. The portal's "Set up Instantly" buttons open it; empty = they open instantly.ai */
+  foxreachLink: "https://www.foxreach.io/?ref=8WUJ9KOX", /* your FoxReach partner link. The portal's "Set up FoxReach" buttons open it */
   applyUrl: "",
   refund: "14-day refund if you complete the steps and don't like the product. Use the manual for 14 days and complete days 1 to 14 of the 30-day plan. If you've done the steps and don't like the product, ask within 7 days after that and we'll refund you in full.",
   refundShort: "14-day refund if you complete the steps and don't like the product",
