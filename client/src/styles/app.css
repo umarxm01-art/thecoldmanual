@@ -906,7 +906,7 @@ ul.plain { padding-left: 20px; }
 .road-stop.sel .road-lbl { color: var(--text); }
 .road-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--ink); border-radius: 0 var(--r-btn) var(--r-btn) 0; background: var(--ink-soft); font-size: 14px; line-height: 20px; animation: rise .25s var(--ease) both; }
 .road-note b { font-weight: 400; color: var(--text); }
-.road-note span { color: var(--text-2); }
+.road-note span { color: var(--text-2); } .road-note .road-note-ic { color: var(--on-ink); }
 .road-client { position: relative; margin-left: auto; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--ink-glow); } 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (max-width: 640px) {
@@ -966,7 +966,7 @@ ul.plain { padding-left: 20px; }
 .job-out input { width: 100%; }
 .mission-left { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 .mission-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; padding: 12px 16px; border-radius: var(--r-btn); background: var(--ink); color: var(--on-ink); animation: rise .3s var(--ease) both; }
-.mission-done b { font-weight: 400; font-size: 16px; }
+.mission-done b { font-weight: 400; font-size: 16px; color: inherit; }
 .mission-done span { color: rgba(255, 255, 255, .8); font-size: 14px; }
 .mission-done .btn.primary { background: #fff; border-color: #fff; color: var(--ink); margin-left: auto; }
 .mission-done .btn.primary:hover { background: rgba(255, 255, 255, .88); }
@@ -1063,7 +1063,7 @@ ul.plain { padding-left: 20px; }
 .cal-d { position: relative; display: grid; place-items: center; height: 40px; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--r-btn); background: var(--subtle); color: var(--text-2); font: 400 13px/1 var(--sans); cursor: pointer; transition: background-color .12s var(--ease), transform .1s var(--ease), border-color .12s var(--ease); }
 .cal-d:hover { border-color: var(--ink); background: var(--ink-soft); }
 .cal-d:active { transform: scale(.92); }
-.cal-d b { font-weight: 400; }
+.cal-d b { font-weight: 400; color: inherit; } /* brand.css darkens every <b>; follow the tile instead */
 .cal-d.done { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 .cal-d.today { border: 2px solid var(--ink-ring); color: var(--text); animation: pulse 2s var(--ease) infinite; }
 .cal-d.late { border-style: dashed; border-color: var(--ink-line); }
@@ -1109,8 +1109,8 @@ ul.plain { padding-left: 20px; }
   .mission, .outreach, .streak { padding: 16px; }
   .main .mission h2 { font-size: 22px; line-height: 28px; }
   .cal { padding: 14px 12px; }
-  .cal-days { grid-template-columns: repeat(var(--n), 32px); }
-  .cal-d { height: 36px; }
+  .cal-days { grid-template-columns: repeat(auto-fill, 32px); }
+  .cal-d { height: 36px; } .cal-phase { width: 100%; }
   .road-lbl { display: none; }
   .road-track { height: 62px; }
 }
@@ -1616,7 +1616,7 @@ ul.plain { padding-left: 20px; }
 .td-plain { margin: 8px 0 24px; }
 .td-plain h1 { margin: 0 0 4px; }
 .td-plain .muted { margin: 0; }
-.td-day { margin: 0 0 4px; font: 500 14px/20px var(--sans); color: var(--ink); }
+.td-day { margin: 0 0 4px; font: 500 14px/20px var(--sans); color: var(--signal-text); }
 .td-bar { height: 4px; margin-top: 14px; border-radius: 4px; background: var(--border-soft); overflow: hidden; }
 .td-bar i { display: block; height: 100%; background: var(--ink); transition: width .4s var(--ease); }
 .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); padding: 28px; margin: 0 0 16px; }
@@ -1630,14 +1630,14 @@ ul.plain { padding-left: 20px; }
 .step-use { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 14px; }
 .step-use > span { color: var(--muted); }
 .step-use a { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text); text-decoration: none; }
-.step-use a:hover, .step-use a:focus-visible { border-color: var(--ink); color: var(--ink); }
+.step-use a:hover, .step-use a:focus-visible { border-color: var(--ink); color: var(--signal-text); }
 .step-out { display: block; margin: 0 0 20px; }
 .step-out span { display: block; margin-bottom: 6px; font-weight: 500; }
 .step-out input { width: 100%; }
 .step-client { margin: 0 0 16px; }
 .step-act { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--border); }
 .step-act .btn.big { width: 100%; justify-content: center; }
-.step-ok { font-weight: 600; color: var(--ink); }
+.step-ok { font-weight: 600; color: var(--signal-text); }
 .log { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); padding: 20px 28px; margin: 0 0 16px; }
 .log h3 { margin: 0 0 8px; font: 600 15px/22px var(--sans); }
 .log ul { list-style: none; margin: 0; padding: 0; }
@@ -1650,7 +1650,7 @@ ul.plain { padding-left: 20px; }
 .log-b.plus { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
 .log-b:disabled { opacity: .35; cursor: default; }
 .bonus-link { margin: 8px 0 0; }
-.bonus-link a { color: var(--ink); font-weight: 500; text-decoration: none; }
+.bonus-link a { color: var(--signal-text); font-weight: 500; text-decoration: none; }
 .bonus-g { margin: 0 0 22px; }
 .bonus-g h3 { margin: 0 0 8px; font: 600 13px/18px var(--sans); color: var(--muted); }
 .bonus-g ul { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); }
@@ -1658,7 +1658,7 @@ ul.plain { padding-left: 20px; }
 .bonus-g a { display: flex; align-items: center; gap: 12px; padding: 14px 18px; color: var(--text); text-decoration: none; }
 .bonus-g a b { font-weight: 500; min-width: 170px; }
 .bonus-g a span { flex: 1; color: var(--muted); font-size: 14px; }
-.bonus-g a:hover b { color: var(--ink); }
+.bonus-g a:hover b { color: var(--signal-text); }
 @media (max-width: 640px) { .step, .log { padding: 20px; } .step h2 { font-size: 23px; } .bonus-g a { flex-wrap: wrap; } .bonus-g a b { min-width: 0; width: 100%; } }
 /* ---- phones ---- */
 @media (max-width: 760px) {
