@@ -36,7 +36,7 @@ export function markActive() {
 /* a day counts if the member ticked a job, logged outreach or finished a lesson that day */
 export function activeDays(kv) {
   const a = Object.assign({}, kv.act || {}), log = ((kv.t_sprint || {}).log) || {};
-  Object.keys(log).forEach((k) => { const e = log[k] || {}; if (["dials", "emails", "dms", "looms", "fu", "convos", "booked"].some((c) => +e[c] > 0)) a[k] = 1; });
+  Object.keys(log).forEach((k) => { const e = log[k] || {}; if (["req", "dials", "emails", "dms", "looms", "fu", "convos", "booked"].some((c) => +e[c] > 0)) a[k] = 1; });
   return a;
 }
 export function streakOf(kv) {
@@ -47,15 +47,15 @@ export function streakOf(kv) {
 }
 
 /* ---- outreach numbers ---- */
-export const CHANNELS = [["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["looms", "Videos"], ["dials", "Calls"]];
-/* cold email starts on day 16, once the Instantly inboxes have warmed up for two weeks */
+export const CHANNELS = [["req", "Requests"], ["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["looms", "Videos"], ["dials", "Calls"]];
+/* cold email starts on day 16, once the FoxReach inboxes have warmed up for two weeks */
 export const EMAIL_FROM = 16;
 export const PRESETS = {
-  hundred: { l: "DMs and email (about 2 hours)", t: { dms: 45, emails: 90, fu: 15, looms: 3, dials: 0 } },
-  calls: { l: "DMs, email and calls", t: { dms: 40, emails: 90, fu: 15, looms: 3, dials: 25 } },
-  starter: { l: "Lighter: 70 a day", t: { dials: 25, emails: 25, dms: 10, looms: 2, fu: 10 } },
-  setter: { l: "Full-time setter", t: { dials: 80, emails: 40, dms: 20, looms: 5, fu: 25 } },
-  agency: { l: "Agency owner", t: { dials: 20, emails: 50, dms: 15, looms: 5, fu: 15 } }
+  hundred: { l: "DMs and email (about 2 hours)", t: { req: 40, dms: 20, emails: 200, fu: 15, looms: 3, dials: 0 } },
+  calls: { l: "DMs, email and calls", t: { req: 40, dms: 20, emails: 200, fu: 15, looms: 3, dials: 25 } },
+  starter: { l: "Lighter: 70 a day", t: { req: 20, dials: 25, emails: 25, dms: 10, looms: 2, fu: 10 } },
+  setter: { l: "Full-time setter", t: { req: 40, dials: 80, emails: 40, dms: 20, looms: 5, fu: 25 } },
+  agency: { l: "Agency owner", t: { req: 30, dials: 20, emails: 50, dms: 15, looms: 5, fu: 15 } }
 };
 export function getSprint(start) {
   const s = store.get("t_sprint", null);
@@ -203,7 +203,7 @@ export function Outreach({ st, locked }) {
     {edit ? <div className="or-edit">
       <div className="seg-row" role="group" aria-label="Pick a target level">{Object.keys(PRESETS).map((p) => <button type="button" key={p} className={"seg-b" + (sp.preset === p ? " on" : "")} aria-pressed={sp.preset === p} onClick={() => setPreset(p)}>{PRESETS[p].l}</button>)}</div>
       <div className="or-targets">{CHANNELS.map(([k, l]) => <label key={k}><span>{l}</span><input type="number" min="0" inputMode="numeric" value={+sp.t[k] || 0} onChange={(ev) => setT(k, ev.target.value)} /></label>)}</div>
-      <p className="small muted">Not using a channel? Set it to 0. Calls are optional. Emails count from day {EMAIL_FROM}, when your Instantly inboxes are warm.</p>
+      <p className="small muted">Not using a channel? Set it to 0. Calls are optional. Emails count from day {EMAIL_FROM}, when your FoxReach inboxes are warm.</p>
     </div> : null}
   </section>;
 }

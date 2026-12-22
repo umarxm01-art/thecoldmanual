@@ -43,10 +43,10 @@ idea:"Use separate sending domains, authenticate them properly, warm up slowly a
 src:"", tool:"emailcheck",
 md:`
 ## Never send cold email from your main domain
-If your main domain gets flagged, your normal business email suffers too. Buy one to three look-alike domains for sending (for example, if your brand is acme.com, use tryacme.com or getacme.com), and redirect them to your main website.
+If your main domain gets flagged, your normal business email suffers too. Buy four or five look-alike domains for sending (for example, if your brand is acme.com, use tryacme.com or getacme.com), and redirect them to your main website.
 
 ## Mailboxes
-Create two or three mailboxes per domain, each with a real person's name. A common approach is to use a mainstream mailbox provider for each. Spreading volume across several mailboxes keeps each one well below the limits where problems start.
+Start with **at least 10 mailboxes** in total: two or three per domain across four or five domains, each with a real person's name. Ten mailboxes at 20 to 30 emails a day give you 200 to 300 sends a day without pushing any one mailbox hard, and if one gets flagged the other nine keep going. If you'd rather skip the DNS work, buy your domains and Google Workspace or Microsoft 365 mailboxes inside FoxReach: they arrive connected and ready to warm up. Buy at least 10. A common approach is to use a mainstream mailbox provider for each. Spreading volume across several mailboxes keeps each one well below the limits where problems start.
 
 ## The three DNS records
 | Record | What it does | Plain meaning |
@@ -90,10 +90,15 @@ md:`
 Do not send the same email to plumbers, dentists and gyms. Build one list for one type of business and one type of role, so the message can be specific. Aim for 200 to 500 contacts per campaign.
 
 ## Where to find emails
-- Company websites (contact pages and team pages).
-- Business directories and map listings, then the company website for the address.
-- Professional networks, for names and titles.
-- Data tools that provide company and contact details. Check their terms and the law in the target region.
+| Option | Use it for |
+|---|---|
+| **FoxReach Lead Finder** | Verified work emails, searched by title, location, industry and company size, that go straight into your FoxReach campaign |
+| **Apollo** | Owners and managers by title, company size and location, with emails and LinkedIn links. The free plan is enough to test |
+| **Google Maps scrapers** (Outscraper, Apify's Google Maps Scraper) | Local US businesses such as plumbers, HVAC and roofers: name, phone, website and reviews. Find the owner's email afterwards |
+| **Email finders** (Hunter, Prospeo, the Apollo browser extension) | The owner's email from a website or a LinkedIn profile |
+| **Company websites** | Contact and team pages, for small businesses the tools miss |
+
+Lesson 12.2 covers which to start with and how many leads you need. Check each tool's terms and the law in the target region.
 
 ## Prefer a named person
 An email to a named decision maker beats one to a generic mailbox. If you only find a generic address, such as info@, it can still work for small businesses where the owner reads everything, but expect lower replies.

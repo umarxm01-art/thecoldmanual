@@ -4,6 +4,7 @@ import { useStoreVersion } from "../hooks.js";
 import { trackStats } from "../../../shared/skills.mjs";
 import { isFresh, Welcome } from "../components/NextMoves.jsx";
 import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM } from "../components/Mission.jsx";
+import { waLink } from "../contact.js";
 
 /* Today (v6.3): one plain page. The consultant's step for today, one button to finish it, a simple log of what you sent,
    and one link to the bonus resources. Nothing else. */
@@ -16,7 +17,7 @@ export function resLink(u, O) {
   if (u.k === "t") { const r = O.toolRef ? O.toolRef(u.id) : null; return { href: r ? r.href : "#/t/" + u.id, label: u.t || (r ? r.title : "Tool") }; }
   if (u.k === "r") return { href: "#/rp/" + u.id, label: u.t || "Practice" };
   if (u.k === "p") return { href: u.href, label: u.t };
-  if (u.k === "x") { const cfg = window.OSI_CFG || {}; return { href: u.key === "instantly" ? cfg.instantlyLink || "https://instantly.ai" : "#/", label: u.t, ext: true }; }
+  if (u.k === "x") { const cfg = window.OSI_CFG || {}; return { href: u.key === "foxreach" ? cfg.foxreachLink || "https://www.foxreach.io/?ref=8WUJ9KOX" : u.key === "fasttrack" ? waLink("Hi, I'd like to order leads from Fast Track for my niche.") || "#/" : "#/", label: u.t, ext: true }; }
   return null;
 }
 
@@ -51,8 +52,28 @@ function Step({ TR, st, dnum, onNext, nextLabel }) {
   </section>;
 }
 
+/* the daily social routine, shown under the step from day 4 */
+function Routine({ R }) {
+  if (!R || !R.steps) return null;
+  return <details className="routine" open><summary><b>{R.t}</b> <span className="muted">about {R.mins} minutes, every day</span></summary>
+    {R.steps.map((s, i) => <div key={i} className="routine-step"><h3>{s.t}</h3><ul>{s.items.map((x, j) => <li key={j}>{x}</li>)}</ul></div>)}
+  </details>;
+}
+
+/* after day 30 with no client: keep going until signed */
+function Repeat({ P }) {
+  if (!P) return null;
+  return <section className="step repeat" aria-labelledby="rep-h">
+    <p className="coach"><span className="coach-av" aria-hidden="true">C</span><span><b>Your consultant</b> {P.say}</span></p>
+    <h2 id="rep-h">{P.t}</h2>
+    <h3>Every day</h3><ol className="step-how">{P.daily.map((x, i) => <li key={i}>{x}</li>)}</ol>
+    <h3>Every week</h3><ul className="step-how">{P.weekly.map((x, i) => <li key={i}>{x}</li>)}</ul>
+    <p className="muted">{P.signed}</p>
+  </section>;
+}
+
 /* the simple log: tap + each time you send one */
-const LOG = [["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["convos", "Replies"], ["booked", "Calls booked"]];
+const LOG = [["req", "Requests"], ["dms", "DMs"], ["emails", "Emails"], ["fu", "Follow-ups"], ["convos", "Replies"], ["booked", "Calls booked"]];
 function Log({ st }) {
   const sp = getSprint(st.start), t = iso(new Date()), e = sp.log[t] || {};
   function add(k, n) {
@@ -96,6 +117,8 @@ export default function Home({ me }) {
     <Step TR={TR} st={st} dnum={dnum}
       onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
       nextLabel={nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1)} />
+    {dnum === 30 && ds && ds.done && !st.client ? <Repeat P={TR.repeat} /> : null}
+    {TR.routine && dnum >= TR.routine.from ? <Routine R={TR.routine} /> : null}
     {st.day >= 4 || Object.keys(sp.log || {}).length ? <Log st={st} /> : null}
     <p className="bonus-link"><a href="#/bonus">Bonus resources: course, practice, tools, niche packs →</a></p>
   </div>;

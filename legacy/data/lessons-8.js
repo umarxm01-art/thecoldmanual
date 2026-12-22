@@ -57,15 +57,25 @@ L({ p:12, n:2, t:"Lead data and enrichment tools", min:10,
 idea:"Choose where your leads come from, then verify and enrich them before they reach any sending tool.",
 src:"",
 md:`
-## Sources of leads
-| Source | Good for | Watch out for |
-|---|---|---|
-| Map listings and directories | Local businesses, phone numbers, reviews | Contact names are often missing |
-| LinkedIn search | Names, titles, company size | Scraping it breaks its terms |
-| Contact databases (for example Apollo, ZoomInfo, Lusha and similar) | Names, titles, emails, phones at scale | Accuracy varies, check terms and local law |
-| Website contact pages | Owner names, emails, social links | Slower, more manual |
-| Scraping services (for example Apify, Outscraper) | Pulling listings into a sheet | Respect each site's terms and local law |
-| Referrals and customers | Warm intros | Smaller volume |
+## Lead scraping options
+| Tool | Best for | How you use it | Watch out for |
+|---|---|---|---|
+| **FoxReach Lead Finder** | Verified work emails, sent straight into your FoxReach campaign | Search by job title, location, industry, company and size, then reveal verified emails | Paid plans include free daily searches. Revealing emails uses credit packs |
+| **Apollo** | Owners and managers at US companies, with titles, emails and LinkedIn links | Search and filter for free, spend credits to reveal emails, export to CSV | The free plan has a small monthly credit allowance. Data on very small local businesses is thinner |
+| **Outscraper** | Local businesses from Google Maps | Search "plumber in Dallas, TX", export name, phone, website, rating and reviews | Owner names are often missing. Find and verify emails afterwards |
+| **Apify (Google Maps Scraper and others)** | The same Google Maps data, plus scrapers for other directories | Run a scraper, download the sheet | Pay per use. Respect each site's terms |
+| **Hunter, Prospeo** | Finding an owner's email from a website or a name | Paste a domain or a name and company | Always verify what they find |
+| **Clay** | Combining several data sources and AI research in one table | Build a repeatable list workflow once you know what you need | Costs add up. Use it once your list process works by hand |
+| **LinkedIn search or Sales Navigator** | Names and titles for DMs | Search by title, location and company size, then save to your sheet | Scraping LinkedIn breaks its terms. Search by hand |
+| **ZoomInfo, Lusha** | Large teams with budgets | Contact databases with emails and phones | Expensive for a beginner |
+
+## Which one to start with
+- **Selling to local US businesses** (home services, clinics, salons): a Google Maps scraper (Outscraper or Apify) for the list, then the website or an email finder for the owner's email, then a verifier. FoxReach's Lead Finder is the faster option when the business has a findable owner or manager.
+- **Selling to agencies, SaaS or other B2B companies**: FoxReach's Lead Finder or Apollo. Filter by title (Owner, Founder, CEO), company size (1 to 50) and country.
+- **For DMs**: LinkedIn search, Instagram hashtags and competitors' followers, Facebook groups. Apollo exports include LinkedIn profile links you can use too.
+
+## How many leads you need
+Ten mailboxes at 20 to 30 emails a day send 200 to 300 emails a day, and each lead gets three emails. Have **1,000 verified leads** ready before your first send, then add about 500 a week. Pay for data by the batch until you know your numbers, and check each tool's current pricing before you buy.
 
 ## Enrichment
 Enrichment fills in missing details: company website, size, owner name, social profiles. Tools such as Clay and similar platforms combine several data sources and let you build a repeatable list-building workflow. Start by doing it by hand for 50 leads, so you know what you need before paying for automation.
@@ -101,8 +111,8 @@ src:"", tool:"emailcheck",
 md:`
 ## The parts
 1. **Domains:** bought from a registrar (for example Namecheap, Cloudflare or GoDaddy). Keep DNS in one place.
-2. **Mailboxes:** hosted with a mainstream email provider such as Google Workspace or Microsoft 365, or an email infrastructure reseller. Two or three per domain.
-3. **Sending platform:** the tool that runs sequences, rotates mailboxes, handles warm-up and shows replies. Popular options include Instantly, Smartlead, Lemlist and Woodpecker.
+2. **Mailboxes:** hosted with a mainstream email provider such as Google Workspace or Microsoft 365, or an email infrastructure reseller. Two or three per domain, and at least 10 in total.
+3. **Sending platform:** the tool that runs sequences, rotates mailboxes, handles warm-up and shows replies. We use **FoxReach** (sign up with our partner link in your portal): unlimited mailboxes with warm-up, rotation across inboxes, a unified inbox, a lead finder, and automatic pausing of an inbox whose bounce rate climbs. Other options include Instantly, Smartlead, Lemlist and Woodpecker.
 4. **Monitoring:** free or low-cost tools to check DNS, blacklists and reputation (for example MXToolbox, mail-tester and Google Postmaster Tools).
 
 ## What to look for in a sending platform
@@ -115,7 +125,7 @@ md:`
 - Integrations with your CRM or a webhook.
 
 ## Capacity maths
-A rough planning example: 3 domains x 2 mailboxes = 6 mailboxes. At 30 emails a day each, that is about 180 emails a day, or around 900 a week. Start lower, increase slowly and check your results before scaling.
+The starting setup: 5 domains x 2 mailboxes = 10 mailboxes. At 20 emails a day each, that is 200 emails a day, or about 1,000 a week. At 30 a day each, it is 300 a day, or about 1,500 a week. Check that your FoxReach plan's monthly email limit covers this: 10 inboxes at 20 to 30 a day is roughly 4,500 to 6,500 emails a month. Start lower, increase slowly and check your results before scaling.
 
 ## Sample setup order
 1. Buy sending domains and set up redirects to your main site.

@@ -61,7 +61,7 @@ export function drillAverage(dr) {
 
 /* daily outreach summary for the team dashboard. Same rules as the daily log in the 30-day plan. */
 function isoOf(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-var SPRINT_CH = ["dials", "emails", "dms", "looms", "fu"];
+var SPRINT_CH = ["req", "dials", "emails", "dms", "looms", "fu"];
 export function sprintStats(sp, now) {
   sp = obj(sp); var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(sp.start || "")), log = obj(sp.log), t = obj(sp.t);
   if (!m || !Object.keys(log).length) return null;
@@ -81,7 +81,7 @@ export function sprintStats(sp, now) {
 /* ---- First client in 30 days ---- */
 function dayDiff(a, b) { return Math.round((b.getTime() - a.getTime()) / 86400000); }
 function parseIso(x) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(x || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
-var SPRINT_TOUCH = ["dials", "emails", "dms", "looms", "fu"];
+var SPRINT_TOUCH = ["req", "dials", "emails", "dms", "looms", "fu"];
 export var TOOL_ALIAS = { icp: "offer.who", emailwriter: "messages.email", dmbuilder: "messages.linkedin", videoscript: "messages.video", scripts: "messages.call", reminders: "messages.reminder" };
 /* is one track task done? kv is the member's saved data; date is the calendar date of that track day */
 export function trackTaskDone(task, kv, tick, key, dateIso) {
