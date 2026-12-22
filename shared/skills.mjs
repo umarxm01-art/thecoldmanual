@@ -99,7 +99,8 @@ export function trackTaskDone(task, kv, tick, key, dateIso) {
     case "r": return obj(kv.rp)[task.id] != null;
     case "s":
       if (task.id === "setup") return !!sp.started || Object.keys(obj(sp.log)).length > 0;
-      var e = obj(obj(sp.log)[dateIso]); return SPRINT_TOUCH.some(function (c) { return (+e[c] || 0) > 0; });
+      /* outreach logged on that date or any later one counts, so a member who missed the day can still finish it */
+      var log = obj(sp.log); return Object.keys(log).some(function (k) { return k >= dateIso && SPRINT_TOUCH.some(function (c) { return (+obj(log[k])[c] || 0) > 0; }); });
     default: return false;
   }
 }

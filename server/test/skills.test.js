@@ -87,6 +87,13 @@ test("track: an empty answer keeps the day open, and a manual tick can be remove
   const r = S.trackStats(kv, TRACK, new Date(2026, 9, 5).getTime()); assert.equal(r.days[0].done, false); assert.equal(r.days[0].outOk, false);
   assert.equal(S.trackStats({ trk: { start: "2026-10-05" } }, TRACK, new Date(2026, 10, 30).getTime()).day, 3, "day is capped at the track length");
 });
+test("track: a missed day can be finished with a later log, but not an earlier or empty one", () => {
+  const at = new Date(2026, 9, 12, 12).getTime(), day3 = (log) => S.trackStats({ trk: { start: "2026-10-05" }, t_sprint: { log } }, TRACK, at).days[2].done;
+  assert.equal(day3({ "2026-10-07": { dms: 1 } }), true, "on the day");
+  assert.equal(day3({ "2026-10-12": { req: 1 } }), true, "five days late");
+  assert.equal(day3({ "2026-10-06": { dms: 9 } }), false, "the day before");
+  assert.equal(day3({ "2026-10-12": { dms: 0, convos: 2 } }), false, "nothing sent");
+});
 test("track: next moves put today's track day first, or offer to start", () => {
   const c = Object.assign({}, cat, { track: TRACK });
   assert.equal(S.nextMoves({}, c, 3)[0].type, "track"); assert.match(S.nextMoves({}, c, 3)[0].title, /Start/);
