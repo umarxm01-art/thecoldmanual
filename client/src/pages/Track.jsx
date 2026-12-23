@@ -3,6 +3,7 @@ import { trackStats } from "../../../shared/skills.mjs";
 import { store } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
 import { Road, Mission, Outreach, Banner, Activity, startTrack, taskLink, tickTask, getSprint, CHANNELS } from "../components/Mission.jsx";
+import Tutorial from "../components/Tutorial.jsx";
 import { Icon } from "../components/icons.jsx";
 
 /* The 30 days: the road, one calendar, the selected day's jobs, your numbers. The detailed log, the kit and the reset are folded away.
@@ -78,6 +79,7 @@ export default function Track() {
       <div className="td-main">
         <Mission TR={TR} st={st} dnum={d} title={(d === st.day ? "Today · " : "") + "Day " + d + " · " + nice((st.days[d - 1] || {}).date)}
           onNext={d < TR.days.length ? () => setSel(d + 1) : null} nextLabel={"Day " + (d + 1)} />
+        {TR.days[d - 1].tutorial ? <div className="tut-card"><Tutorial id={TR.days[d - 1].tutorial} /></div> : null}
         <div className="day-nav"><button type="button" className="btn sm" disabled={d === 1} onClick={() => setSel(d - 1)}>← Day {d - 1}</button>{d !== st.day ? <button type="button" className="btn sm" onClick={() => setSel(st.day)}>Today</button> : null}<button type="button" className="btn sm" disabled={d === TR.days.length} onClick={() => setSel(d + 1)}>Day {d + 1} →</button></div>
       </div>
       <aside className="td-side"><Outreach st={st} locked={st.day < 8 && !hasLog} /></aside>

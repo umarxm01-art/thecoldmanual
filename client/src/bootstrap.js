@@ -14,6 +14,7 @@ export function applyContent(c) {
   o.RP_TAGS = c.RP_TAGS || {};
   o.RP_META = c.RP_META || {};
   o.DLV = c.DLV || { services: [], templates: [], health: [] };
+  o.TUTORIALS = c.TUTORIALS || {};
   o.TRACK = c.TRACK || { title: "First client in 30 days", days: [], phases: [], checkpoints: [] };
   o.L.sort(o.lessonSort || ((a, b) => a.p - b.p || a.n - b.n));
   o.PL = c.PL || [];

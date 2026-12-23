@@ -2,7 +2,7 @@
 /* Builds server/content/content.json from the course data files. Run: npm run content */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
-const files = { code: ["core.js"], data: ["programs", "lessons-1", "lessons-2", "lessons-3", "lessons-4", "lessons-5", "lessons-6", "lessons-7", "lessons-8", "lessons-9", "lessons-10", "lessons-11", "data-1", "data-2", "extras-roleplay", "extras-niches", "extras-niches-2", "extras-prompts", "extras-delivery", "extras-drills", "extras-track"] };
+const files = { code: ["core.js"], data: ["programs", "lessons-1", "lessons-2", "lessons-3", "lessons-4", "lessons-5", "lessons-6", "lessons-7", "lessons-8", "lessons-9", "lessons-10", "lessons-11", "data-1", "data-2", "extras-roleplay", "extras-niches", "extras-niches-2", "extras-prompts", "extras-delivery", "extras-drills", "extras-track", "extras-tutorials"] };
 
 const sandbox = { console, setTimeout, clearTimeout }; sandbox.window = sandbox; sandbox.document = {}; sandbox.OSI_CFG = {}; sandbox.navigator = {};
 vm.createContext(sandbox);
@@ -29,12 +29,15 @@ if (!O.TRACK || O.TRACK.days.length !== 30) bad.push("the 30-day track needs 30 
   if (t.k === "t" && !tk.has(String(O.TOOL_ALIAS[t.id] || t.id).split(/[./]/)[0])) bad.push("track day " + d.d + " links to missing tool " + t.id);
   if (t.k === "d" && !dk.has(t.id)) bad.push("track day " + d.d + " links to missing drill " + t.id);
   if (t.k === "r" && !rk.has(t.id)) bad.push("track day " + d.d + " links to missing roleplay " + t.id); }); });
+const TUT = O.TUTORIALS || {};
+O.TRACK.days.concat(O.L).forEach((x) => { if (x.tutorial && !TUT[x.tutorial]) bad.push((x.id ? "lesson " + x.id : "track day " + x.d) + " links to missing tutorial " + x.tutorial); });
+Object.keys(TUT).forEach((k) => TUT[k].chapters.forEach((c, i, all) => { if (c[0] >= TUT[k].dur || (i ? c[0] <= all[i - 1][0] : c[0] !== 0)) bad.push("tutorial " + k + " has a chapter out of order: " + c[1]); }));
 if (!O.DLV || !O.DLV.services.length || !O.DLV.templates.length) bad.push("delivery kit data is missing");
 O.L.forEach((l) => { const k = String(O.TOOL_ALIAS[l.tool] || l.tool || "").split("/")[0]; if (l.tool && k !== "#" && !O.TOOLS.some((t) => t.key === k)) bad.push("lesson " + l.id + " links to missing tool " + l.tool); });
 let QA = []; try { QA = require(path.join(root, "content-src", "answers.js")).build(O); } catch (e) { bad.push(e.message); }
 if (bad.length) { console.error("Content problems:\n - " + bad.join("\n - ")); process.exit(1); }
 
-const out = { QA: QA, P: O.P, L: O.L, PB: O.PB, PB_CATS: O.PB_CATS, OBJ: O.OBJ, OBJ_CATS: O.OBJ_CATS, CAD: O.CAD, SC: O.SC, SCR: O.SCR, CAL: O.CAL, RP: O.RP, RP_TAGS: O.RP_TAGS, RP_META: O.RP_META, NICHES: O.NICHES, NICHE_CATS: O.NICHE_CATS, PROMPTS: O.PROMPTS, PROMPT_RULES: O.PROMPT_RULES, DLV: O.DLV, DRILLS: O.DRILLS, CLEAR: O.CLEAR, CLEAR_FLAGS: O.CLEAR_FLAGS, SOUNDS: O.SOUNDS, TRACK: O.TRACK, PL, TOOLS: O.TOOLS.map((t) => ({ key: t.key, title: t.title, desc: t.desc, lessons: t.lessons })) };
+const out = { QA: QA, P: O.P, L: O.L, PB: O.PB, PB_CATS: O.PB_CATS, OBJ: O.OBJ, OBJ_CATS: O.OBJ_CATS, CAD: O.CAD, SC: O.SC, SCR: O.SCR, CAL: O.CAL, RP: O.RP, RP_TAGS: O.RP_TAGS, RP_META: O.RP_META, NICHES: O.NICHES, NICHE_CATS: O.NICHE_CATS, PROMPTS: O.PROMPTS, PROMPT_RULES: O.PROMPT_RULES, DLV: O.DLV, DRILLS: O.DRILLS, CLEAR: O.CLEAR, CLEAR_FLAGS: O.CLEAR_FLAGS, SOUNDS: O.SOUNDS, TRACK: O.TRACK, TUTORIALS: O.TUTORIALS, PL, TOOLS: O.TOOLS.map((t) => ({ key: t.key, title: t.title, desc: t.desc, lessons: t.lessons })) };
 ["CAL", "OBJ_CATS", "SCR", "SC", "CAD"].forEach((k) => { if (out[k] == null) { console.error("Missing " + k); process.exit(1); } });
 const dest = path.join(root, "server", "content", "content.json");
 fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, JSON.stringify(out));

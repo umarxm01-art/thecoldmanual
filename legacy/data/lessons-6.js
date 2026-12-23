@@ -40,7 +40,7 @@ quiz:[
 
 L({ p:4, n:2, t:"Set up so you land in the inbox", min:12,
 idea:"Use separate sending domains, authenticate them properly, warm up slowly and keep volume low per mailbox.",
-src:"", tool:"emailcheck",
+src:"", tool:"emailcheck", tutorial:"foxreach",
 md:`
 ## Never send cold email from your main domain
 If your main domain gets flagged, your normal business email suffers too. Buy four or five look-alike domains for sending (for example, if your brand is acme.com, use tryacme.com or getacme.com), and redirect them to your main website.

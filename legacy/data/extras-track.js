@@ -2,7 +2,7 @@
 /* First client in 30 days, v6.7: one step a day from your consultant.
    Setup is done in 3 days. The daily social routine (engage, requests, then messages to people who accept or engage) on LinkedIn, Instagram and Facebook from day 4, cold email through FoxReach from day 16 (inboxes warm from day 2). Calls are optional.
    Each day: t (the step), goal (one line), say (the consultant's note), how (the steps, in order), use (the supporting resources for today),
-   tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down).
+   tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down), tutorial (a video and guide from extras-tutorials.js).
    use links: l = lesson, t = tool, p = page in the portal, x = external link: foxreach (site-src/config.js) or fasttrack (WhatsApp), r = practice scenario. */
 var L = function (id) { return { k: "l", id: id }; }, T = function (id, t) { return { k: "t", id: id, t: t }; }, P = function (href, t) { return { k: "p", href: href, t: t }; },
     X = function (key, t) { return { k: "x", key: key, t: t }; }, R = function (id, t) { return { k: "r", id: id, t: t }; },
@@ -46,7 +46,7 @@ O.TRACK = {
       say: "New inboxes need about 14 days of warm-up, so they start today and email goes live on day 16. While you wait for the domains to go live, fix your profiles: every person you message will check them before they reply. We help you with the email setup if you get stuck.",
       how: ["Create your FoxReach account with our partner link.", "Set up at least 10 inboxes: buy 4 to 5 domains that look like your brand (never send from your main domain) and create 2 to 3 inboxes on each. Or buy domains with Google Workspace or Microsoft 365 mailboxes inside FoxReach (10+); they arrive connected.", "Add the SPF, DKIM and DMARC records, connect every inbox to FoxReach and turn warm-up on (it ramps each inbox over 14 days). Don't send anything yet.", "LinkedIn: clear photo, headline \"I help [who] get [result]\", banner with your offer, About section, 3 posts.", "Instagram: professional account, keyword in the name field, 3-line bio, 9+ posts with 3 pinned.", "Facebook: offer in the cover photo, one-line intro, and join your first 5 groups in your niche."],
       use: [FOXREACH, L("16.3"), L("5.2"), L("5.7"), P("#/upgrades", "Get setup help")],
-      tasks: [C("My inboxes are warming up and all three profiles are updated")] },
+      tasks: [C("My inboxes are warming up and all three profiles are updated")], tutorial: "foxreach" },
     { d: 3, t: "Build your list and write your messages", mins: 180, goal: "300 leads with a personal detail each, and your 4-message DM sequence.",
       say: "Only add people who posted in the last 30 days: inactive accounts don't reply. Your first message is a question, not a pitch: under 40 words, one detail about them, no links.",
       how: ["Find leads: LinkedIn search by title and location, Instagram hashtags and competitors' followers, active members of your Facebook groups. Write one personal detail for each.", "Message 1 (when they accept or engage): one detail about them and a question.", "Message 2 (+2 days): offer a free 60-second video made for them.", "Message 3 (+5 days): one result or a founding-client offer, and ask for a 15-minute chat.", "Message 4 (+9 days): \"Should I close this out?\" And a LinkedIn connection note under 200 characters."],

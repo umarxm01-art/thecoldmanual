@@ -107,7 +107,7 @@ quiz:[
 
 L({ p:12, n:3, t:"Email infrastructure and sending tools", min:12,
 idea:"Domains, mailboxes and a sending platform form the engine. Build it in the right order and monitor it weekly.",
-src:"", tool:"emailcheck",
+src:"", tool:"emailcheck", tutorial:"foxreach",
 md:`
 ## The parts
 1. **Domains:** bought from a registrar (for example Namecheap, Cloudflare or GoDaddy). Keep DNS in one place.
