@@ -480,7 +480,7 @@ drill:"Work through steps 1 to 4 this week, or check your existing setup against
 quiz:[["How long should mailboxes warm up before a real campaign?",["One day","About two to three weeks","Six months","No warm-up needed"],1,"Warm-up builds a sending history so providers trust the mailbox."],["Why point each sending domain to your main website?",["It's required to send","Anyone who types it lands somewhere real, which builds trust","It improves open tracking","It hides your brand"],1,"A domain that leads nowhere looks suspicious to people and providers."],["What should your starting daily limit be per mailbox?",["200","15 to 20, rising to about 30","1,000","No limit"],1,"Start low and raise slowly to protect your domains."]]
 });
 
-L({ p:16, n:4, t:"SOP: launch an email campaign", min:11,
+L({ p:16, n:4, clips:["import","verify","campaign"], t:"SOP: launch an email campaign", min:11,
 idea:"A campaign launch is a checklist, not a guess. Check the list, the copy and the setup before you press send, then watch the first two days closely.",
 src:"",
 tool:"emailwriter",

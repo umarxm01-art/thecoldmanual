@@ -1,13 +1,26 @@
 (function (O) {
 /* Setup tutorials: one video with chapters plus its written guide. A plan day or a lesson shows one with tutorial:"<key>".
-   slug: the video and poster in client/public/videos/ (same rules as the course videos). chapters: [start second, title]. note: one line shown under the video. prompt: text to copy into Claude Cowork.
+   slug: the video and poster in client/public/videos/ (same rules as the course videos). chapters: [start second, title]. note: one line shown under the video. prompt: text to copy into Claude Cowork. clips: short FoxReach videos from O.CLIPS.
    parts: md is the lesson mini-markdown; records is a DNS table with copy buttons (value null = made by the provider, so nothing to copy). */
+/* FoxReach's own YouTube videos. y: YouTube id, dur: seconds. Shown with clips:["<key>"] on a plan day, a lesson or a tutorial. */
+O.CLIPS = {
+  buy: { y: "cjOn6bQXjHY", dur: 104, t: "Buy domains and mailboxes in FoxReach", d: "The no-DNS way: Google Workspace or Microsoft 365 mailboxes that arrive connected." },
+  connect: { y: "a0OWKMLSiIQ", dur: 52, t: "Connect an email account", d: "For inboxes you already have: Gmail, Outlook or any SMTP provider." },
+  gmail: { y: "LSFEmAgy13Q", dur: 236, t: "Connect Gmail with an app password", d: "Turn on 2-Step Verification, create the app password and test the connection." },
+  warmup: { y: "xNHuvTnbqIg", dur: 57, t: "Warm up a new inbox", d: "Turn warm-up on, watch it climb, and keep it running once you send." },
+  demo: { y: "xRnp4d5oJBs", dur: 61, t: "FoxReach full demo", d: "A one-minute overview you can share with prospects." },
+  import: { y: "KPmzuP7U7-4", dur: 70, t: "Import leads from a CSV", d: "Upload the file, match the columns and check the result." },
+  campaign: { y: "CFaWB9hvlTc", dur: 92, t: "Create a campaign and sequence", d: "Schedule, sending accounts, emails, follow-ups and leads, then start." },
+  verify: { y: "ftNl6egzhkY", dur: 45, t: "Verify emails before you send", d: "Find bad addresses before they bounce. Each check uses one FoxReach credit." },
+  inbox: { y: "ujXTsjqXosc", dur: 54, t: "Unified inbox and AI reply sorting", d: "See every reply in one place, sorted by interest, and answer from there." }
+};
 O.TUTORIALS = {
   foxreach: {
     slug: "foxreach-setup", t: "Set up FoxReach: domain, inboxes and DNS", sub: "Connect your own domain and Google Workspace inboxes to FoxReach, step by step.", dur: 383,
     /* the video and guide teach slower numbers than the plan; the plan's win (Umar, Dec 2026). Keep in step with plan days 2 and 15. */
     note: "**Follow your plan's sending numbers.** The video suggests 5, then 10, then 15 emails a day per inbox. In your 30-day plan, warm up for 14 days, then send 20 a day per inbox for the first week and 30 after that.",
     chapters: [[0, "Start"], [34, "Add the domain"], [79, "Create the inboxes"], [130, "SPF, DKIM and DMARC"], [207, "Connect to FoxReach"], [264, "Other providers"], [308, "Check and warm up"], [343, "Fixes"], [371, "Checklist"]],
+    clips: ["buy", "connect", "gmail", "warmup"],
     prompt: { t: "Claude Cowork prompt to do this", sub: "Copy it into Claude Cowork and fill in the [brackets] first.", text: `Set up my cold email domains and inboxes in Google Workspace and connect them to FoxReach. Do the work in my browser, one domain at a time.
 
 MY DETAILS

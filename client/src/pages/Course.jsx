@@ -5,6 +5,7 @@ import { VIDEOS } from "../videos.js";
 import { LESSON_INFO } from "../courseQuiz.js";
 import { markActive, Ring, Burst } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
+import Clips from "../components/Clips.jsx";
 import { videoSrc, posterSrc, mmss } from "../media.js";
 
 /* The course, in one place: four pillar boxes -> the pillar's lessons as boxes -> one lesson
@@ -118,6 +119,7 @@ function Lesson({ v }) {
   const prev = VIDEOS[VIDEOS.indexOf(v) - 1], next = VIDEOS[VIDEOS.indexOf(v) + 1];
   /* a written lesson this video covers can carry a setup tutorial (4.2 does) */
   const tut = v.from.map((id) => (window.OSI.byId(id) || {}).tutorial).find(Boolean);
+  const cl = v.from.map((id) => window.OSI.byId(id) || {}).find((x) => x.clips) || {};
   return <div className="cv cv-lesson">
     <a className="cv-back" href={"#/course/p/" + p.n}>← Pillar {p.n}: {p.t}</a>
     <div className="ls-wrap">
@@ -129,6 +131,7 @@ function Lesson({ v }) {
       <p className="ls-desc">{info.d || v.sub}</p>
       <div className="ls-job"><span className="ls-job-ic" aria-hidden="true">✓</span><span><span className="cv-k">Your job today</span><b>{v.todo}</b></span></div>
       {tut ? <Tutorial id={tut} /> : null}
+      <Clips key={v.n} ids={cl.clips} title={cl.clipsT} />
       <Quiz v={v} />
       <nav className="ls-nav" aria-label="Lessons">
         {prev ? <a href={"#/course/" + prev.n}><span className="cv-k">Previous</span><b>{prev.t}</b></a> : <span />}

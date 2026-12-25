@@ -5,6 +5,7 @@ import { trackStats } from "../../../shared/skills.mjs";
 import { isFresh, Welcome } from "../components/NextMoves.jsx";
 import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
+import Clips from "../components/Clips.jsx";
 import { waLink } from "../contact.js";
 
 /* Today (v6.3): one plain page. The consultant's step for today, one button to finish it, a simple log of what you sent,
@@ -42,6 +43,7 @@ function Step({ TR, st, dnum, onNext, nextLabel }) {
       {use.length > 3 ? <button type="button" className="linkish" onClick={() => setMore(!more)}>{more ? "Less" : "+" + (use.length - 3) + " more"}</button> : null}</p> : null}
 
     {day.tutorial ? <Tutorial id={day.tutorial} /> : null}
+    <Clips key={day.d} ids={day.clips} title={day.clipsT} />
 
     {day.out ? <label className="step-out"><span>{day.out.l}</span><input inputMode={day.out.num ? "numeric" : undefined} placeholder={day.out.ph} value={out[day.out.k] || ""} onChange={(e) => setOut(e.target.value)} /></label> : null}
 

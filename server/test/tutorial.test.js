@@ -16,3 +16,9 @@ test("the DNS records are exact, and DKIM has no value to copy", () => {
     ["MX", "MX", "@", "smtp.google.com"], ["SPF", "TXT", "@", "v=spf1 include:_spf.google.com ~all"],
     ["DKIM", "TXT", "google._domainkey", null], ["DMARC", "TXT", "_dmarc", "v=DMARC1; p=none"]]);
 });
+test("FoxReach's own videos sit on the days and lessons they help with", () => {
+  assert.deepEqual(c.TUTORIALS.foxreach.clips, ["buy", "connect", "gmail", "warmup"]);
+  assert.deepEqual(c.TRACK.days.filter((d) => d.clips).map((d) => d.d), [12, 15, 16, 19, 29]);
+  assert.deepEqual(c.L.filter((l) => l.clips).map((l) => l.id).sort(), ["13.1", "16.4", "4.3", "4.6"]);
+  const ids = Object.values(c.CLIPS).map((x) => x.y); assert.equal(new Set(ids).size, 9); ids.forEach((y) => assert.match(y, /^[\w-]{11}$/));
+});

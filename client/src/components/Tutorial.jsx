@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
+import Clips from "./Clips.jsx";
 import { videoSrc, posterSrc, mmss } from "../media.js";
 
 /* A setup tutorial (legacy/data/extras-tutorials.js): the video, its chapters, and the written guide in folds.
@@ -31,6 +32,7 @@ export default function Tutorial({ id }) {
     <video ref={ref} className="cplayer" src={videoSrc(tut)} poster={posterSrc(tut)} controls playsInline preload="metadata" onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)} />
     {tut.note ? <p className="tut-note" dangerouslySetInnerHTML={{ __html: window.OSI.inline(tut.note) }} /> : null}
     <ol className="tut-ch" aria-label="Chapters">{tut.chapters.map((c, i) => <li key={c[0]}><button type="button" className={i === cur ? "on" : ""} aria-current={i === cur ? "true" : undefined} onClick={() => jump(c[0])}><span>{mmss(c[0])}</span>{c[1]}</button></li>)}</ol>
+    <Clips ids={tut.clips} title="Short videos from FoxReach" sub="Buy ready-made mailboxes, or connect the ones you have. Then warm them up." />
     {tut.prompt ? <div className="tut-prompt">
       <div className="tut-prompt-h"><div><b>{tut.prompt.t}</b><small>{tut.prompt.sub}</small></div><button type="button" className="btn sm primary" onClick={() => copy(tut.prompt.text)}>Copy prompt</button></div>
       <details><summary>Read the prompt</summary><pre>{tut.prompt.text}</pre></details>

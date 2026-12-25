@@ -2,7 +2,7 @@
 /* First client in 30 days, v6.7: one step a day from your consultant.
    Setup is done in 3 days. The daily social routine (engage, requests, then messages to people who accept or engage) on LinkedIn, Instagram and Facebook from day 4, cold email through FoxReach from day 16 (inboxes warm from day 2). Calls are optional.
    Each day: t (the step), goal (one line), say (the consultant's note), how (the steps, in order), use (the supporting resources for today),
-   tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down), tutorial (a video and guide from extras-tutorials.js).
+   tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down), tutorial (a video and guide from extras-tutorials.js), clips (short FoxReach videos from the same file; clipsT: their heading).
    use links: l = lesson, t = tool, p = page in the portal, x = external link: foxreach (site-src/config.js) or fasttrack (WhatsApp), r = practice scenario. */
 var L = function (id) { return { k: "l", id: id }; }, T = function (id, t) { return { k: "t", id: id, t: t }; }, P = function (href, t) { return { k: "p", href: href, t: t }; },
     X = function (key, t) { return { k: "x", key: key, t: t }; }, R = function (id, t) { return { k: "r", id: id, t: t }; },
@@ -96,7 +96,7 @@ O.TRACK = {
       say: "Cold email is plain text, under 80 words, with no links in the first email. The personal first line is what gets it read.",
       how: ["Get 1,000+ email leads. Fast Track (our lead vendor) builds the list for you: message us on WhatsApp and the team will walk you through rates and everything else. Or do it yourself: a Google Maps scraper (Outscraper or Apify) for local US businesses, then the owner's email; FoxReach's Lead Finder or Apollo for B2B.", "Verify every email.", "Email 1: personal line, what you do, one result, one question.", "Email 2 (+3 days): offer the 60-second video. Email 3 (+7 days): \"Should I close this out?\"", "Write a personal first line for every lead (30 seconds each).", "Run your daily social routine."],
       use: [FASTTRACK, T("messages.email", "Cold email writer"), L("12.2"), L("4.4"), L("4.9"), L("4.3")],
-      tasks: [C("My 3 emails, leads and first lines are ready"), LOG] },
+      tasks: [C("My 3 emails, leads and first lines are ready"), LOG], clips: ["import", "verify"] },
     { d: 13, t: "Second-touch sweep", mins: 120, goal: "Every lead with no reply hears from you once more.",
       say: "Many deals start on the second touch. Reach the quiet ones on a different platform from the first.",
       how: ["Go through your tracker.", "Everyone touched once with no reply gets one new short message on a different platform.", "Run your daily social routine."],
@@ -111,12 +111,12 @@ O.TRACK = {
       say: "Check warm-up first. Every inbox should show a healthy warm-up score before you send.",
       how: ["Check warm-up health on every inbox.", "Import your leads with their first lines into FoxReach (it checks every address before the first send) and paste the 3 emails into the sequence.", "Settings: 20 emails per inbox a day for the first week (200 a day across 10 inboxes), then 30, prospect's business hours, plain text, open tracking off, stop on reply, warm-up stays on, rotation across all inboxes.", "Run the pre-flight checklist, then schedule it for tomorrow.", "Run your daily social routine."],
       use: [FOXREACH, L("16.4"), T("emailcheck", "Pre-flight checklist"), L("4.8")],
-      tasks: [C("My campaign is scheduled to start tomorrow"), LOG] },
+      tasks: [C("My campaign is scheduled to start tomorrow"), LOG], clips: ["import", "verify", "campaign"] },
     { d: 16, t: "Launch cold email", mins: 120, goal: "Emails go out from every inbox, and they land in the inbox.",
       say: "From today you run two channels: DMs and email. Check FoxReach's unified inbox at the start and the end of every day.",
       how: ["Confirm emails are going out from every inbox.", "Send test emails to your own Gmail and Outlook and check they don't land in spam.", "Run your daily social routine.", "Answer every email reply within an hour."],
       use: [FOXREACH, L("4.6"), T("replies", "Reply handler")],
-      tasks: [C("My campaign is live and my test emails landed in the inbox"), LOG] },
+      tasks: [C("My campaign is live and my test emails landed in the inbox"), LOG], clips: ["inbox"] },
     { d: 17, t: "Present on their numbers", mins: 120, goal: "Show each prospect what the problem costs them.",
       say: "Use the numbers they gave you, not yours. When they see the cost, the price looks small.",
       how: ["For each open prospect, work out what the problem costs them a month.", "Prepare a short presentation of the fix and the price.", "Run your daily social routine and answer every email reply in FoxReach."],
@@ -130,7 +130,7 @@ O.TRACK = {
     { d: 19, t: "Check your email numbers", mins: 120, goal: "Fix the one weak number in your email.",
       say: "Under 1% replies means the first line or subject. Bounces over 3% means your list needs cleaning.",
       how: ["Check reply rate and bounce rate in FoxReach. If it has paused an inbox for bounces, clean the list before you turn it back on.", "Low replies: rewrite Email 1's first line and subject.", "High bounces: verify the list again, and drop to 15 emails per inbox for a week.", "Run your daily social routine and answer every email reply in FoxReach."],
-      use: [L("4.7"), L("4.8"), FOXREACH],
+      use: [L("4.7"), L("4.8"), FOXREACH], clips: ["verify"],
       tasks: [C("I checked my email numbers and fixed one thing"), LOG] },
     { d: 20, t: "Follow up every proposal", mins: 120, goal: "A message 24 hours after each proposal, and again at 72 hours.",
       say: "Silence after a proposal is normal. Follow up calmly and make it easy to answer.",
@@ -181,7 +181,7 @@ O.TRACK = {
       say: "The first three days decide whether a client stays. Have the kickoff and the first week planned before they pay.",
       how: ["Fill in the client delivery kit for your service.", "Write your kickoff call agenda.", "Run your daily social routine and answer every email reply in FoxReach."],
       use: [T("delivery", "Client delivery kit"), L("13.1"), L("10.8")],
-      tasks: [C("My delivery plan and kickoff agenda are ready"), LOG] },
+      tasks: [C("My delivery plan and kickoff agenda are ready"), LOG], clipsT: "If you run cold email for clients", clips: ["demo", "import", "campaign", "verify", "inbox"] },
     { d: 30, t: "Collect, kick off, review", mins: 60, goal: "Your first client paid and booked in, and your numbers written down.",
       say: "If you closed, collect payment and book the kickoff today. If not, you don't stop: from tomorrow you repeat the routine, cold email and follow-ups until you sign.",
       how: ["Signed: collect payment and book the kickoff call.", "Not signed yet: start Repeat until signed tomorrow (it appears here when you finish today).", "Either way, write down your 30-day numbers: requests, DMs, emails, replies, calls, proposals, closes.", "Keep what worked. Drop what didn't."],

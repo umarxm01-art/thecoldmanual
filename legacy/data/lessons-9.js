@@ -3,7 +3,7 @@ var L = O.lesson;
 
 /* ---------------- Program 13: Client delivery and retention ---------------- */
 
-L({ p:13, n:1, t:"The first 72 hours after the sale", min:9,
+L({ p:13, n:1, clipsT:"If you run cold email for clients", clips:["demo","import","campaign","verify","inbox"], t:"The first 72 hours after the sale", min:9,
 idea:"The client decides whether they made a good choice in the first three days. Make those days fast, clear and busy with visible progress.",
 src:"", tool:"delivery",
 md:`

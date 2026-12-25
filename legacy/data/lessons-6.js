@@ -82,7 +82,7 @@ quiz:[
 ["What is warm-up for?",["To check your spelling","To build a sending reputation before real campaigns","To reduce your price","To collect replies"],1,"New mailboxes have no reputation, so they need a few weeks of natural activity."]
 ]});
 
-L({ p:4, n:3, t:"Build and clean an email list", min:9,
+L({ p:4, n:3, clips:["import","verify"], t:"Build and clean an email list", min:9,
 idea:"One narrow list, one clear persona, every address verified.",
 src:"", tool:"icp",
 md:`
@@ -236,7 +236,7 @@ quiz:[
 ["When must the sequence stop?",["After the second email","When they reply, book or opt out","Never","After a weekend"],1,"A reply or opt-out ends automation immediately."]
 ]});
 
-L({ p:4, n:6, t:"Handling replies", min:10,
+L({ p:4, n:6, clips:["inbox"], t:"Handling replies", min:10,
 idea:"Reply fast, stay calm, ask one question, and move interested people to a call. Treat every no, referral and opt-out with the same respect.",
 src:"", tool:"objections",
 md:`
