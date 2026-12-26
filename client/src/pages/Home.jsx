@@ -120,7 +120,7 @@ export default function Home({ me }) {
       <h1>{greet(first)}</h1>
       <div className="td-bar" role="img" aria-label={st.doneDays + " of 30 days done"}><i style={{ width: (st.doneDays / 30 * 100) + "%" }} /></div>
     </header>
-    <StartHere v={TR.days[dnum - 1].intro} />
+    <StartHere key={"i" + dnum} v={TR.days[dnum - 1].intro} />
     <Step TR={TR} st={st} dnum={dnum}
       onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
       nextLabel={nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1)} />

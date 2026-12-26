@@ -22,8 +22,8 @@ test("FoxReach's own videos sit on the days and lessons they help with", () => {
   assert.deepEqual(c.L.filter((l) => l.clips).map((l) => l.id).sort(), ["13.1", "16.4", "4.3", "4.6"]);
   const ids = Object.values(c.CLIPS).map((x) => x.y); assert.equal(new Set(ids).size, 9); ids.forEach((y) => assert.match(y, /^[\w-]{11}$/));
 });
-test("the video to watch first is on day 1 only, with its picture", () => {
-  assert.deepEqual(c.TRACK.days.filter((d) => d.intro).map((d) => d.d), [1]);
-  const v = c.TRACK.days[0].intro; assert.match(v.loom, /^[0-9a-f]{32}$/);
-  assert.ok(fs.existsSync(path.join(root, "client", "public", "videos", v.slug + ".jpg")));
+test("days 1 to 3 have a video to watch first, each with its picture", () => {
+  assert.deepEqual(c.TRACK.days.filter((d) => d.intro).map((d) => d.d), [1, 2, 3]);
+  const vs = c.TRACK.days.filter((d) => d.intro).map((d) => d.intro); assert.equal(new Set(vs.map((v) => v.loom)).size, vs.length);
+  vs.forEach((v) => { assert.match(v.loom, /^[0-9a-f]{32}$/); assert.ok(fs.existsSync(path.join(root, "client", "public", "videos", v.slug + ".jpg")), v.slug); });
 });
