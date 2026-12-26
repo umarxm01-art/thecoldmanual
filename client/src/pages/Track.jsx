@@ -5,6 +5,7 @@ import { useStoreVersion } from "../hooks.js";
 import { Road, Mission, Outreach, Banner, Activity, startTrack, taskLink, tickTask, getSprint, CHANNELS } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
 import Clips from "../components/Clips.jsx";
+import StartHere from "../components/StartHere.jsx";
 import { Icon } from "../components/icons.jsx";
 
 /* The 30 days: the road, one calendar, the selected day's jobs, your numbers. The detailed log, the kit and the reset are folded away.
@@ -78,6 +79,7 @@ export default function Track() {
 
     <div className="td-grid">
       <div className="td-main">
+        <StartHere v={TR.days[d - 1].intro} />
         <Mission TR={TR} st={st} dnum={d} title={(d === st.day ? "Today · " : "") + "Day " + d + " · " + nice((st.days[d - 1] || {}).date)}
           onNext={d < TR.days.length ? () => setSel(d + 1) : null} nextLabel={"Day " + (d + 1)} />
         {TR.days[d - 1].tutorial ? <div className="tut-card"><Tutorial id={TR.days[d - 1].tutorial} /></div> : null}

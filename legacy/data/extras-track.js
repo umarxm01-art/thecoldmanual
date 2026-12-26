@@ -2,7 +2,7 @@
 /* First client in 30 days, v6.7: one step a day from your consultant.
    Setup is done in 3 days. The daily social routine (engage, requests, then messages to people who accept or engage) on LinkedIn, Instagram and Facebook from day 4, cold email through FoxReach from day 16 (inboxes warm from day 2). Calls are optional.
    Each day: t (the step), goal (one line), say (the consultant's note), how (the steps, in order), use (the supporting resources for today),
-   tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down), tutorial (a video and guide from extras-tutorials.js), clips (short FoxReach videos from the same file; clipsT: their heading).
+   tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down), tutorial (a video and guide from extras-tutorials.js), clips (short FoxReach videos from the same file; clipsT: their heading), intro (day 1 only: the Loom video to watch first; its picture is client/public/videos/<slug>.jpg).
    use links: l = lesson, t = tool, p = page in the portal, x = external link: foxreach (site-src/config.js) or fasttrack (WhatsApp), r = practice scenario. */
 var L = function (id) { return { k: "l", id: id }; }, T = function (id, t) { return { k: "t", id: id, t: t }; }, P = function (href, t) { return { k: "p", href: href, t: t }; },
     X = function (key, t) { return { k: "x", key: key, t: t }; }, R = function (id, t) { return { k: "r", id: id, t: t }; },
@@ -37,7 +37,8 @@ O.TRACK = {
     weekly: ["Add 500 new verified email leads (Fast Track, a Google Maps scraper, FoxReach's Lead Finder or Apollo) and about 300 new social leads.", "Every Friday, review your numbers and change one thing, the weakest number first.", "Take every new booked call through days 10 to 11 (call plan and recap), then days 17 to 28 (cost, proposal, follow-ups, lower the risk, deadline, decision)."],
     signed: "When you sign: do days 29 and 30 (delivery plan, payment, kickoff) and tick \"I signed my first client\" on day 30." },
   days: [
-    { d: 1, t: "Pick your niche and write your offer", mins: 120, goal: "One niche and one offer sentence a busy owner understands.",
+    { d: 1, intro: { slug: "start-here", loom: "193b29e47b93408ea165d1d9e5d3859a", dur: 299, t: "Watch this before anything else", d: "Umar shows you around the portal and walks you through day 1." },
+      t: "Pick your niche and write your offer", mins: 120, goal: "One niche and one offer sentence a busy owner understands.",
       say: "Everything for 30 days comes from today, so finish it today and don't change it before day 14. Pick a niche where you can find 500+ businesses that post on social media, then write an offer with one result, one time frame and one reason to say yes without risk.",
       how: ["Open the niche packs and read two that fit what you can do.", "Check you can find 500+ of them on LinkedIn, Instagram or Google Maps. Pick one niche and one area.", "Fill in: I help [who] get [result] in [time], or [risk reversal].", "Pick your first-client price and a pilot option, e.g. the first 2 weeks at half price.", "Check it in the offer builder and fix the weakest part."],
       use: [NICHES, T("offer", "Offer builder"), L("14.1"), L("14.7"), L("15.1"), L("15.3")],

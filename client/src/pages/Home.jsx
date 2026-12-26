@@ -6,6 +6,7 @@ import { isFresh, Welcome } from "../components/NextMoves.jsx";
 import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
 import Clips from "../components/Clips.jsx";
+import StartHere from "../components/StartHere.jsx";
 import { waLink } from "../contact.js";
 
 /* Today (v6.3): one plain page. The consultant's step for today, one button to finish it, a simple log of what you sent,
@@ -119,6 +120,7 @@ export default function Home({ me }) {
       <h1>{greet(first)}</h1>
       <div className="td-bar" role="img" aria-label={st.doneDays + " of 30 days done"}><i style={{ width: (st.doneDays / 30 * 100) + "%" }} /></div>
     </header>
+    <StartHere v={TR.days[dnum - 1].intro} />
     <Step TR={TR} st={st} dnum={dnum}
       onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
       nextLabel={nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1)} />

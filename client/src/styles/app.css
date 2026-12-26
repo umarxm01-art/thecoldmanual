@@ -1715,6 +1715,13 @@ button.clip-f:hover { border-color: var(--ink-ring); }
 .clip-f span { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 4px; background: rgba(11, 16, 32, .85); color: #fff; font: 500 12px/18px var(--sans); }
 @container (max-width: 440px) { .clips ul { grid-template-columns: 1fr; } }
 .tut-card .clips:first-child { margin-top: 0; }
+.start-here { margin: 0 0 16px; padding: 24px 28px 28px; border: 2px solid var(--signal); border-radius: var(--r-panel); background: var(--surface); }
+.sh-tag { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: var(--signal); color: var(--on-signal); font: 500 13px/20px var(--sans); }
+.start-here h2 { margin: 0; font-size: 24px; line-height: 1.25; }
+.sh-sub { margin: 4px 0 16px; color: var(--muted); }
+.start-here .clip-f { aspect-ratio: 1106 / 720; }
+.start-here .clip-f i { left: 50%; top: 50%; bottom: auto; width: 72px; height: 72px; transform: translate(-50%, -50%); background: var(--signal); color: var(--on-signal); }
+@media (max-width: 640px) { .start-here { padding: 16px; } .start-here .clip-f i { width: 56px; height: 56px; } }
 .tut-prompt { margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--ink-line); border-radius: var(--r-btn); background: var(--surface); }
 .tut-prompt-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .tut-prompt-h > div { flex: 1 1 200px; }
