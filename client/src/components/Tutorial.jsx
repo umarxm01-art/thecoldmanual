@@ -24,6 +24,7 @@ function Records({ rows }) {
 export default function Tutorial({ id }) {
   const tut = ((window.OSI && window.OSI.TUTORIALS) || {})[id], ref = useRef(null), [at, setAt] = useState(0);
   if (!tut) return null;
+  const life = id === "foxreach" && window.OSI_CFG && window.OSI_CFG.foxreachLifetime;
   const cur = tut.chapters.reduce((a, c, i) => (at >= c[0] ? i : a), 0);
   function jump(s) { const el = ref.current; if (!el) return; el.currentTime = s; setAt(s); const p = el.play(); if (p && p.catch) p.catch(() => {}); el.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
   return <section className="tut" aria-label={tut.t}>
@@ -32,6 +33,7 @@ export default function Tutorial({ id }) {
     <video ref={ref} className="cplayer" src={videoSrc(tut)} poster={posterSrc(tut)} controls playsInline preload="metadata" onTimeUpdate={(e) => setAt(e.currentTarget.currentTime)} />
     {tut.note ? <p className="tut-note" dangerouslySetInnerHTML={{ __html: window.OSI.inline(tut.note) }} /> : null}
     <ol className="tut-ch" aria-label="Chapters">{tut.chapters.map((c, i) => <li key={c[0]}><button type="button" className={i === cur ? "on" : ""} aria-current={i === cur ? "true" : undefined} onClick={() => jump(c[0])}><span>{mmss(c[0])}</span>{c[1]}</button></li>)}</ol>
+    {life ? <div className="tut-prompt tut-deal"><div className="tut-prompt-h"><div><b>FoxReach lifetime deal</b><small>Pay once instead of every month. Limited licenses. Domains and mailboxes are not included.</small></div><a className="btn sm primary" href={life} target="_blank" rel="noopener">See the lifetime deal ↗</a></div></div> : null}
     <Clips ids={tut.clips} title="Short videos from FoxReach" sub="Buy ready-made mailboxes, or connect the ones you have. Then warm them up." />
     {tut.prompt ? <div className="tut-prompt">
       <div className="tut-prompt-h"><div><b>{tut.prompt.t}</b><small>{tut.prompt.sub}</small></div><button type="button" className="btn sm primary" onClick={() => copy(tut.prompt.text)}>Copy prompt</button></div>

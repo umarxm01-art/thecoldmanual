@@ -27,3 +27,10 @@ test("days 1 to 3 have a video to watch first, each with its picture", () => {
   const vs = c.TRACK.days.filter((d) => d.intro).map((d) => d.intro); assert.equal(new Set(vs.map((v) => v.loom)).size, vs.length);
   vs.forEach((v) => { assert.match(v.loom, /^[0-9a-f]{32}$/); assert.ok(fs.existsSync(path.join(root, "client", "public", "videos", v.slug + ".jpg")), v.slug); });
 });
+test("the FoxReach lifetime deal is on days 2 and 15, and the site and portal use one WhatsApp number", () => {
+  assert.deepEqual(c.TRACK.days.filter((d) => (d.use || []).some((u) => u.key === "foxlife")).map((d) => d.d), [2, 15]);
+  const read = (...p) => fs.readFileSync(path.join(root, ...p), "utf8"), num = read("site-src", "config.js").match(/whatsapp: "(\d+)"/)[1];
+  assert.match(read("client", "public", "embed-config.js"), /"foxreachLifetime":"https:\/\/www\.foxreach\.io\/lifetime\?ref=8WUJ9KOX"/);
+  assert.ok(read("client", "public", "embed-config.js").includes('"whatsapp":"' + num + '"'));
+  ["index.html", "thanks.html"].forEach((f) => (read("site-src", f).match(/wa\.me\/\d+/g) || []).forEach((x) => assert.equal(x, "wa.me/" + num, f)));
+});

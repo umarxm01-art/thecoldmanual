@@ -3,13 +3,13 @@
    Setup is done in 3 days. The daily social routine (engage, requests, then messages to people who accept or engage) on LinkedIn, Instagram and Facebook from day 4, cold email through FoxReach from day 16 (inboxes warm from day 2). Calls are optional.
    Each day: t (the step), goal (one line), say (the consultant's note), how (the steps, in order), use (the supporting resources for today),
    tasks (what ticks the day: c = manual tick, s = outreach log), out (one answer the member writes down), tutorial (a video and guide from extras-tutorials.js), clips (short FoxReach videos from the same file; clipsT: their heading), intro (days 1 to 3: the Loom video to watch first; its picture is client/public/videos/<slug>.jpg).
-   use links: l = lesson, t = tool, p = page in the portal, x = external link: foxreach (site-src/config.js) or fasttrack (WhatsApp), r = practice scenario. */
+   use links: l = lesson, t = tool, p = page in the portal, x = external link: foxreach and foxlife (site-src/config.js) or fasttrack (WhatsApp), r = practice scenario. */
 var L = function (id) { return { k: "l", id: id }; }, T = function (id, t) { return { k: "t", id: id, t: t }; }, P = function (href, t) { return { k: "p", href: href, t: t }; },
     X = function (key, t) { return { k: "x", key: key, t: t }; }, R = function (id, t) { return { k: "r", id: id, t: t }; },
     S = function (id, t) { return { k: "s", id: id, t: t }; }, C = function (t) { return { k: "c", t: t }; };
 var LOG = S("log", "Log today's requests, DMs, emails and follow-ups");
 var FASTTRACK = X("fasttrack", "Order leads from Fast Track (WhatsApp)");
-var NICHES = P("#/niches", "Niche packs"), FOXREACH = X("foxreach", "Set up FoxReach (our partner link)");
+var NICHES = P("#/niches", "Niche packs"), FOXREACH = X("foxreach", "Set up FoxReach (our partner link)"), FOXLIFE = X("foxlife", "FoxReach lifetime deal");
 
 O.TRACK = {
   title: "First client in 30 days",
@@ -47,7 +47,7 @@ O.TRACK = {
       t: "Set up FoxReach and fix your profiles", mins: 180, goal: "Inboxes warming up, and LinkedIn, Instagram and Facebook ready for visitors.",
       say: "New inboxes need about 14 days of warm-up, so they start today and email goes live on day 16. While you wait for the domains to go live, fix your profiles: every person you message will check them before they reply. We help you with the email setup if you get stuck.",
       how: ["Create your FoxReach account with our partner link.", "Set up at least 10 inboxes: buy 4 to 5 domains that look like your brand (never send from your main domain) and create 2 to 3 inboxes on each. Or buy domains with Google Workspace or Microsoft 365 mailboxes inside FoxReach (10+); they arrive connected.", "Add the SPF, DKIM and DMARC records, connect every inbox to FoxReach and turn warm-up on (it ramps each inbox over 14 days). Don't send anything yet.", "LinkedIn: clear photo, headline \"I help [who] get [result]\", banner with your offer, About section, 3 posts.", "Instagram: professional account, keyword in the name field, 3-line bio, 9+ posts with 3 pinned.", "Facebook: offer in the cover photo, one-line intro, and join your first 5 groups in your niche."],
-      use: [FOXREACH, L("16.3"), L("5.2"), L("5.7"), P("#/upgrades", "Get setup help")],
+      use: [FOXREACH, FOXLIFE, L("16.3"), L("5.2"), L("5.7"), P("#/upgrades", "Get setup help")],
       tasks: [C("My inboxes are warming up and all three profiles are updated")], tutorial: "foxreach" },
     { d: 3, intro: { slug: "day-3", loom: "4ed14f0bcc7d4024adffd84747bf8ff2", dur: 218, t: "Watch this before you start day 3", d: "Umar walks you through today: building your lead list and writing your messages, plus a quick look at day 4." },
       t: "Build your list and write your messages", mins: 180, goal: "300 leads with a personal detail each, and your 4-message DM sequence.",
@@ -113,7 +113,7 @@ O.TRACK = {
     { d: 15, t: "Build your FoxReach campaign", mins: 120, goal: "Campaign ready to start tomorrow.",
       say: "Check warm-up first. Every inbox should show a healthy warm-up score before you send.",
       how: ["Check warm-up health on every inbox.", "Import your leads with their first lines into FoxReach (it checks every address before the first send) and paste the 3 emails into the sequence.", "Settings: 20 emails per inbox a day for the first week (200 a day across 10 inboxes), then 30, prospect's business hours, plain text, open tracking off, stop on reply, warm-up stays on, rotation across all inboxes.", "Run the pre-flight checklist, then schedule it for tomorrow.", "Run your daily social routine."],
-      use: [FOXREACH, L("16.4"), T("emailcheck", "Pre-flight checklist"), L("4.8")],
+      use: [FOXREACH, FOXLIFE, L("16.4"), T("emailcheck", "Pre-flight checklist"), L("4.8")],
       tasks: [C("My campaign is scheduled to start tomorrow"), LOG], clips: ["import", "verify", "campaign"] },
     { d: 16, t: "Launch cold email", mins: 120, goal: "Emails go out from every inbox, and they land in the inbox.",
       say: "From today you run two channels: DMs and email. Check FoxReach's unified inbox at the start and the end of every day.",

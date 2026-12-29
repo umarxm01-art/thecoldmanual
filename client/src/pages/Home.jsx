@@ -20,7 +20,7 @@ export function resLink(u, O) {
   if (u.k === "t") { const r = O.toolRef ? O.toolRef(u.id) : null; return { href: r ? r.href : "#/t/" + u.id, label: u.t || (r ? r.title : "Tool") }; }
   if (u.k === "r") return { href: "#/rp/" + u.id, label: u.t || "Practice" };
   if (u.k === "p") return { href: u.href, label: u.t };
-  if (u.k === "x") { const cfg = window.OSI_CFG || {}; return { href: u.key === "foxreach" ? cfg.foxreachLink || "https://www.foxreach.io/?ref=8WUJ9KOX" : u.key === "fasttrack" ? waLink("Hi, I'd like to order leads from Fast Track for my niche.") || "#/" : "#/", label: u.t, ext: true }; }
+  if (u.k === "x") { const cfg = window.OSI_CFG || {}; if (u.key === "foxlife") return cfg.foxreachLifetime ? { href: cfg.foxreachLifetime, label: u.t, ext: true } : null; return { href: u.key === "foxreach" ? cfg.foxreachLink || "https://www.foxreach.io/?ref=8WUJ9KOX" : u.key === "fasttrack" ? waLink("Hi, I'd like to order leads from Fast Track for my niche.") || "#/" : "#/", label: u.t, ext: true }; }
   return null;
 }
 
