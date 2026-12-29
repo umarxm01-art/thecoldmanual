@@ -23,6 +23,9 @@ export function taskLink(task, O) {
 }
 export function startTrack() { store.set("trk", { start: todayIso(), tick: {}, out: {}, flag: {} }); markActive(); toast("Day 1 is ready. Let's go."); }
 export function tickTask(key, on) { const cur = store.get("trk", {}) || {}, t = Object.assign({}, cur.tick || {}); if (on) t[key] = 1; else delete t[key]; store.set("trk", Object.assign({}, cur, { tick: t })); }
+/* a day's required yes (must in extras-track.js). Days already finished don't ask for it. */
+export const mustOk = (day, ds, trk) => !day.must || !!(ds && ds.done) || !!((trk && trk.flag) || {})[day.must.k];
+export function setFlag(k, on) { const cur = store.get("trk", {}) || {}; store.set("trk", Object.assign({}, cur, { flag: Object.assign({}, cur.flag || {}, { [k]: on ? 1 : 0 }) })); if (on) markActive(); }
 export function setClient(on) { const cur = store.get("trk", {}) || {}; store.set("trk", Object.assign({}, cur, { flag: Object.assign({}, cur.flag || {}, { client: !!on }) })); if (on) markActive(); }
 
 /* ---- activity and streak ---- */
@@ -119,6 +122,15 @@ export function Road({ TR, st }) {
   </section>;
 }
 
+export function Must({ day, ds, trk }) {
+  if (!day.must || ds.done) return null;
+  const m = day.must, link = window.OSI_CFG && window.OSI_CFG.foxreachLink;
+  return <div className="must">
+    <label><input type="checkbox" checked={mustOk(day, ds, trk)} onChange={(e) => { setFlag(m.k, e.target.checked); if (!e.target.checked) day.tasks.forEach((_, i) => tickTask(day.d + "." + i, false)); }} /><span><b>{m.t}</b><small>{m.d}</small></span></label>
+    {m.btn && link ? <a className="btn sm" href={link} target="_blank" rel="noopener">{m.btn} ↗</a> : null}
+  </div>;
+}
+
 /* ---- today's mission: the day's jobs, ticked by tapping the row ---- */
 export function Mission({ TR, st, dnum, title, compact, onNext, nextLabel, doneNote }) {
   const O = window.OSI, day = TR.days[dnum - 1], ds = st.days[dnum - 1];
@@ -128,7 +140,7 @@ export function Mission({ TR, st, dnum, title, compact, onNext, nextLabel, doneN
   useEffect(() => { was.current = ds ? ds.done : false; setBurst(false); }, [dnum]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!day || !ds) return null;
   const n = ds.tasks.filter(Boolean).length + (day.out ? (ds.outOk ? 1 : 0) : 0), t = ds.tasks.length + (day.out ? 1 : 0);
-  const toggle = (i) => { const key = dnum + "." + i, auto = ds.tasks[i] && !tick[key]; if (auto) return; const on = !ds.tasks[i]; tickTask(key, on); if (on) { markActive(); setPop(i); setTimeout(() => setPop(null), 500); } };
+  const toggle = (i) => { const key = dnum + "." + i, auto = ds.tasks[i] && !tick[key]; if (auto) return; const on = !ds.tasks[i]; if (on && !mustOk(day, ds, trk)) { toast(day.must.need); return; } tickTask(key, on); if (on) { markActive(); setPop(i); setTimeout(() => setPop(null), 500); } };
   const setOut = (v) => { const cur = store.get("trk", {}) || {}; store.set("trk", Object.assign({}, cur, { out: Object.assign({}, cur.out || {}, { [day.out.k]: v.slice(0, 400) }) })); if (v.trim()) markActive(); };
   const toNumbers = () => { const el = document.getElementById("outreach"); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1200); } else window.location.hash = "#/"; };
   return <section className={"mission" + (ds.done ? " done" : "") + (compact ? " compact" : "")} aria-labelledby={"ms-h-" + dnum}>
@@ -140,6 +152,7 @@ export function Mission({ TR, st, dnum, title, compact, onNext, nextLabel, doneN
       </div>
       <div className="mission-ring"><Ring n={n} t={t} label={n + " of " + t + " done"}><b>{n}</b>/{t}</Ring><Burst on={burst} /></div>
     </div>
+    <Must day={day} ds={ds} trk={trk} />
     <ul className="jobs">{day.tasks.map((task, i) => { const key = dnum + "." + i, isDone = ds.tasks[i], auto = isDone && !tick[key], link = taskLink(task, O);
       return <li key={key} className={(isDone ? "on" : "") + (pop === i ? " pop" : "")}>
         <button type="button" className="job-tick" role="checkbox" aria-checked={isDone} aria-disabled={auto} onClick={() => toggle(i)} title={auto ? "Done in the platform" : isDone ? "Mark as not done" : "Mark as done"}>

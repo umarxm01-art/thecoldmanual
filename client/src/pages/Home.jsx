@@ -3,7 +3,7 @@ import { store } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
 import { trackStats } from "../../../shared/skills.mjs";
 import { isFresh, Welcome } from "../components/NextMoves.jsx";
-import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM } from "../components/Mission.jsx";
+import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM, Must, mustOk } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
 import Clips from "../components/Clips.jsx";
 import StartHere from "../components/StartHere.jsx";
@@ -50,10 +50,11 @@ function Step({ TR, st, dnum, onNext, nextLabel }) {
 
     {day.d === 30 ? <p className="step-client">{st.client ? <><b>First client signed.</b> <button type="button" className="linkish" onClick={() => setClient(false)}>Undo</button></> : <button type="button" className="btn" onClick={() => { setClient(true); toast("First client signed. Huge."); }}>I signed my first client</button>}</p> : null}
 
+    <Must day={day} ds={ds} trk={trk} />
     <div className="step-act">
       {ds.done ? <><span className="step-ok">✓ Day {dnum} done</span>{onNext ? <button type="button" className="btn primary" onClick={onNext}>{nextLabel}</button> : <span className="muted">See you tomorrow.</span>}</>
         : stepDone ? <><span className="step-ok">✓ Step done</span>{needLog ? <span className="muted">Now log what you sent below to finish the day.</span> : day.out && !ds.outOk ? <span className="muted">Fill in the answer above to finish the day.</span> : null}<button type="button" className="linkish" onClick={() => markStep(false)}>Undo</button></>
-        : <button type="button" className="btn primary big" onClick={() => markStep(true)}>I've done today's step</button>}
+        : <button type="button" className="btn primary big" disabled={!mustOk(day, ds, trk)} onClick={() => markStep(true)}>I've done today's step</button>}
     </div>
   </section>;
 }

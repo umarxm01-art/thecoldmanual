@@ -34,3 +34,7 @@ test("the FoxReach lifetime deal is on days 2 and 15, and the site and portal us
   assert.ok(read("client", "public", "embed-config.js").includes('"whatsapp":"' + num + '"'));
   ["index.html", "thanks.html"].forEach((f) => (read("site-src", f).match(/wa\.me\/\d+/g) || []).forEach((x) => assert.equal(x, "wa.me/" + num, f)));
 });
+test("day 2 needs a FoxReach account and day 15 a paid plan", () => {
+  assert.deepEqual(c.TRACK.days.filter((d) => d.must).map((d) => [d.d, d.must.k]), [[2, "foxreach"], [15, "foxpaid"]]);
+  assert.deepEqual([c.TRACK.days[1].tasks.length, c.TRACK.days[14].tasks.length], [1, 2], "a new task here would reopen the day for members who finished it");
+});
