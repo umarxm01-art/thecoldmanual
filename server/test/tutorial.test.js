@@ -38,3 +38,9 @@ test("day 2 needs a FoxReach account and day 15 a paid plan", () => {
   assert.deepEqual(c.TRACK.days.filter((d) => d.must).map((d) => [d.d, d.must.k]), [[2, "foxreach"], [15, "foxpaid"]]);
   assert.deepEqual([c.TRACK.days[1].tasks.length, c.TRACK.days[14].tasks.length], [1, 2], "a new task here would reopen the day for members who finished it");
 });
+test("every page with a price says the tools are separate from the training", () => {
+  const read = (f) => fs.readFileSync(path.join(root, "site-src", f), "utf8"), re = /<p class="[^"]*sep-note">([^<]+)<\/p>/;
+  const t = ["index.html", "sales.html", "challenge.html"].map((f) => (read(f).match(re) || [])[1]);
+  assert.match(t[0], /separate from the training/); assert.equal(new Set(t).size, 1);
+  assert.match(read("terms.html"), /separate from the training/); assert.doesNotMatch(read("terms.html"), /day 15/i);
+});
