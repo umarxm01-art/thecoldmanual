@@ -28,6 +28,7 @@ test("new members get version 2, and the server setting can turn that off", asyn
   assert.equal(S.startPlan({}, 2, START).v, 2); assert.equal(S.trackFor({ trk: S.startPlan({}, 2, START) }, Object.assign({}, CAT, { newPlan: 1 })), V2, "someone already on version 2 keeps it");
   assert.equal(S.nextMoves({ trk: S.startPlan({}, 2, iso(Date.now())) }, Object.assign({ lessonIds: [] }, CAT), 1)[0].title, "Day 1: New day 1");
   assert.equal(loadContent(REAL, 1).catalog.newPlan, 1);
+  const { buildConfig } = require("../src/config"), env = { NODE_ENV: "test", SESSION_SECRET: "x".repeat(40) }; assert.equal(buildConfig(Object.assign({ PLAN_VERSION: "1" }, env)).newPlan, 1); assert.equal(buildConfig(env).newPlan, 2);
 });
 test("version 2 ticks follow the task, not its position, and answers never block a day", async () => {
   const S = await shared(), kv = { trk: { v: 2, start: START, tick: { "d1-a": 1, "d1-c": 1 }, out: {}, flag: {} } }, turned = JSON.parse(JSON.stringify(V2)); turned.days[0].tasks.reverse();

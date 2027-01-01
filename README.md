@@ -92,6 +92,10 @@ Develop: `npm run dev:server` and `npm run dev:client` (Vite on 5173 proxies `/a
 - `npm run test:e2e` is not wired to a script; the browser tests are `scripts/e2e.js` (146 checks; needs Playwright and a built client: `node scripts/e2e.js`; it launches Chromium with a fake microphone for the drills) and `scripts/e2e-tools.js` (connected tools, reply handler, Ask the manual, admin review and AI screens using the sample answers).
 - `npm run test:db` runs the same database contract against MongoDB. Set `MONGODB_URI` first (use a scratch database).
 
+## The 30-day plan
+
+There are two versions. Members who started on version 1 (`legacy/data/extras-track.js`, frozen) stay on it; new members get version 2 (`legacy/data/extras-track-2.js`). Release steps and rollback: `docs/30-day-plan-v2-rollout.md`.
+
 ## Deploy
 
 One Node process serves the API, the app and the sales page. Render, Railway or Fly all work:
