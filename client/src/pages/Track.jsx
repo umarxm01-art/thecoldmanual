@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { store, myPlan } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
-import { Road, Mission, Outreach, Banner, Activity, startTrack, resetPlan, moveToPlan2, taskLink, tickTask, getSprint, CHANNELS } from "../components/Mission.jsx";
+import { Road, Mission, Outreach, Banner, Activity, startTrack, resetPlan, moveToPlan2, taskLink, tickTask, getSprint, planQuota, CHANNELS } from "../components/Mission.jsx";
 import PlanDay from "../components/PlanDay.jsx";
 import { outsOf } from "../../../shared/skills.mjs";
 import Tutorial from "../components/Tutorial.jsx";
@@ -18,9 +18,12 @@ const toast = (t) => window.OSI && window.OSI.ui && window.OSI.ui.toast(t);
 const pct = (a, b) => (b ? Math.round(a / b * 1000) / 10 + "%" : "–");
 
 /* the full log from the course code (every day, every channel, CSV, calendar reminders), drawn only when opened */
-function FullLog({ start }) {
+function FullLog({ start, day }) {
   const ref = useRef(null);
-  useEffect(() => { const O = window.OSI; if (ref.current && O && O.sprintRender) { ref.current.innerHTML = ""; O.sprintRender(ref.current, { start }); } }, [start]);
+  useEffect(() => { const O = window.OSI; if (ref.current && O && O.sprintRender) {
+    /* version 2: the log's targets follow the plan's daily numbers unless the member set their own */
+    const sp = getSprint(start), q = planQuota(day); if (q && sp.preset !== "custom" && JSON.stringify(q) !== JSON.stringify(sp.t)) store.set("t_sprint", Object.assign({}, sp, { t: Object.assign({}, q) }));
+    ref.current.innerHTML = ""; O.sprintRender(ref.current, { start }); } }, [start]);
   return <div ref={ref} className="full-log" />;
 }
 
@@ -114,7 +117,7 @@ export default function Track() {
       </details>
       <details className="fold" onToggle={(e) => { if (e.currentTarget.open) e.currentTarget.dataset.seen = "1"; }}>
         <summary><span>Full outreach log</span><small>Edit past days, see each channel, download a CSV or calendar reminders</small></summary>
-        <div className="fold-body"><FullLog start={st.start} /></div>
+        <div className="fold-body"><FullLog start={st.start} day={st.day} /></div>
       </details>
     </div>
 

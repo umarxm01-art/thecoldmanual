@@ -40,6 +40,7 @@ window.OSI_CFG = {
   supportEmail: "support@thecoldmanual.com",
   foxreachLink: "https://www.foxreach.io/?ref=8WUJ9KOX", /* your FoxReach partner link. The portal's "Set up FoxReach" buttons open it */
   foxreachLifetime: "https://www.foxreach.io/lifetime?ref=8WUJ9KOX", /* FoxReach's lifetime deal with your partner code, shown on plan days 2 and 15 and with the FoxReach tutorial. The deal is limited: set "" to hide it everywhere when it closes */
+  emailAccountsLink: "", /* the ready-made email accounts vendor, for the button on plan day 2. Empty = the button is hidden and a warning is logged */
   applyUrl: "",
   refund: "14-day refund if you complete the steps and don't like the product. Use the manual for 14 days and complete days 1 to 14 of the 30-day plan. If you've done the steps and don't like the product, ask within 7 days after that and we'll refund you in full.",
   refundShort: "14-day refund if you complete the steps and don't like the product",

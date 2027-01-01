@@ -39,3 +39,9 @@ test("the checkpoints follow the brief", () => {
   assert.deepEqual(T.checkpoints.map((k) => [k.id, k.day, k.rule]), [["offer", 3, { outs: ["niche", "offer", "sig1", "sig2"], leads: 300 }], ["ready", 8, { sent: 100, outs: ["change8"] }], ["convos", 14, { convos: 10 }], ["booked", 21, { booked: 1 }], ["client", 30, { flag: "client" }]]);
   const outs = T.days.flatMap((d) => (d.outs || []).map((o) => o.k)); ["niche", "offer", "sig1", "sig2", "leads", "change8"].forEach((k) => assert.ok(outs.includes(k), k));
 });
+test("the tracker file has the approved columns, and links live in the config only", () => {
+  assert.equal(T.trackerColumns, brief.match(/```csv\n(.+)\n```/)[1]); assert.equal(T.trackerColumns.split(",").length, 15);
+  const cfg = JSON.parse(read("client", "public", "embed-config.js").match(/OSI_CFG = (\{.*\});/)[1]); ["whatsapp", "foxreachLink", "emailAccountsLink"].forEach((k) => assert.ok(k in cfg, k));
+  assert.doesNotMatch(all, /wa\.me|ref=8WUJ9KOX/); assert.ok(!all.includes(cfg.whatsapp)); assert.ok(JSON.stringify(T.days[11]).includes("%WHATSAPP%"));
+  assert.match(read("client", "src", "components", "PlanDay.jsx"), /Hi, I'm on Day 12 of The Cold Manual and need 1,000 email leads\. My niche is: "/);
+});

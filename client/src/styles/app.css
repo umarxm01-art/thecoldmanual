@@ -1791,3 +1791,6 @@ button.clip-f:hover { border-color: var(--ink-ring); }
 .move ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); }
 .move li { margin: 0 0 4px; }
 @media (max-width: 640px) { .pd-x { padding-left: 0; } }
+.lead-sig summary { cursor: pointer; color: var(--signal-text); padding: 4px 0; }
+.lead-sig label { display: block; margin: 6px 0; color: var(--muted); }
+.lead-sig input { display: block; width: 100%; min-width: 180px; margin-top: 2px; }

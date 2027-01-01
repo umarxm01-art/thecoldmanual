@@ -563,11 +563,17 @@
     var S = load("leads", { rows: [] }), save = saver("leads", S), filt = "All", q = "", show = 100, msg = "";
     S.rows.forEach(function (r) { if (r.st === undefined) r.st = "New"; });
     function bytes() { try { return new Blob([JSON.stringify(S)]).size; } catch (e) { return JSON.stringify(S).length; } }
+    function webUrl(u) { return /^https?:\/\//i.test(u) ? u : "https://" + u; }
     /* the lead's next jobs, each opening the right tool with this lead filled in */
     function leadExtras(r) {
       var today = isoDate(new Date()), bits = [];
       if (r.dnc) return '<br><span class="tag alert">Do not contact</span>';
       if (r.sig) bits.push('<span class="muted small">Noticed: ' + esc(r.sig) + "</span>");
+      /* evidence for the signal: optional, so leads saved before these fields existed are unchanged */
+      var ev = []; if (r.sc !== undefined && r.sc !== "") ev.push("Score " + esc(r.sc)); if (r.ev) ev.push('<a href="' + esc(webUrl(r.ev)) + '" target="_blank" rel="noopener noreferrer">evidence</a>'); if (r.ed) ev.push("seen " + esc(r.ed));
+      if (ev.length) bits.push('<span class="muted small">' + ev.join(" · ") + "</span>");
+      var ix = S.rows.indexOf(r), inp = function (f, l, t) { return '<label class="small">' + l + '<input data-i="' + ix + '" data-f2="' + f + '" type="' + t + '" value="' + esc(r[f] == null ? "" : r[f]) + '"' + (f === "sc" ? ' min="0" max="100"' : "") + "></label>"; };
+      bits.push('<details class="lead-sig"><summary class="small">Signal and score</summary>' + inp("sig", "Signal", "text") + inp("ev", "Evidence link", "text") + inp("ed", "Evidence date", "date") + inp("sc", "Score out of 100", "number") + "</details>");
       var info = []; if (r.lc) info.push("Last contact " + r.lc); if (r.seq) { var c = O.CAD[r.seq.type] || O.CAD.multi; info.push("Touch " + Math.min(r.seq.i + 1, c.steps.length) + " of " + c.steps.length); }
       if (info.length) bits.push('<span class="muted small">' + esc(info.join(" · ")) + "</span>");
       var go = [];
@@ -589,7 +595,7 @@
       var counts = {}, open = 0, won = 0; S.rows.forEach(function (r) { counts[r.st] = (counts[r.st] || 0) + 1; var v = +r.v || 0; if (r.st === "Won") won += v; else if (["Booked", "Held", "Proposal"].indexOf(r.st) > -1) open += v; });
       var due = S.rows.filter(function (r) { return r.due && r.due <= today && r.st !== "Won" && r.st !== "Lost"; }).length, used = bytes(), pct = Math.round(used / O.LEAD_LIMIT * 100);
       var h = '<div class="kpis">' + kpi(fmt(S.rows.length), "leads") + kpi(fmt(due), "next actions due today or late", due ? "down" : "") + kpi("$" + fmt(open), "monthly value in booked, held and proposal") + kpi("$" + fmt(won), "monthly value won", won ? "up" : "") + "</div>";
-      h += '<details class="panel"' + (S.rows.length ? "" : " open") + '><summary><b>Add a lead</b></summary><div class="fields" style="margin-top:12px"><div class="field"><label for="ln">Name</label><input id="ln"></div><div class="field"><label for="lb">Business</label><input id="lb"></div><div class="field"><label for="le">Email</label><input id="le" inputmode="email"></div><div class="field"><label for="lp">Phone</label><input id="lp" inputmode="tel"></div><div class="field"><label for="lw">Website or profile link</label><input id="lw"></div><div class="field"><label for="lsig">Something real you noticed (optional)</label><input id="lsig"></div><div class="field"><label for="lc">First channel</label><select id="lc">' + LCH.map(function (c) { return "<option>" + c + "</option>"; }).join("") + '</select></div><div class="field"><label for="lt">Tier</label><select id="lt"><option>A</option><option>B</option><option>C</option></select></div><div class="field"><label for="lv">Value per month ($, optional)</label><input id="lv" inputmode="decimal"></div></div><div class="row"><button type="button" class="btn primary" data-act="add">Add lead</button><label class="btn sm" for="limp" style="cursor:pointer">Import from CSV</label><input type="file" id="limp" accept=".csv,text/csv" hidden></div><p class="muted small">CSV import reads columns such as Name, First name, Company or Business, Email, Phone, Website or LinkedIn, Signal, Notes. Duplicates (same email, phone or name and business) are skipped.</p></details>';
+      h += '<details class="panel"' + (S.rows.length ? "" : " open") + '><summary><b>Add a lead</b></summary><div class="fields" style="margin-top:12px"><div class="field"><label for="ln">Name</label><input id="ln"></div><div class="field"><label for="lb">Business</label><input id="lb"></div><div class="field"><label for="le">Email</label><input id="le" inputmode="email"></div><div class="field"><label for="lp">Phone</label><input id="lp" inputmode="tel"></div><div class="field"><label for="lw">Website or profile link</label><input id="lw"></div><div class="field"><label for="lsig">Signal: something real you noticed (optional)</label><input id="lsig"></div><div class="field"><label for="lev">Evidence link (optional)</label><input id="lev" inputmode="url"></div><div class="field"><label for="led">Evidence date (optional)</label><input id="led" type="date"></div><div class="field"><label for="lsc">Score out of 100 (optional)</label><input id="lsc" type="number" min="0" max="100" inputmode="numeric"></div><div class="field"><label for="lc">First channel</label><select id="lc">' + LCH.map(function (c) { return "<option>" + c + "</option>"; }).join("") + '</select></div><div class="field"><label for="lt">Tier</label><select id="lt"><option>A</option><option>B</option><option>C</option></select></div><div class="field"><label for="lv">Value per month ($, optional)</label><input id="lv" inputmode="decimal"></div></div><div class="row"><button type="button" class="btn primary" data-act="add">Add lead</button><label class="btn sm" for="limp" style="cursor:pointer">Import from CSV</label><input type="file" id="limp" accept=".csv,text/csv" hidden></div><p class="muted small">CSV import reads columns such as Name, First name, Company or Business, Email, Phone, Website or LinkedIn, Signal, Evidence link, Evidence date, Score, Notes. The tracker file from your 30-day plan works too. Duplicates (same email, phone or name and business) are skipped.</p></details>';
       if (msg) h += '<p class="small" role="status">' + esc(msg) + "</p>";
       h += '<div class="row between" style="align-items:flex-end"><div class="filters" role="group" aria-label="Filter by stage">' + ["All", "Due"].concat(LST).map(function (s) { var cn = s === "Due" ? due : counts[s]; return '<button type="button" data-f="' + s + '" aria-pressed="' + (s === filt) + '">' + s + (s !== "All" && cn ? " " + cn : "") + "</button>"; }).join("") + '</div><div class="field" style="max-width:260px;margin:0"><label for="lq">Search</label><input id="lq" value="' + esc(q) + '" placeholder="Name, business, email"></div></div>';
       if (!rows.length) h += '<div class="panel"><p class="muted" style="margin:0">' + (S.rows.length ? "No leads match." : "No leads yet. Add your first lead above, or import a CSV.") + "</p></div>";
@@ -605,17 +611,29 @@
       $("#limp", root).addEventListener("change", function (e) { var f = e.target.files && e.target.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { importCsv(String(rd.result || "")); }; rd.readAsText(f); });
     }
     function key(r) { return [String(r.e || "").toLowerCase(), String(r.p || "").replace(/\D/g, ""), (String(r.n || "") + "|" + String(r.b || "")).toLowerCase()]; }
+    /* the 30-day plan's tracker columns (docs/30-day-signals-brief.md): only what the file has is filled in */
+    function planCols(row, g, c) {
+      ["ev", "ed"].forEach(function (k) { if (g(c[k])) row[k] = g(c[k]); });
+      if (g(c.sc) && isFinite(+g(c.sc))) row.sc = Math.max(0, Math.min(100, Math.round(+g(c.sc))));
+      var add = [g(c.pd)]; if (g(c.pl)) { if (row.w) add.push("Website: " + row.w); row.w = g(c.pl); }
+      row.no = [row.no].concat(add).filter(Boolean).join(". ");
+      var ch = LCH.filter(function (x) { return x.toLowerCase() === g(c.pf).toLowerCase(); })[0]; if (ch) row.c = ch;
+      var s = g(c.stg).toLowerCase(), to = { "call booked": "Booked", "proposal sent": "Proposal" }[s] || LST.filter(function (x) { return x.toLowerCase() === s; })[0]; if (to) row.st = to;
+      if (s === "do not contact") row.dnc = true;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(g(c.nx))) { row.due = g(c.nx); row.na = "Follow up"; }
+    }
     function importCsv(text) {
       var rows = csvParse(text); if (rows.length < 2) { msg = "That file has no rows to import."; draw(); return; }
       var hd = rows[0].map(function (x) { return String(x).trim().toLowerCase(); });
       function col(names) { for (var i = 0; i < hd.length; i++) for (var j = 0; j < names.length; j++) if (hd[i] === names[j] || hd[i].replace(/[^a-z]/g, "") === names[j].replace(/[^a-z]/g, "")) return i; return -1; }
-      var c = { n: col(["name", "full name", "contact", "contact name"]), fn: col(["first name", "firstname"]), lnm: col(["last name", "lastname"]), b: col(["business", "company", "company name", "organization", "account"]), e: col(["email", "email address", "work email"]), p: col(["phone", "phone number", "mobile", "telephone"]), w: col(["website", "url", "linkedin", "linkedin url", "profile"]), sig: col(["signal", "personalization", "personalisation", "icebreaker", "first line"]), no: col(["notes", "note"]) };
+      var c = { n: col(["name", "full name", "contact", "contact name"]), fn: col(["first name", "firstname"]), lnm: col(["last name", "lastname"]), b: col(["business", "company", "company name", "organization", "account"]), e: col(["email", "email address", "work email"]), p: col(["phone", "phone number", "mobile", "telephone"]), w: col(["website", "url", "linkedin", "linkedin url", "profile"]), pl: col(["profile link"]), pf: col(["platform"]), stg: col(["stage"]), nx: col(["next follow-up date"]), pd: col(["personal detail"]), ev: col(["evidence link"]), ed: col(["evidence date"]), sc: col(["score"]), sig: col(["signal", "noticed", "personalization", "personalisation", "icebreaker", "first line"]), no: col(["notes", "note"]) };
       var seen = {}; S.rows.forEach(function (r) { key(r).forEach(function (k, i) { if (k && k !== "|" && (i < 2 ? k.length > 3 : true)) seen[k] = 1; }); });
       var added = 0, dup = 0, full = false;
       rows.slice(1).forEach(function (r) {
-        if (full) return; var g = function (i) { return i > -1 ? String(r[i] || "").trim().slice(0, 200) : ""; };
+        if (full) return; var g = function (i) { return i > -1 ? String(r[i] || "").trim().slice(0, i === c.ev ? 500 : 200) : ""; };
         var nm = g(c.n) || [g(c.fn), g(c.lnm)].filter(Boolean).join(" ") || g(c.b); if (!nm) return;
         var row = { id: newLeadId(), n: nm, b: g(c.b), e: g(c.e), p: g(c.p), w: g(c.w), sig: g(c.sig), no: g(c.no), c: "Email", t: "B", st: "New", na: "First touch", due: isoDate(new Date()) };
+        planCols(row, g, c);
         var ks = key(row); if (ks.some(function (k, i) { return k && k !== "|" && (i < 2 ? k.length > 3 : true) && seen[k]; })) { dup++; return; }
         ks.forEach(function (k, i) { if (k && k !== "|" && (i < 2 ? k.length > 3 : true)) seen[k] = 1; });
         S.rows.push(row); added++; if (bytes() > O.LEAD_LIMIT) { S.rows.pop(); added--; full = true; }
@@ -623,7 +641,7 @@
       msg = "Imported " + added + " lead" + (added === 1 ? "" : "s") + (dup ? ", skipped " + dup + " duplicate" + (dup === 1 ? "" : "s") : "") + "." + (full ? " Storage is full, so the rest were not added. Export and remove won and lost leads first." : "");
       save(); draw();
     }
-    function csvOut(list) { var qq = function (s) { s = String(s == null ? "" : s); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }; return ["Name,Business,Email,Phone,Link,Channel,Tier,Stage,Value per month,Next action,Due,Notes,Noticed,Last contact,Lost reason,Do not contact"].concat(list.map(function (r) { return [r.n, r.b, r.e, r.p, r.w, r.c, r.t, r.st, r.v, r.na, r.due, r.no, r.sig, r.lc, r.lr, r.dnc ? "Yes" : ""].map(qq).join(","); })).join("\n"); }
+    function csvOut(list) { var qq = function (s) { s = String(s == null ? "" : s); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }; return ["Name,Business,Email,Phone,Link,Channel,Tier,Stage,Value per month,Next action,Due,Notes,Noticed,Last contact,Lost reason,Do not contact,Evidence link,Evidence date,Score"].concat(list.map(function (r) { return [r.n, r.b, r.e, r.p, r.w, r.c, r.t, r.st, r.v, r.na, r.due, r.no, r.sig, r.lc, r.lr, r.dnc ? "Yes" : "", r.ev, r.ed, r.sc].map(qq).join(","); })).join("\n"); }
     root.addEventListener("click", function (e) {
       var pk = e.target.closest("[data-pick]"); if (pk) { O.pickLead = pk.getAttribute("data-pick"); return; }
       var tc = e.target.closest("[data-touch]"); if (tc) { var tr = S.rows.filter(function (x) { return x.id === tc.getAttribute("data-touch"); })[0]; if (tr) { O.leads.touch(tr); save(); draw(); } return; }
@@ -631,7 +649,7 @@
       if (f) { filt = f.getAttribute("data-f"); show = 100; draw(); }
       if (d) { S.rows.splice(+d.getAttribute("data-del"), 1); save(); draw(); }
       if (!a) return; var k = a.getAttribute("data-act");
-      if (k === "add") { var n = $("#ln", root).value.trim(); if (!n) { O.ui.toast("Add a name"); return; } var row = { id: newLeadId(), sig: $("#lsig", root).value.trim(), n: n, b: $("#lb", root).value.trim(), e: $("#le", root).value.trim(), p: $("#lp", root).value.trim(), w: $("#lw", root).value.trim(), c: $("#lc", root).value, t: $("#lt", root).value, v: num($("#lv", root).value) || "", st: "New", na: "First touch", due: isoDate(new Date()) }; S.rows.push(row); if (bytes() > O.LEAD_LIMIT) { S.rows.pop(); msg = "Storage is full. Export and remove won and lost leads to make room."; } else msg = ""; save(); draw(); }
+      if (k === "add") { var n = $("#ln", root).value.trim(); if (!n) { O.ui.toast("Add a name"); return; } var row = { id: newLeadId(), sig: $("#lsig", root).value.trim(), n: n, b: $("#lb", root).value.trim(), e: $("#le", root).value.trim(), p: $("#lp", root).value.trim(), w: $("#lw", root).value.trim(), c: $("#lc", root).value, t: $("#lt", root).value, v: num($("#lv", root).value) || "", st: "New", na: "First touch", due: isoDate(new Date()) }; [["ev", "#lev"], ["ed", "#led"], ["sc", "#lsc"]].forEach(function (x) { var v = $(x[1], root).value.trim(); if (v) row[x[0]] = v; }); S.rows.push(row); if (bytes() > O.LEAD_LIMIT) { S.rows.pop(); msg = "Storage is full. Export and remove won and lost leads to make room."; } else msg = ""; save(); draw(); }
       if (k === "more") { show += 100; draw(); }
       if (k === "csv") O.ui.download("leads.csv", csvOut(S.rows), "text/csv");
       if (k === "archive") { var closed = S.rows.filter(function (r) { return r.st === "Won" || r.st === "Lost"; }); if (!closed.length) { msg = "No won or lost leads to remove."; draw(); return; } O.ui.download("leads-closed-" + isoDate(new Date()) + ".csv", csvOut(closed), "text/csv"); S.rows = S.rows.filter(function (r) { return closed.indexOf(r) < 0; }); msg = "Exported and removed " + closed.length + " closed leads."; save(); draw(); }
