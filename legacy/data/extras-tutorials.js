@@ -19,6 +19,8 @@ O.TUTORIALS = {
     slug: "foxreach-setup", t: "Set up FoxReach: domain, inboxes and DNS", sub: "Connect your own domain and Google Workspace inboxes to FoxReach, step by step.", dur: 383,
     /* the video and guide teach slower numbers than the plan; the plan's win (Umar, Dec 2026). Keep in step with plan days 2 and 15. */
     note: "**Follow your plan's sending numbers.** The video suggests 5, then 10, then 15 emails a day per inbox. In your 30-day plan, warm up for 14 days, then send 20 a day per inbox for the first week and 30 after that.",
+    /* note2, md2: what members on version 2 of the plan see instead (slower sending numbers, no FoxReach prices) */
+    note2: "**Your plan uses the same numbers as the video.** Keep every inbox warming, send 5 emails a day per inbox from day 16, then go to 10 on day 19 and 15 on day 22 if its health score stays at 90 or above.",
     chapters: [[0, "Start"], [34, "Add the domain"], [79, "Create the inboxes"], [130, "SPF, DKIM and DMARC"], [207, "Connect to FoxReach"], [264, "Other providers"], [308, "Check and warm up"], [343, "Fixes"], [371, "Checklist"]],
     clips: ["buy", "connect", "gmail", "warmup"],
     prompt: { t: "Claude Cowork prompt to do this", sub: "Copy it into Claude Cowork and fill in the [brackets] first.", text: `Set up my cold email domains and inboxes in Google Workspace and connect them to FoxReach. Do the work in my browser, one domain at a time.
@@ -113,12 +115,23 @@ Keep one SPF record per domain. If you already have one, add **include:_spf.goog
 
 > On the 30-day plan?
 > Use the plan's numbers instead of steps 3 and 4: warm up for 14 days, then send 20 a day per inbox for the first week and 30 after that.
+`, md2: `
+1. Open **Email Accounts > Domains**. The domain should say **All set**. If not, click **See the fix**.
+2. Leave warm-up on. It is on by default. The free plan warms up 2 inboxes.
+3. Send 5 cold emails a day per inbox from day 16, 10 from day 19 and 15 from day 22.
+4. Only raise an inbox if its **Health Score** is 90 or above.
+5. Keep warm-up on for all 30 days.
 ` },
       { t: "Other email providers", md: `
 - **Personal Gmail:** turn on 2-Step Verification, create an app password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), then choose **Google > App password** in FoxReach. Click **Test Connection**, then **Connect Account**.
 - **Microsoft 365 and Outlook:** use **Sign in with Microsoft** (beta).
 - **Any other host:** enter its SMTP server on port 587 and its IMAP server on port 993.
 - **No setup:** FoxReach sells domains with ready-made Google or Microsoft inboxes at $4.50 per inbox a month, plus the domain. New ones still need about two weeks of warm-up.
+`, md2: `
+- **Personal Gmail:** turn on 2-Step Verification, create an app password at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), then choose **Google > App password** in FoxReach. Click **Test Connection**, then **Connect Account**.
+- **Microsoft 365 and Outlook:** use **Sign in with Microsoft** (beta).
+- **Any other host:** enter its SMTP server on port 587 and its IMAP server on port 993.
+- **No setup:** FoxReach sells domains with ready-made Google or Microsoft inboxes. New ones still need about two weeks of warm-up.
 ` },
       { t: "Common errors", md: `
 | What you see | What to do |

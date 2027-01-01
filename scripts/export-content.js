@@ -2,7 +2,7 @@
 /* Builds server/content/content.json from the course data files. Run: npm run content */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
-const files = { code: ["core.js"], data: ["programs", "lessons-1", "lessons-2", "lessons-3", "lessons-4", "lessons-5", "lessons-6", "lessons-7", "lessons-8", "lessons-9", "lessons-10", "lessons-11", "data-1", "data-2", "extras-roleplay", "extras-niches", "extras-niches-2", "extras-prompts", "extras-delivery", "extras-drills", "extras-track", "extras-tutorials"] };
+const files = { code: ["core.js"], data: ["programs", "lessons-1", "lessons-2", "lessons-3", "lessons-4", "lessons-5", "lessons-6", "lessons-7", "lessons-8", "lessons-9", "lessons-10", "lessons-11", "data-1", "data-2", "extras-roleplay", "extras-niches", "extras-niches-2", "extras-prompts", "extras-delivery", "extras-drills", "extras-track", "extras-track-2", "extras-tutorials"] };
 
 const sandbox = { console, setTimeout, clearTimeout }; sandbox.window = sandbox; sandbox.document = {}; sandbox.OSI_CFG = {}; sandbox.navigator = {};
 vm.createContext(sandbox);
@@ -30,6 +30,19 @@ if (!O.TRACK || O.TRACK.days.length !== 30) bad.push("the 30-day track needs 30 
   if (t.k === "d" && !dk.has(t.id)) bad.push("track day " + d.d + " links to missing drill " + t.id);
   if (t.k === "r" && !rk.has(t.id)) bad.push("track day " + d.d + " links to missing roleplay " + t.id); }); });
 const TUT = O.TUTORIALS || {};
+/* version 2 of the plan: every prompt, script, lesson, tool, practice, page and setting a day names has to exist */
+(function () {
+  const T2 = O.TRACK2, say = (d, m) => bad.push("plan version 2, day " + d.d + ": " + m); if (!T2 || T2.days.length !== 30) { bad.push("plan version 2 needs 30 days"); return; }
+  const nv = (fs.readFileSync(path.join(root, "client", "src", "videos.js"), "utf8").match(/^.*\{"n":\d+,/gm) || []).length, pr = new Set((O.P30 || []).map((p) => p.id)), rf = new Set(T2.refs.map((r) => r.id)), ni = {};
+  if (pr.size !== 14) bad.push("plan version 2 needs 14 prompts, has " + pr.size);
+  T2.days.forEach((d, i) => {
+    if (d.d !== i + 1) say(d, "out of order"); if (!d.t || !d.done || !(d.tasks || []).length) say(d, "needs a title, a step and a done-when line");
+    d.tasks.forEach((t) => { if (!t.tid || ni[t.tid]) say(d, "missing or repeated step id " + t.tid); ni[t.tid] = 1; (t.p || []).forEach((x) => { if (!pr.has(x)) say(d, "missing prompt " + x); }); });
+    (d.refs || []).forEach((x) => { if (!rf.has(x)) say(d, "missing script " + x); });
+    if (d.tutorial && !TUT[d.tutorial]) say(d, "missing tutorial " + d.tutorial); (d.clips || []).forEach((x) => { if (!(O.CLIPS || {})[x]) say(d, "missing clip " + x); });
+    (d.use || []).forEach((u) => { const ok = u.k === "v" ? u.n >= 1 && u.n <= nv : u.k === "t" ? tk.has(String(O.TOOL_ALIAS[u.id] || u.id).split(/[./]/)[0]) : u.k === "r" ? rk.has(u.id) : u.k === "p" ? ["#/niches", "#/track", "#/upgrades"].includes(u.href) : u.key === "foxlife"; if (!ok) say(d, "missing link " + JSON.stringify(u)); });
+  });
+})();
 O.TRACK.days.concat(O.L).forEach((x) => { if (x.tutorial && !TUT[x.tutorial]) bad.push((x.id ? "lesson " + x.id : "track day " + x.d) + " links to missing tutorial " + x.tutorial); });
 Object.keys(TUT).forEach((k) => TUT[k].chapters.forEach((c, i, all) => { if (c[0] >= TUT[k].dur || (i ? c[0] <= all[i - 1][0] : c[0] !== 0)) bad.push("tutorial " + k + " has a chapter out of order: " + c[1]); }));
 O.TRACK.days.concat(O.L, Object.values(TUT)).forEach((x) => (x.clips || []).forEach((k) => { if (!(O.CLIPS || {})[k]) bad.push((x.id ? "lesson " + x.id : x.d ? "track day " + x.d : "tutorial " + x.slug) + " links to missing clip " + k); }));
