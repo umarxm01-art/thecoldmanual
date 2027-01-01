@@ -10,6 +10,7 @@ import Track from "../pages/Track.jsx";
 import Roleplay from "../pages/Roleplay.jsx";
 import Upgrades from "../pages/Upgrades.jsx";
 import Bonus from "../pages/Bonus.jsx";
+import { PlanPrompts, PlanScripts } from "../pages/PlanPages.jsx";
 import Course, { Redirect, lessonForNote, completed } from "../pages/Course.jsx";
 import { markActive } from "./Mission.jsx";
 
@@ -30,13 +31,15 @@ const Ic = ({ k }) => <svg className="ni" viewBox="0 0 20 20" fill="none" stroke
 const APP_VIEWS = ["programs", "pillar", "p", "l", "playbooks", "pb", "tools", "t", "search", "cert"];
 const LAB_VIEWS = ["ask", "rpai", "review", "niches", "niche", "prompts"];
 const OWN_TOOLS = ["objections"];
-const BONUS_VIEWS = ["bonus", "course", "videos", "l", "practice", "roleplay", "rp", "rpai", "drills", "drill", "review", "tools", "t", "niches", "niche", "playbooks", "pb", "prompts", "upgrades", "cert", "search"];
+const BONUS_VIEWS = ["bonus", "plan-prompts", "plan-scripts", "course", "videos", "l", "practice", "roleplay", "rp", "rpai", "drills", "drill", "review", "tools", "t", "niches", "niche", "playbooks", "pb", "prompts", "upgrades", "cert", "search"];
 
 function Page({ seg, me, setMe }) {
   const k = seg[0] || "";
   if (k === "") return <Home me={me} />;
   if (k === "track") return <Track />;
   if (k === "bonus") return <Bonus />;
+  if (k === "plan-prompts" && window.OSI.P30.length) return <PlanPrompts />;
+  if (k === "plan-scripts" && window.OSI.PLANS.track2) return <PlanScripts />;
   if (["practice", "roleplay", "rp", "drills", "drill"].includes(k)) return <Roleplay seg={seg} />;
   if (k === "upgrades") return <Upgrades seg={seg} />;
   if (k === "course" || k === "videos") return <Course seg={seg} />;

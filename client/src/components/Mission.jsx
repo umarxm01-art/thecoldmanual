@@ -73,8 +73,11 @@ export function getSprint(start) {
   if (start && o.start !== start) o.start = start;
   return o;
 }
-export const rampOf = (day) => (day <= 10 ? 0.5 : day <= 14 ? 0.75 : 1);
-export const chanTarget = (sp, k, day) => (day && k === "emails" && day < EMAIL_FROM ? 0 : Math.round((+sp.t[k] || 0) * (day ? rampOf(day) : 1)));
+/* version 2 of the plan has its own daily numbers (quotas in extras-track-2.js). They apply until the member sets their own. */
+export function planQuota(day) { const q = (window.OSI.TRACK || {}).quotas; return q ? (q.filter((x) => x.from <= (day || 30)).pop() || q[0]).t : null; }
+const onPlan = (sp, day) => (sp.preset === "custom" ? null : planQuota(day));
+export const rampOf = (day) => (planQuota(day) ? 1 : day <= 10 ? 0.5 : day <= 14 ? 0.75 : 1);
+export const chanTarget = (sp, k, day) => onPlan(sp, day) ? +onPlan(sp, day)[k] || 0 : (day && k === "emails" && day < EMAIL_FROM ? 0 : Math.round((+sp.t[k] || 0) * (day ? rampOf(day) : 1)));
 const dailyTarget = (sp, day) => CHANNELS.reduce((a, [k]) => a + chanTarget(sp, k, day), 0);
 const touchesOf = (e) => CHANNELS.reduce((a, [k]) => a + (+(e || {})[k] || 0), 0);
 
@@ -130,7 +133,7 @@ export function Must({ day, ds, trk }) {
   if (!day.must || ds.done) return null;
   const m = day.must, link = window.OSI_CFG && window.OSI_CFG.foxreachLink;
   return <div className="must">
-    <label><input type="checkbox" checked={mustOk(day, ds, trk)} onChange={(e) => { setFlag(m.k, e.target.checked); if (!e.target.checked) day.tasks.forEach((_, i) => tickTask(taskKey(day, i), false)); }} /><span><b>{m.t}</b><small>{m.d}</small></span></label>
+    <label><input type="checkbox" checked={mustOk(day, ds, trk)} onChange={(e) => { setFlag(m.k, e.target.checked); if (!e.target.checked) day.tasks.forEach((t, i) => { if (!t.tid || /-account$/.test(t.tid)) tickTask(taskKey(day, i), false); }); }} /><span><b>{m.t}</b><small>{m.d}</small></span></label>
     {m.btn && link ? <a className="btn sm" href={link} target="_blank" rel="noopener">{m.btn} ↗</a> : null}
   </div>;
 }
@@ -179,6 +182,7 @@ export function Mission({ TR, st, dnum, title, compact, onNext, nextLabel, doneN
 /* ---- outreach counter: tap +1 as you go ---- */
 export function Outreach({ st, locked }) {
   const sp = getSprint(st.start), t = todayIso(), e = sp.log[t] || {}, ramp = rampOf(st.day || 15), target = dailyTarget(sp, st.day || 15), done = touchesOf(e);
+  const v2 = !!planQuota(st.day), isP = (p) => (v2 ? sp.preset !== "custom" : sp.preset === p);
   const [bump, setBump] = useState(""), [edit, setEdit] = useState(false), [burst, setBurst] = useState(false);
   const save = (next) => store.set("t_sprint", next);
   function add(k, n) {
@@ -191,7 +195,7 @@ export function Outreach({ st, locked }) {
     else if (n > 0 && touchesOf(cur) === target && target) { setBurst(true); toast("Today's target hit"); setTimeout(() => setBurst(false), 1200); }
   }
   function setPreset(p) { const s = getSprint(st.start); s.preset = p; s.t = Object.assign({}, PRESETS[p].t); save(s); }
-  function setT(k, v) { const s = getSprint(st.start); s.t = Object.assign({}, s.t, { [k]: Math.max(0, Math.min(500, Math.round(+v || 0))) }); s.preset = "custom"; save(s); }
+  function setT(k, v) { const s = getSprint(st.start); s.t = Object.assign({}, onPlan(s, st.day) || s.t, { [k]: Math.max(0, Math.min(500, Math.round(+v || 0))) }); s.preset = "custom"; save(s); }
   if (locked) return <section className="outreach locked" id="outreach" aria-labelledby="or-h">
     <div className="or-top"><div><p className="eyebrow">Outreach</p><h2 id="or-h">Opens on day 4</h2><p className="muted">First you set up your offer, inboxes, profiles, list and messages. From day 4 you tap here every time you send something.</p></div></div>
     <div className="or-ghost" aria-hidden="true">{CHANNELS.map(([k, l]) => <span key={k}><Icon k={CHANNEL_ICON[k]} />{l}</span>)}<span className="or-lock"><Icon k="lock" /></span></div>
@@ -201,9 +205,9 @@ export function Outreach({ st, locked }) {
       <div><p className="eyebrow">Today's outreach{ramp < 1 ? " · ramp week, " + Math.round(ramp * 100) + "% of your target" : ""}</p><h2 id="or-h">{done >= target && target ? "Target hit" : plural(Math.max(0, target - done), "touch", "touches") + " to go"}</h2><p className="muted">Tap a channel each time you send one.</p></div>
       <div className="mission-ring"><Ring n={done} t={target} size={72} label={done + " of " + target + " touches today"}><b>{done}</b>/{target}</Ring><Burst on={burst} /></div>
     </div>
-    <div className="chips">{CHANNELS.map(([k, l]) => { const v = +e[k] || 0, tg = chanTarget(sp, k, st.day || 15); if (!tg && !v) return null;
+    <div className="chips">{CHANNELS.map(([k, l]) => { const v = +e[k] || 0, tg = chanTarget(sp, k, st.day || 15); if (!tg && !v && !(v2 && (k === "fu" || k === "looms"))) return null; /* version 2: send every follow-up and video that is due, so no set number */
       return <div key={k} className={"chip" + (tg && v >= tg ? " met" : "")}>
-        <button type="button" className="chip-add" onClick={() => add(k, 1)} aria-label={"Add one " + l.toLowerCase().replace(/s$/, "")}><span className="chip-l"><Icon k={CHANNEL_ICON[k]} />{l}</span><span className={"chip-v" + (bump === k + v ? " bump" : "")}>{v}<small>/{tg}</small></span><span className="chip-plus" aria-hidden="true">+1</span></button>
+        <button type="button" className="chip-add" onClick={() => add(k, 1)} aria-label={"Add one " + l.toLowerCase().replace(/s$/, "")}><span className="chip-l"><Icon k={CHANNEL_ICON[k]} />{l}</span><span className={"chip-v" + (bump === k + v ? " bump" : "")}>{v}{tg ? <small>/{tg}</small> : null}</span><span className="chip-plus" aria-hidden="true">+1</span></button>
         <button type="button" className="chip-minus" onClick={() => add(k, -1)} disabled={!v} aria-label={"Take one " + l.toLowerCase().replace(/s$/, "") + " off"}>−</button>
       </div>; })}</div>
     <div className="wins">
@@ -218,8 +222,8 @@ export function Outreach({ st, locked }) {
       <button type="button" className="linkish small" aria-expanded={edit} onClick={() => setEdit(!edit)}>{edit ? "Done" : "Change my daily targets"}</button>
     </div>
     {edit ? <div className="or-edit">
-      <div className="seg-row" role="group" aria-label="Pick a target level">{Object.keys(PRESETS).map((p) => <button type="button" key={p} className={"seg-b" + (sp.preset === p ? " on" : "")} aria-pressed={sp.preset === p} onClick={() => setPreset(p)}>{PRESETS[p].l}</button>)}</div>
-      <div className="or-targets">{CHANNELS.map(([k, l]) => <label key={k}><span>{l}</span><input type="number" min="0" inputMode="numeric" value={+sp.t[k] || 0} onChange={(ev) => setT(k, ev.target.value)} /></label>)}</div>
+      <div className="seg-row" role="group" aria-label="Pick a target level">{(v2 ? ["hundred"] : Object.keys(PRESETS)).map((p) => <button type="button" key={p} className={"seg-b" + (isP(p) ? " on" : "")} aria-pressed={isP(p)} onClick={() => setPreset(p)}>{v2 ? "The plan’s daily numbers" : PRESETS[p].l}</button>)}</div>
+      <div className="or-targets">{CHANNELS.map(([k, l]) => <label key={k}><span>{l}</span><input type="number" min="0" inputMode="numeric" value={+(onPlan(sp, st.day) || sp.t)[k] || 0} onChange={(ev) => setT(k, ev.target.value)} /></label>)}</div>
       <p className="small muted">Not using a channel? Set it to 0. Calls are optional. Emails count from day {EMAIL_FROM}, when your FoxReach inboxes are warm.</p>
     </div> : null}
   </section>;
@@ -278,7 +282,7 @@ export function Banner({ eyebrow, title, sub, st, kv, children }) {
 
 /* ---- the last 14 days of outreach, as bars against the daily target ---- */
 export function Activity({ st }) {
-  const sp = getSprint(st.start), target = dailyTarget(sp), days = [];
+  const sp = getSprint(st.start), target = dailyTarget(sp, planQuota(st.day) ? st.day : 0), days = [];
   for (let i = 13; i >= 0; i--) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i); const k = iso(d), e = sp.log[k] || {}; days.push({ k, d, n: touchesOf(e), c: +e.convos || 0, b: +e.booked || 0 }); }
   const max = Math.max(target, ...days.map((x) => x.n), 1), hit = days.filter((x) => target && x.n >= target).length;
   return <section className="activity" aria-labelledby="ac-h">

@@ -432,7 +432,7 @@ export default function Roleplay({ seg }) {
           <div className="rp-niche-body">
             <p className="eyebrow">Built for you</p>
             <h2>A call in your own niche</h2>
-            <p className="small muted">{matched && matched.id === pack.id ? "Matched to the niche you wrote on day 2." : "Pick the niche you sell to."} Uses its opener and objections{((kv.trk || {}).out || {}).offer ? ", plus your own offer" : ""}{((kv.trk || {}).out || {}).booking ? " and booking line" : ""}.</p>
+            <p className="small muted">{matched && matched.id === pack.id ? "Matched to the niche you wrote on day " + ((window.OSI.TRACK || {}).v === 2 ? 1 : 2) + "." : "Pick the niche you sell to."} Uses its opener and objections{((kv.trk || {}).out || {}).offer ? ", plus your own offer" : ""}{((kv.trk || {}).out || {}).booking ? " and booking line" : ""}.</p>
             <div className="row"><label className="sr" htmlFor="rp-pack">Niche</label><select id="rp-pack" value={pack.id} onChange={(e) => store.set("rp_pack", e.target.value)}>{(O.NICHES || []).map((n) => <option key={n.id} value={n.id}>{n.name}</option>)}</select><a className="btn primary" href="#/rp/niche">Start the call</a>{nres[pack.id] ? <span className="tag best">Best {nres[pack.id].best}%</span> : null}</div>
           </div>
         </section> : null}

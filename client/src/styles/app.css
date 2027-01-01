@@ -1754,3 +1754,40 @@ button.clip-f:hover { border-color: var(--ink-ring); }
   .dns td::before { content: attr(data-l); font-size: 13px; color: var(--muted); }
   .dns td small { grid-column: 2; }
 }
+
+/* ---- version 2 of the plan: a day as a list of steps, each with its own detail, prompts and links ---- */
+.pd .eyebrow { margin: 0 0 14px; }
+.pd-done { margin: 0 0 22px; color: var(--text-2); line-height: 1.55; }
+.pd-steps { list-style: none; margin: 0 0 22px; padding: 0; }
+.pd-steps > li { margin: 0; }
+.pd-h h3 { margin: 22px 0 4px; font-size: 16px; line-height: 22px; }
+.pd-steps > .pd-h:first-child h3 { margin-top: 0; }
+.pd-s { border-bottom: 1px solid var(--border); }
+.pd-t { display: flex; align-items: flex-start; gap: 14px; width: 100%; min-height: 48px; padding: 13px 0; border: 0; background: none; color: var(--text); font: 400 16px/24px var(--sans); text-align: left; cursor: pointer; border-radius: var(--r-btn); }
+.pd-t:hover .job-box { border-color: var(--ink); }
+.pd-t > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.pd-s.on .job-box { background: var(--ink); border-color: var(--ink); }
+.pd-s.on .pd-t > span:last-child { color: var(--muted); }
+.pd-x { padding: 0 0 16px 38px; }
+.pd-x > ul { margin: 0 0 10px; padding-left: 18px; color: var(--text-2); }
+.pd-x > ul li { margin: 0 0 6px; line-height: 1.5; }
+.pd-l { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+.pd-x .copybox { margin-top: 10px; }
+.cb-note { margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--muted); }
+.copybox pre { overflow-wrap: anywhere; }
+.pd-routine { margin: 0; }
+.pd-routine summary { cursor: pointer; font-size: 15px; line-height: 22px; color: var(--signal-text); padding: 4px 0; }
+.pd-routine ol { margin: 8px 0 4px; padding-left: 20px; }
+.pd-routine li { margin: 0 0 8px; line-height: 1.5; }
+.pd > .pd-routine { margin: 0 0 22px; }
+.pd-outs { margin: 0 0 8px; padding: 0; border: 0; min-width: 0; }
+.pd-outs legend { padding: 0; margin: 0 0 12px; font: 500 16px/22px var(--sans); }
+.pd-refs { margin: 28px 0 0; }
+.pd-refs > h3 { margin: 0 0 4px; font-size: 16px; line-height: 22px; }
+.fold-body .copybox { margin: 12px 0 0; }
+.fold-body .prose { max-width: none; }
+.move { margin: 0 0 20px; }
+.move > div:first-child { flex: 1 1 320px; }
+.move ul { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); }
+.move li { margin: 0 0 4px; }
+@media (max-width: 640px) { .pd-x { padding-left: 0; } }

@@ -5,6 +5,7 @@ import { isFresh, Welcome } from "../components/NextMoves.jsx";
 import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM, Must, mustOk } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
 import Clips from "../components/Clips.jsx";
+import PlanDay from "../components/PlanDay.jsx";
 import StartHere from "../components/StartHere.jsx";
 import { waLink } from "../contact.js";
 
@@ -121,12 +122,13 @@ export default function Home({ me }) {
       <div className="td-bar" role="img" aria-label={st.doneDays + " of 30 days done"}><i style={{ width: (st.doneDays / 30 * 100) + "%" }} /></div>
     </header>
     <StartHere key={"i" + dnum} v={TR.days[dnum - 1].intro} />
-    <Step TR={TR} st={st} dnum={dnum}
-      onNext={ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null}
-      nextLabel={nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1)} />
+    {React.createElement(TR.v === 2 ? PlanDay : Step, { TR, st, dnum,
+      onNext: ds && ds.done ? (nextOpen ? () => setHold(nextOpen) : dnum < 30 ? () => setHold(dnum + 1) : null) : null,
+      nextLabel: nextOpen ? "Go to day " + nextOpen : "Next: day " + (dnum + 1) })}
     {dnum === 30 && ds && ds.done && !st.client ? <Repeat P={TR.repeat} /> : null}
     {TR.routine && dnum >= TR.routine.from ? <Routine R={TR.routine} /> : null}
     {st.day >= 4 || Object.keys(sp.log || {}).length ? <Log st={st} /> : null}
+    {TR.v === 2 ? <p className="bonus-link"><a href="#/plan-prompts">All 14 prompts</a> · <a href="#/plan-scripts">Scripts and tables</a></p> : null}
     <p className="bonus-link"><a href="#/bonus">Bonus resources: course, practice, tools, niche packs →</a></p>
   </div>;
 }
