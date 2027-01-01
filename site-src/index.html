@@ -151,6 +151,19 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 @keyframes side-eye{0%,100%{transform:translateX(0)}35%,75%{transform:translateX(-4px)}}
 @keyframes money-rain{0%{opacity:0;transform:translate(-61px,-175px) rotate(-28deg)}30%{opacity:1}100%{opacity:1;transform:none}}
 
+/* Real reply screenshots (img/replies/), personal details blurred. Every picture is saved at 2x and shown at the same scale, so the text size matches. */
+/* Three rows that slide by themselves (site-src/home.js) and can be swiped. Without motion or JavaScript they are plain swipe rows. */
+.shots{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin-top:20px;overflow:hidden}
+.shots-row{display:flex;overflow-x:auto;overflow-anchor:none;scrollbar-width:none;padding:7px 0}
+.shots-row::-webkit-scrollbar{display:none}
+.shots-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.shots-set{display:flex;flex:none;align-items:center;gap:14px;padding-right:14px}
+.shots img{display:block;flex:none;max-width:none;border-radius:8px;border:1px solid var(--line);box-shadow:0 5px 12px -8px #0e111666}
+.shots img:nth-child(3n+1){transform:rotate(-1deg)}
+.shots img:nth-child(3n+2){transform:rotate(.8deg)}
+.replies-note b{display:inline-block;max-width:60ch;margin-bottom:6px;font-size:1.02rem;font-weight:700;color:var(--ink)}
+.replies-note{margin:16px auto 0;text-align:center;font-size:.9rem;color:var(--muted)}
+
 /* Fit check */
 .fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .qs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
@@ -307,6 +320,47 @@ h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 <section class="mentor-short" id="roadmap"><div class="wrap mentor-stage on-dark">
 <div><h2>How will I land my first client, you may ask?</h2><button type="button" class="seek" data-chapter="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".2"/><path d="M10 8v8l6-4z" fill="currentColor"/></svg>Umar explains it in the video</button></div>
 <div class="mentor-pop"><svg class="mentor-face" viewBox="0 0 76 76" aria-hidden="true"><rect x="5" y="12" width="66" height="52" rx="18" fill="#0E1116"/><rect x="11" y="8" width="54" height="49" rx="16" fill="#fff"/><path d="M21 24l12 4m23-4l-12 4" fill="none" stroke="#143A73" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="36" r="4" fill="#143A73"/><circle cx="48" cy="36" r="4" fill="#143A73"/><path d="M34 46h9" stroke="#143A73" stroke-width="3" stroke-linecap="round"/></svg><p>Do as I say.</p></div>
+</div></section>
+
+<section class="section" id="replies" aria-labelledby="replies-title"><div class="wrap">
+<h2 id="replies-title">What kind of responses you can expect from international businesses</h2>
+<p class="sub">Real replies to real cold emails and LinkedIn messages.</p>
+<div class="shots">
+<div class="shots-row" tabindex="0" role="group" aria-label="Reply screenshots, row 1 of 3"><div class="shots-set">
+<img src="img/replies/l8.jpg" width="297" height="57" loading="lazy" decoding="async" alt="LinkedIn reply: Yea for sure! How&#x27;s Friday. I&#x27;m free any time.">
+<img src="img/replies/r1.jpg" width="370" height="38" loading="lazy" decoding="async" alt="Email reply: Please send information and cost.">
+<img src="img/replies/l11.jpg" width="294" height="54" loading="lazy" decoding="async" alt="LinkedIn reply: 9:00 a.m. on the 16th works great.">
+<img src="img/replies/r2.jpg" width="330" height="42" loading="lazy" decoding="async" alt="Email reply: All of it!! What is the cost?">
+<img src="img/replies/l1.jpg" width="261" height="58" loading="lazy" decoding="async" alt="LinkedIn reply: Let&#x27;s talk tomorrow">
+<img src="img/replies/r9.jpg" width="363" height="45" loading="lazy" decoding="async" alt="Email reply: I would certainly be interested.">
+<img src="img/replies/l7.jpg" width="292" height="56" loading="lazy" decoding="async" alt="LinkedIn reply: Next Thursday the 2nd between 1230-230">
+<img src="img/replies/r12.jpg" width="430" height="62" loading="lazy" decoding="async" alt="Email reply: Yes I&#x27;ll have a look thank you">
+<img src="img/replies/l10.jpg" width="300" height="55" loading="lazy" decoding="async" alt="LinkedIn reply: This number is the best way to reach out">
+</div></div>
+<div class="shots-row" tabindex="0" role="group" aria-label="Reply screenshots, row 2 of 3"><div class="shots-set">
+<img src="img/replies/l2.jpg" width="353" height="88" loading="lazy" decoding="async" alt="LinkedIn reply: Yes I would be open to talking about it. Please call me.">
+<img src="img/replies/r8.jpg" width="651" height="102" loading="lazy" decoding="async" alt="Email reply: This sounds interesting. Could we arrange a call about this with my partners?">
+<img src="img/replies/r15.jpg" width="391" height="84" loading="lazy" decoding="async" alt="Email reply: Sure, let&#x27;s see what you think. Please send over those ideas.">
+<img src="img/replies/l6.jpg" width="333" height="88" loading="lazy" decoding="async" alt="LinkedIn reply: Yea sir 10 am just send info zoom or phone number">
+<img src="img/replies/r10.jpg" width="654" height="85" loading="lazy" decoding="async" alt="Email reply: Sure, I would be happy to review any information or details you send over.">
+<img src="img/replies/r13.jpg" width="339" height="84" loading="lazy" decoding="async" alt="Email reply: Sure. Please send through">
+<img src="img/replies/r6.jpg" width="610" height="102" loading="lazy" decoding="async" alt="Email reply: If you could call me to discuss your service I would be interested in discuss the options with you.">
+<img src="img/replies/r11.jpg" width="438" height="84" loading="lazy" decoding="async" alt="Email reply: If you could pass on more information I would appreciate it.">
+<img src="img/replies/r7.jpg" width="384" height="78" loading="lazy" decoding="async" alt="Email reply: Goodmorning. Sure. Thank you.">
+</div></div>
+<div class="shots-row" tabindex="0" role="group" aria-label="Reply screenshots, row 3 of 3"><div class="shots-set">
+<img src="img/replies/l4.jpg" width="346" height="103" loading="lazy" decoding="async" alt="LinkedIn reply: Yea I would be open to having a discussion about it.">
+<img src="img/replies/r14.jpg" width="466" height="138" loading="lazy" decoding="async" alt="Email reply: Yes you are welcome to send me some ideas.">
+<img src="img/replies/l12.jpg" width="341" height="110" loading="lazy" decoding="async" alt="LinkedIn reply: Sure thing, you can contact the head of my business department. And we can set up a meet and greet">
+<img src="img/replies/r5.jpg" width="420" height="128" loading="lazy" decoding="async" alt="Email reply: I am tagging our marketing manager on this email. She can look into your proposal and get back to you.">
+<img src="img/replies/l5.jpg" width="310" height="102" loading="lazy" decoding="async" alt="LinkedIn reply: Ok, let&#x27;s do Monday at 9, and yes send me the invite">
+<img src="img/replies/r3.jpg" width="361" height="150" loading="lazy" decoding="async" alt="Email reply: We would be pleased to review your proposals. Please forward your ideas at your earliest convenience.">
+<img src="img/replies/l9.jpg" width="329" height="102" loading="lazy" decoding="async" alt="LinkedIn reply: If it&#x27;s a video call then I have 10 minutes at 10am.">
+<img src="img/replies/r4.jpg" width="296" height="125" loading="lazy" decoding="async" alt="Email reply: Hi, please call.">
+<img src="img/replies/l3.jpg" width="384" height="106" loading="lazy" decoding="async" alt="LinkedIn reply: Sounds good, agreeing to a 12:30PM call">
+</div></div>
+</div>
+<p class="replies-note"><b>Personal details are blurred. These are just a few examples from 100s of positive replies we get every month for multiple businesses.</b></p>
 </div></section>
 
 <section class="section" id="numbers"><div class="wrap split">

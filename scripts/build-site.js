@@ -15,7 +15,7 @@ Object.assign(meta.counts, { videos: VIDS.length, minutes: Math.round(VIDS.reduc
 
 fs.rmSync(dest, { recursive: true, force: true });
 ["css", "fonts", "img", "js"].forEach((d) => fs.mkdirSync(path.join(dest, d), { recursive: true }));
-["css", "fonts", "img"].forEach((d) => fs.readdirSync(path.join(src, d)).forEach((f) => fs.copyFileSync(path.join(src, d, f), path.join(dest, d, f))));
+["css", "fonts", "img"].forEach((d) => fs.readdirSync(path.join(src, d)).forEach((f) => fs.cpSync(path.join(src, d, f), path.join(dest, d, f), { recursive: true })));
 fs.copyFileSync(path.join(root, "client", "src", "styles", "brand.css"), path.join(dest, "css", "brand.css")); /* one design system for the app and the sales page */
 fs.copyFileSync(path.join(src, "theme.js"), path.join(dest, "theme.js"));
 fs.copyFileSync(path.join(src, "config.js"), path.join(dest, "js", "config.js"));

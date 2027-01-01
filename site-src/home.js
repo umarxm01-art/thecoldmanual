@@ -194,3 +194,43 @@ if (location.hash === '#join') window.addEventListener('load', () => {
   if (pd.hidden) buy.click();
   pd.scrollIntoView({ behavior: 'instant', block: 'start' });
 });
+
+/* Reply screenshots: three rows that slide on their own, loop, and can be swiped or scrolled. They stop while someone touches, points at or tabs to them,
+   while they're off screen, and for anyone who has asked for less motion. */
+(function () {
+  const box = document.querySelector('.shots'); if (!box || !('IntersectionObserver' in window)) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const rows = [...box.querySelectorAll('.shots-row')].map((el, i) => ({ el, set: el.firstElementChild, dir: i % 2 ? -1 : 1, speed: [26, 20, 23][i % 3], x: 0, until: 0, over: false }));
+  let on = false, ready = false, last = 0;
+  function prepare() {
+    ready = true;
+    box.querySelectorAll('img').forEach(im => { im.loading = 'eager'; });
+    if (calm.matches) return;
+    rows.forEach(r => {
+      const copy = r.set.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.querySelectorAll('img').forEach(im => { im.alt = ''; }); r.el.append(copy);
+      r.x = r.dir < 0 ? r.set.offsetWidth : 0; r.el.scrollLeft = r.x;
+      const hold = ms => () => { r.until = performance.now() + ms; };
+      ['pointerdown', 'touchstart', 'touchmove', 'wheel', 'keydown'].forEach(n => r.el.addEventListener(n, hold(2500), { passive: true }));
+      r.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') r.over = true; });
+      r.el.addEventListener('pointerleave', () => { r.over = false; });
+    });
+  }
+  function step(t) {
+    if (!on) return;
+    const dt = Math.min(50, t - last) / 1000; last = t;
+    rows.forEach(r => {
+      const w = r.set.offsetWidth, cur = r.el.scrollLeft; if (!w) return;
+      if (Math.abs(cur - r.x) > 2) { r.x = cur; r.until = Math.max(r.until, t + 1200); } // moved by hand, or still gliding after a swipe
+      if (r.over || t < r.until || r.el.matches(':focus-visible')) return;
+      r.x += r.dir * r.speed * dt;
+      if (r.x >= w) r.x -= w; else if (r.x <= 0) r.x += w;
+      r.el.scrollLeft = r.x;
+    });
+    requestAnimationFrame(step);
+  }
+  new IntersectionObserver(es => {
+    const seen = es[es.length - 1].isIntersecting; if (seen && !ready) prepare();
+    if (calm.matches) return;
+    if (seen && !on) { on = true; last = performance.now(); requestAnimationFrame(step); } else if (!seen) on = false;
+  }, { rootMargin: '300px 0px' }).observe(box);
+})();
