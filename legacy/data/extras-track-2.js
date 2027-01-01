@@ -22,6 +22,8 @@ O.P30 = [
   {"id": 14, "t": "Build your 300 leads", "text": "Build a batch of 25 leads for my niche.\n\nArea for this batch: [city or area]\nAlready in my list, so skip: [paste business names, or \"none\"]\n\nHow to work\n1. Use web search to find real businesses in this area.\n2. Open each business's own website and check that it's active\n   and fits my niche and \"not a fit\" list.\n3. From the website, collect the owner or decision maker, the\n   business email, and the LinkedIn, Facebook and Instagram\n   links. Copy the links, don't open them.\n4. Don't open LinkedIn, Facebook or Instagram. Skip any site\n   that blocks you, needs a login or shows a CAPTCHA.\n5. Keep only businesses with at least one social profile link.\n\nWrite \"not found\" for anything missing. Never guess a name, an\nemail or a link. If you notice one of my signals, add it with\nthe link that shows it.\n\nReturn CSV in my tracker's column order: [paste the column names]\nSet Stage to New and leave the dates empty.\n\nIf you find fewer than 25 good ones, give me what you found.\nThen suggest the next three areas to search.", "d": 3}
 ];
 
+  /* The intro videos for days 1 to 3 show the version 1 steps, so they are hidden here. Set to true to show them again; version 1 members still see them. */
+  var INTROS = false;
 O.TRACK2 = {
   v: 2, title: "First client in 30 days",
   phases: [
@@ -137,7 +139,7 @@ O.TRACK2 = {
   ],
   days: [
     { d: 1, t: "Pick your niche, offer, price and signals", mins: 150,
-      intro: O.TRACK.days[0].intro,
+      intro: INTROS ? O.TRACK.days[0].intro : null,
       say: "By the end of Day 3 you have an offer, two signals, warming inboxes, three good profiles, 300 leads and your four DMs.",
       done: "your offer is one sentence, your price is set and two signals are chosen.",
       tasks: [
@@ -152,7 +154,7 @@ O.TRACK2 = {
       use: [{"k": "v", "n": 5}, {"k": "v", "n": 6}, {"k": "v", "n": 9}, {"k": "v", "n": 11}, {"k": "p", "href": "#/niches", "t": "Niche packs"}, {"k": "t", "id": "offer", "t": "Offer builder"}],
       refs: ["how", "claude", "maths", "rules", "signals"] },
     { d: 2, t: "Set up FoxReach and fix your profiles", mins: 180,
-      intro: O.TRACK.days[1].intro,
+      intro: INTROS ? O.TRACK.days[1].intro : null,
       say: "Every prospect checks your profile before replying. We help with domains, inboxes and your account. Write to support@thecoldmanual.com if you’re stuck.",
       done: "all 10 inboxes are warming and a stranger can tell who you help in five seconds.",
       tasks: [
@@ -171,7 +173,7 @@ O.TRACK2 = {
       use: [{"k": "v", "n": 15}, {"k": "v", "n": 18}, {"k": "x", "key": "foxlife", "t": "FoxReach lifetime deal"}, {"k": "p", "href": "#/upgrades", "t": "Get setup help"}],
       tutorial: "foxreach" },
     { d: 3, t: "Build 300 leads and write your four DMs",
-      intro: O.TRACK.days[2].intro,
+      intro: INTROS ? O.TRACK.days[2].intro : null,
       done: "300 leads are saved, 20 have a checked signal and your four DMs are written.",
       tasks: [
         {"tid": "d3-leads", "k": "c", "t": "**Get 300 good-fit leads.** Build the list with Claude using Prompt 14. It works in batches of 25, so run it about 12 times with a different city or area each time. Paste each batch into your tracker.", "p": [14]},

@@ -30,6 +30,10 @@ test("version 2 never names old tools, prices or placeholders, and keeps the ema
   emails.forEach((e) => assert.match(e.text, /postal address|opt-out line/i, e.t));
   assert.doesNotMatch(all, /\p{Extended_Pictographic}/u);
 });
+test("the day 1 to 3 intro videos are hidden in version 2 and stay in version 1", () => {
+  assert.equal(T.days.filter((d) => d.intro).length, 0);
+  assert.deepEqual(c.TRACK.days.filter((d) => d.intro).map((d) => d.d), [1, 2, 3]);
+});
 test("day 3 has no lead vendor, day 12 has the WhatsApp button, day 2 needs the paid plan", () => {
   const links = (d) => T.days[d - 1].tasks.flatMap((t) => (t.links || []).map((l) => l.key));
   assert.deepEqual(links(3), []); assert.deepEqual(links(12), ["wa12"]); assert.deepEqual(links(2), ["foxreach", "accounts"]);

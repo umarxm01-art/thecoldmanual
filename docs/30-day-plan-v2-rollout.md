@@ -12,7 +12,7 @@ The approved content is Appendix A of `30-day-signals-brief.md`. In the code it 
 ## Before release
 
 1. Put the ready-made email accounts link in `site-src/config.js` (`emailAccountsLink`). While it is empty, the Day 2 button is hidden and the build prints a warning.
-2. Check the three Loom intro videos for Days 1 to 3. They were recorded for version 1.
+2. Check the three Loom intro videos for Days 1 to 3. They were recorded for version 1, so version 2 hides them. To show them again, set `INTROS` to `true` in `legacy/data/extras-track-2.js` and rebuild.
 3. Run `npm run build` and `npm test`.
 
 ## Release
