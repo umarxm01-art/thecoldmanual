@@ -34,6 +34,7 @@ function buildConfig(env) {
     trustProxy: env.TRUST_PROXY === "1" || env.TRUST_PROXY === "true",
     contentPath: env.CONTENT_PATH || path.join(__dirname, "..", "content", "content.json"),
     clientDist: env.CLIENT_DIST || path.join(__dirname, "..", "..", "client", "dist"),
+    newPlan: env.PLAN_VERSION === "1" ? 1 : 2, /* PLAN_VERSION=1 gives new members the old 30-day plan. Nobody who has started is moved. */
     maxKvKeys: 200, maxKvBytes: 1024 * 1024,
     /* AI help (review, typed roleplay, scorecard, offer, lead check, replies). Off until AI_PROVIDER and AI_API_KEY are set. */
     ai: buildAi(env),

@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { trackStats } from "../../../shared/skills.mjs";
-import { store } from "../bootstrap.js";
+import { store, myPlan } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
-import { Road, Mission, Outreach, Banner, Activity, startTrack, taskLink, tickTask, getSprint, CHANNELS } from "../components/Mission.jsx";
+import { Road, Mission, Outreach, Banner, Activity, startTrack, resetPlan, taskLink, tickTask, getSprint, CHANNELS } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
 import Clips from "../components/Clips.jsx";
 import StartHere from "../components/StartHere.jsx";
@@ -41,11 +40,11 @@ function Numbers({ st }) {
 
 export default function Track() {
   useStoreVersion();
-  const O = window.OSI, TR = O.TRACK || { days: [], phases: [], checkpoints: [] }, kv = store.all(), trk = kv.trk || null, st = trackStats(kv, TR);
+  const O = window.OSI, TR = O.TRACK || { days: [], phases: [], checkpoints: [] }, kv = store.all(), trk = kv.trk || null, st = myPlan(kv);
   const [sel, setSel] = useState(null), [armed, setArmed] = useState(false);
   useEffect(() => { document.title = "Your 30 days | The Cold Manual"; }, []);
   useEffect(() => { if (st.started && sel == null) setSel(st.next && st.next <= st.day ? st.next : st.day); }, [st.started]); // eslint-disable-line react-hooks/exhaustive-deps
-  function restart() { if (!armed) { setArmed(true); return; } store.del("trk"); setArmed(false); setSel(null); toast("Plan reset"); }
+  function restart() { if (!armed) { setArmed(true); return; } resetPlan(); setArmed(false); setSel(null); toast("Plan reset"); }
 
   if (!st.started) return <div className="today">
     <header className="td-head"><p className="eyebrow">First client in 30 days</p><h1>Your 30 days</h1><p className="td-sub">A short list of jobs each day and five goals on the way to your first client. Plan on one to two hours a day. Miss a day and the plan keeps your place.</p></header>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { store } from "../bootstrap.js";
+import { store, myPlan } from "../bootstrap.js";
 import { useRoute, useSaveStatus, useStoreVersion } from "../hooks.js";
 import LegacyView from "./LegacyView.jsx";
 import Home from "../pages/Home.jsx";
@@ -11,7 +11,6 @@ import Roleplay from "../pages/Roleplay.jsx";
 import Upgrades from "../pages/Upgrades.jsx";
 import Bonus from "../pages/Bonus.jsx";
 import Course, { Redirect, lessonForNote, completed } from "../pages/Course.jsx";
-import { trackStats } from "../../../shared/skills.mjs";
 import { markActive } from "./Mission.jsx";
 
 /* menu icons, drawn in the same 1.6 stroke as the rest */
@@ -56,7 +55,7 @@ export default function Shell({ me, setMe, onLogout }) {
   const { path, seg } = useRoute(), mainRef = useRef(null), [open, setOpen] = useState(false);
   useStoreVersion();
   const status = useSaveStatus(), O = window.OSI, cur = seg[0] || "", role = me.user.role;
-  const done = store.get("done", {}), dn = O.L.filter((l) => done[l.id]).length, trk = trackStats(store.all(), O.TRACK);
+  const done = store.get("done", {}), dn = O.L.filter((l) => done[l.id]).length, trk = myPlan();
 
   useEffect(() => { setOpen(false); window.scrollTo(0, 0); if (mainRef.current) mainRef.current.focus({ preventScroll: true }); }, [path]);
   useEffect(() => { if (window.TCM_THEME) window.TCM_THEME.sync(); }, []);

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { store } from "../bootstrap.js";
+import { taskKey, startPlan, switchPlan, restartPlan } from "../../../shared/skills.mjs";
 import { Icon, JOB_ICON, GOAL_ICON, CHANNEL_ICON } from "./icons.jsx";
 
 /* The pieces of the simplified plan: the road to the first client, today's mission, the outreach counter and the streak.
@@ -21,7 +22,10 @@ export function taskLink(task, O) {
   if (task.k === "p") return { href: task.href, label: "Open" };
   return null;
 }
-export function startTrack() { store.set("trk", { start: todayIso(), tick: {}, out: {}, flag: {} }); markActive(); toast("Day 1 is ready. Let's go."); }
+export function startTrack() { store.set("trk", startPlan(store.get("trk", {}), window.OSI.PLANS.newPlan, todayIso())); markActive(); toast("Day 1 is ready. Let's go."); }
+/* both keep the old plan's ticks and answers inside the entry (trk.past) */
+export function moveToPlan2() { store.set("trk", switchPlan(store.get("trk", {}))); markActive(); toast("You're on the new plan. Your old progress is kept."); }
+export function resetPlan() { store.set("trk", restartPlan(store.get("trk", {}))); }
 export function tickTask(key, on) { const cur = store.get("trk", {}) || {}, t = Object.assign({}, cur.tick || {}); if (on) t[key] = 1; else delete t[key]; store.set("trk", Object.assign({}, cur, { tick: t })); }
 /* a day's required yes (must in extras-track.js). Days already finished don't ask for it. */
 export const mustOk = (day, ds, trk) => !day.must || !!(ds && ds.done) || !!((trk && trk.flag) || {})[day.must.k];
@@ -126,7 +130,7 @@ export function Must({ day, ds, trk }) {
   if (!day.must || ds.done) return null;
   const m = day.must, link = window.OSI_CFG && window.OSI_CFG.foxreachLink;
   return <div className="must">
-    <label><input type="checkbox" checked={mustOk(day, ds, trk)} onChange={(e) => { setFlag(m.k, e.target.checked); if (!e.target.checked) day.tasks.forEach((_, i) => tickTask(day.d + "." + i, false)); }} /><span><b>{m.t}</b><small>{m.d}</small></span></label>
+    <label><input type="checkbox" checked={mustOk(day, ds, trk)} onChange={(e) => { setFlag(m.k, e.target.checked); if (!e.target.checked) day.tasks.forEach((_, i) => tickTask(taskKey(day, i), false)); }} /><span><b>{m.t}</b><small>{m.d}</small></span></label>
     {m.btn && link ? <a className="btn sm" href={link} target="_blank" rel="noopener">{m.btn} ↗</a> : null}
   </div>;
 }

@@ -104,6 +104,50 @@ export function trackTaskDone(task, kv, tick, key, dateIso) {
     default: return false;
   }
 }
+/* Two versions of the plan. trk.v says which one a member is on; a started plan without it is version 1.
+   Version 2 tasks carry a stable id (tid), and ticks are saved under it. Version 1 ticks stay keyed by position ("4.2").
+   cat = { track (version 1), track2, newPlan (the version for members who haven't started) } */
+export function planVersion(kv, newPlan) { var t = obj(obj(kv).trk); return parseIso(t.start) ? (t.v === 2 ? 2 : 1) : newPlan === 1 ? 1 : 2; }
+export function trackFor(kv, cat) { cat = obj(cat); return cat.track2 && planVersion(kv, cat.newPlan) === 2 ? cat.track2 : cat.track || null; }
+export function taskKey(day, i) { var t = obj(obj(day).tasks[i]); return t.tid || day.d + "." + i; }
+export function outsOf(day) { day = obj(day); return day.outs || (day.out ? [day.out] : []); }
+/* the member's own plan: version 1 days finished before switching stay finished */
+export function planStats(kv, cat, now) {
+  var st = trackStats(kv, trackFor(kv, cat), now), t = obj(obj(kv).trk); if (!st.started || t.v !== 2 || !t.carry) return st;
+  var old = pastPlans(kv).filter(function (p) { return p.v !== 2; }).pop(); if (!old) return st;
+  var done = {}; trackStats(Object.assign({}, kv, { trk: old }), cat.track, now).days.forEach(function (d) { if (d.done) done[d.d] = 1; });
+  st.days.forEach(function (d) { if (!d.done && done[d.d]) { d.done = true; d.carried = true; } });
+  return summarise(st);
+}
+function pastPlans(kv) { var p = obj(obj(kv).trk).past; return Array.isArray(p) ? p.filter(function (x) { return x && parseIso(x.start); }) : []; }
+/* saved entries for starting, switching and restarting. The old plan is always kept in trk.past. */
+function keepPlan(t) { var c = Object.assign({}, t); delete c.past; delete c.carry; return (Array.isArray(t.past) ? t.past : []).concat(parseIso(t.start) ? [c] : []); }
+export function startPlan(trk, newPlan, start) { trk = obj(trk); var n = { v: newPlan === 1 ? 1 : 2, start: start, tick: {}, out: {}, flag: {} }; if (Array.isArray(trk.past) && trk.past.length) n.past = trk.past; return n; }
+export function switchPlan(trk) { trk = obj(trk); if (!parseIso(trk.start) || trk.v === 2) return trk; return { v: 2, start: trk.start, tick: {}, out: Object.assign({}, obj(trk.out)), flag: Object.assign({}, obj(trk.flag)), carry: 1, past: keepPlan(trk) }; }
+export function restartPlan(trk) { return { past: keepPlan(obj(trk)) }; }
+/* refund requests: days 1 to 14 on the member's own version. A member who moved from version 1 (by switching or restarting)
+   also gets every day they finished there, and a version 2 day counts with no more work than version 1 asked for. */
+export function refundStats(kv, cat, now) {
+  kv = obj(kv); var t = obj(kv.trk), past = pastPlans(kv), cur = parseIso(t.start) ? t : null, tr = trackFor(kv, cat), log = obj(obj(kv.t_sprint).log);
+  var had1 = past.some(function (p) { return p.v !== 2; }), all = (cur ? [cur] : []).concat(past), ok = {}, missing = [];
+  all.forEach(function (p) {
+    var track = p.v === 2 ? cat.track2 : cat.track; if (!track) return;
+    var s = trackStats(Object.assign({}, kv, { trk: p }), track, now);
+    (s.days || []).slice(0, 14).forEach(function (d) {
+      var n = d.tasks.filter(Boolean).length, sent = Object.keys(log).some(function (k) { return k >= d.date && SPRINT_TOUCH.some(function (c) { return (+obj(log[k])[c] || 0) > 0; }); });
+      if (d.done || (p.v === 2 && had1 && n > 0 && (d.d < 4 || n > 1 || sent))) ok[d.d] = 1;
+      if (p === cur && p.v === 2) missing.push({ d: d.d, steps: track.days[d.d - 1].tasks.filter(function (x, i) { return !d.tasks[i]; }).map(function (x) { return x.t; }) });
+    });
+  });
+  var of = 14, first = []; for (var i = 1; i <= of; i++) first.push(i);
+  return { started: all.length > 0, start: cur ? t.start : past.length ? past[past.length - 1].start : null, plan: cur ? (t.v === 2 ? 2 : 1) : null, switched: had1, done: first.filter(function (d) { return ok[d]; }).length, of: of,
+    notDone: first.filter(function (d) { return !ok[d]; }), missing: missing.filter(function (m) { return !ok[m.d]; }) };
+}
+function summarise(st) {
+  var next = st.days.filter(function (x) { return !x.done; })[0];
+  st.doneDays = st.days.filter(function (x) { return x.done; }).length; st.behind = st.days.filter(function (x) { return x.d < st.day && !x.done; }).length;
+  st.todayDone = st.days[st.day - 1] ? st.days[st.day - 1].done : false; st.next = next ? next.d : null; return st;
+}
 export function trackStats(kv, track, now) {
   kv = obj(kv); track = obj(track); var days = Array.isArray(track.days) ? track.days : [], cps = Array.isArray(track.checkpoints) ? track.checkpoints : [];
   var t = obj(kv.trk), st = parseIso(t.start); if (!st || !days.length) return { started: false, total: days.length };
@@ -111,16 +155,17 @@ export function trackStats(kv, track, now) {
   var elapsed = dayDiff(st, td), today = Math.max(1, Math.min(days.length, elapsed + 1)), tick = obj(t.tick), out = obj(t.out), flag = obj(t.flag);
   var dd = days.map(function (d) {
     var date = new Date(st.getTime()); date.setDate(date.getDate() + d.d - 1); var dIso = isoOf(date);
-    var tasks = (d.tasks || []).map(function (task, i) { return trackTaskDone(task, kv, tick, d.d + "." + i, dIso); });
-    var outOk = !d.out || String(out[d.out.k] == null ? "" : out[d.out.k]).trim() !== "";
+    var tasks = (d.tasks || []).map(function (task, i) { return trackTaskDone(task, kv, tick, taskKey(d, i), dIso); });
+    var outOk = !d.out || /* version 2 answers (d.outs) are optional */ String(out[d.out.k] == null ? "" : out[d.out.k]).trim() !== "";
     return { d: d.d, date: dIso, tasks: tasks, done: tasks.every(Boolean) && outOk, outOk: outOk };
   });
-  var sp = obj(kv.t_sprint), convos = 0, booked = 0;
-  Object.keys(obj(sp.log)).forEach(function (k) { var dt = parseIso(k); if (dt && dt >= st) { var e = obj(sp.log[k]); convos += +e.convos || 0; booked += +e.booked || 0; } });
+  var sp = obj(kv.t_sprint), convos = 0, booked = 0, sent = 0;
+  Object.keys(obj(sp.log)).forEach(function (k) { var dt = parseIso(k); if (dt && dt >= st) { var e = obj(sp.log[k]); convos += +e.convos || 0; booked += +e.booked || 0; sent += (+e.dms || 0) + (+e.req || 0); } });
   var checks = cps.map(function (c) {
     var r = obj(c.rule), ok = true;
     if (r.outs) ok = ok && r.outs.every(function (k) { return String(out[k] == null ? "" : out[k]).trim() !== ""; });
     if (r.leads) ok = ok && (+String(out.leads || "").replace(/[^0-9.]/g, "") || 0) >= r.leads;
+    if (r.sent) ok = ok && sent >= r.sent; /* DMs and connection requests */
     if (r.convos) ok = ok && convos >= r.convos;
     if (r.booked) ok = ok && booked >= r.booked;
     if (r.flag) ok = ok && !!flag[r.flag];
@@ -129,15 +174,15 @@ export function trackStats(kv, track, now) {
   var doneDays = dd.filter(function (x) { return x.done; }).length, behind = dd.filter(function (x) { return x.d < today && !x.done; }).length;
   var next = dd.filter(function (x) { return !x.done; })[0];
   return { started: true, start: t.start, day: today, finished: elapsed >= days.length, total: days.length, days: dd, doneDays: doneDays, behind: behind, todayDone: dd[today - 1] ? dd[today - 1].done : false,
-    next: next ? next.d : null, checkpoints: checks, passed: checks.filter(function (c) { return c.passed; }).length, convos: convos, booked: booked, client: !!flag.client };
+    next: next ? next.d : null, checkpoints: checks, passed: checks.filter(function (c) { return c.passed; }).length, convos: convos, booked: booked, sent: sent, client: !!flag.client };
 }
 
 export function nextMoves(kv, catalog, limit) {
   limit = limit || 3; kv = obj(kv); var done = obj(kv.done), rp = obj(kv.rp), moves = [];
   var titles = (catalog && catalog.lessonTitles) || {}, scen = (catalog && catalog.scenarios) || [];
   var have = catalog && catalog.lessonIds ? {} : null; if (have) catalog.lessonIds.forEach(function (id) { have[id] = 1; });
-  var trk = catalog && catalog.track ? trackStats(kv, catalog.track) : null;
-  if (trk && trk.started && trk.next) { var td0 = catalog.track.days[trk.next - 1]; moves.push({ type: "track", href: "#/track", title: "Day " + trk.next + ": " + td0.t, why: trk.behind ? "First client in 30 days. You are " + trk.behind + " day" + (trk.behind === 1 ? "" : "s") + " behind, so start here." : "First client in 30 days: " + td0.goal }); }
+  var plan = catalog ? trackFor(kv, catalog) : null, trk = plan ? planStats(kv, catalog) : null;
+  if (trk && trk.started && trk.next) { var td0 = plan.days[trk.next - 1]; moves.push({ type: "track", href: "#/track", title: "Day " + trk.next + ": " + td0.t, why: trk.behind ? "First client in 30 days. You are " + trk.behind + " day" + (trk.behind === 1 ? "" : "s") + " behind, so start here." : "First client in 30 days: " + td0.goal }); }
   else if (trk && !trk.started) moves.push({ type: "track", href: "#/track", title: "Start the First client in 30 days track", why: "A day-by-day plan from picking a niche to signing a client." });
   /* next unfinished lesson, then a call to practise, then a drill: no scores, just the next useful thing */
   var ids = (catalog && catalog.lessonIds) || [], nl = ids.filter(function (id) { return !done[id]; })[0];
@@ -158,6 +203,6 @@ export function memberStats(kv, catalog, now) {
   var qv = ids.map(function (id) { return quiz[id]; }).filter(isNum);
   var runs = 0, lasts = []; Object.keys(rp).forEach(function (id) { var r = obj(rp[id]); if (isNum(r.runs)) runs += r.runs; if (isNum(r.last)) lasts.push(r.last); });
   var sk = computeSkills(kv, catalog), dr = obj(kv.dr), drRuns = 0; Object.keys(dr).forEach(function (id) { if (isNum(obj(dr[id]).runs)) drRuns += obj(dr[id]).runs; });
-  var tr = catalog && catalog.track ? trackStats(kv, catalog.track, now) : null;
+  var tr = catalog && catalog.track ? planStats(kv, catalog, now) : null;
   return { track: tr && tr.started ? { day: tr.day, doneDays: tr.doneDays, total: tr.total, passed: tr.passed, checkpoints: tr.checkpoints.length, behind: tr.behind, client: tr.client } : null, drillAvg: drillAverage(kv.dr), drillRuns: drRuns, sprint: sprintStats(kv.t_sprint, now), done: n, total: ids.length, pct: ids.length ? Math.round(n / ids.length * 100) : 0, avgQuiz: qv.length ? Math.round(mean(qv) * 100) : null, rpRuns: runs, rpAvg: lasts.length ? Math.round(mean(lasts)) : null, placement: !!kv.pl, skills: sk.scores, overall: sk.overall };
 }

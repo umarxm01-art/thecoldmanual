@@ -39,9 +39,8 @@ async function listUsers(ctx) {
 }
 /* for refund requests: did they complete days 1 to 14 of the 30-day plan? */
 async function refundCheck(ctx) {
-  const u = await target(ctx), S = await require("../shared")(), kv = await ctx.db.kvAll(u.id), t = S.trackStats(kv, ctx.content.catalog.track, ctx.now());
-  const first = (t.days || []).slice(0, 14);
-  return { body: { joinedAt: u.createdAt, started: !!t.started, start: t.start || null, done: first.filter((d) => d.done).length, of: 14, notDone: first.filter((d) => !d.done).map((d) => d.d) } };
+  const u = await target(ctx), S = await require("../shared")(), kv = await ctx.db.kvAll(u.id);
+  return { body: Object.assign({ joinedAt: u.createdAt }, S.refundStats(kv, ctx.content.catalog, ctx.now())) };
 }
 async function target(ctx) { const u = await ctx.db.getUser(ctx.params.id); if (!u) throw new HttpError(404, "User not found."); return u; }
 async function patchUser(ctx) {

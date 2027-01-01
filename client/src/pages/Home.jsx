@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { store } from "../bootstrap.js";
+import { store, myPlan } from "../bootstrap.js";
 import { useStoreVersion } from "../hooks.js";
-import { trackStats } from "../../../shared/skills.mjs";
 import { isFresh, Welcome } from "../components/NextMoves.jsx";
 import { startTrack, tickTask, markActive, setClient, getSprint, chanTarget, iso, EMAIL_FROM, Must, mustOk } from "../components/Mission.jsx";
 import Tutorial from "../components/Tutorial.jsx";
@@ -101,7 +100,7 @@ function Log({ st }) {
 
 export default function Home({ me }) {
   useStoreVersion();
-  const O = window.OSI, TR = O.TRACK || { days: [], checkpoints: [] }, kv = store.all(), st = trackStats(kv, TR);
+  const O = window.OSI, TR = O.TRACK || { days: [], checkpoints: [] }, kv = store.all(), st = myPlan(kv);
   const first = String((me && me.user && me.user.name) || kv.name || "").trim().split(/\s+/)[0];
   const auto = st.started ? (st.next && st.next <= st.day ? st.next : st.day) : 1;
   const [hold, setHold] = useState(null), dnum = hold || auto;

@@ -6,7 +6,7 @@ const cfg = buildConfig();
 const { loadContent } = require("./content");
 
 async function main() {
-  const content = loadContent(cfg.contentPath);
+  const content = loadContent(cfg.contentPath, cfg.newPlan);
   let db;
   if (process.argv.includes("--memory")) {
     db = require("./db/memory").createMemoryDb();
